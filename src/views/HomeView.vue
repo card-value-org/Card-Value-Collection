@@ -18,7 +18,7 @@ const recentSales = recentSaleCardIds.map(findCard)
 
 <template>
   <!-- Mobile: Hero → Vitrina → Ventas. Desktop: Hero y Ventas a la izquierda, Vitrina a la derecha. -->
-  <main class="grid lg:min-h-[calc(100vh-6rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:grid-rows-[auto_1fr]">
+  <main class="grid grid-cols-1 lg:min-h-[calc(100vh-6rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:grid-rows-[auto_1fr]">
     <HomeHero class="px-4 pb-10 pt-10 md:px-14 lg:pt-14" />
     <FeaturedCardShowcase :card="featuredCard" class="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
     <RecentSalesList

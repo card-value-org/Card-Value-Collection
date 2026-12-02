@@ -14,7 +14,7 @@ const { t } = useI18n()
 <template>
   <section
     aria-labelledby="featured-title"
-    class="flex flex-col items-center justify-center bg-gradient-to-br from-showcase-from to-showcase-to px-4 py-12 md:px-14 lg:py-16"
+    class="flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-showcase-from to-showcase-to px-4 py-12 md:px-14 lg:py-16"
   >
     <h2 id="featured-title" class="text-xs font-bold uppercase tracking-[0.2em] text-showcase-gold">
       {{ t('home.featured') }}
