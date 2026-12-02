@@ -44,6 +44,22 @@ export const es = {
   card: {
     label: 'Carta',
   },
+  home: {
+    eyebrow: 'Guía de precios · Fútbol',
+    title: 'El valor real de cada carta en tu colección.',
+    lead: 'Identificá cualquier carta por foto, nombre o certificado y consultá ventas reales cerradas en los principales mercados.',
+    searchLabel: 'Buscar cartas',
+    searchPlaceholder: 'Buscá por jugador, set, ID/certificado o subí una foto…',
+    uploadPhoto: 'Subir foto / imagen',
+    photoComingSoon: 'La búsqueda por foto estará disponible próximamente.',
+    exploreMarket: 'Explorar mercado, cotizaciones y estadísticas',
+    featured: 'Carta destacada · Mercado',
+    viewCard: 'Ver ficha',
+    days30: '30 días',
+    pop: 'Pop',
+    recentSales: 'Últimas ventas verificadas',
+    recentSalesColumns: 'Fuente · Variación · Precio',
+  },
 }
 
 export type Messages = typeof es
