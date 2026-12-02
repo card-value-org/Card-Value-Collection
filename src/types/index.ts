@@ -66,6 +66,10 @@ export interface TradingCard {
   number: string
   variant: string
   grade: CardGrade
+  /** Número de certificado del grader (`null` en cartas Raw y producto sellado). */
+  cert: string | null
+  /** Código de barras del producto sellado (`null` en cartas sueltas). */
+  upc: string | null
   image: string
   population: number | null
   monthlyChange: number
@@ -85,6 +89,8 @@ export type ButtonVariant = 'primary' | 'crimson' | 'outline' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 export type Locale = 'es' | 'en' | 'fr'
+
+export type CardSearchMode = 'text' | 'cert'
 
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */
 type LeafPaths<T> = {

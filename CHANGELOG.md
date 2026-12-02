@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-02
+
+### Added
+- Buscador Universal (`UniversalSearchModal`): se abre con Ctrl+K / ⌘K o desde el botón del header, filtra el catálogo mock en vivo por texto (jugador, set, variante, número o certificado) o solo por certificado / UPC, y cada resultado abre `/cards/:id`. Esc o click afuera lo cierran. La pestaña de foto queda visible como "Próximamente" (CVC-19).
+- Store `useSearchStore` y composable `useSearchShortcut` para abrir el buscador desde cualquier pantalla (CVC-19).
+- Campos `cert` y `upc` en `TradingCard`, con valores mock en el catálogo, token `overlay` para el fondo de modales y textos `search.*` en ES/EN/FR (CVC-19).
+
+### Changed
+- `useCardSearch` acepta un modo de búsqueda (`text` por defecto o `cert`) (CVC-19).
+
 ## 2026-11-26
 
 ### Added

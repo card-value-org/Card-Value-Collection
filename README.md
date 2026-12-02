@@ -43,7 +43,8 @@ src/
 ├── components/
 │   ├── base/           # Componentes UI genéricos reutilizables
 │   ├── cards/          # Componentes del catálogo y guía de precios
-│   └── layout/         # Estructura general (nav superior y ticker de mercado)
+│   ├── layout/         # Estructura general (nav superior y ticker de mercado)
+│   └── search/         # Buscador Universal (modal global, Ctrl+K)
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr)

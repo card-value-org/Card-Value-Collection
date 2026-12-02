@@ -28,6 +28,7 @@ export default {
         },
         hairline: token('border-hairline'),
         positive: token('positive'),
+        overlay: token('overlay'),
         ribbon: {
           mid: token('ribbon-mid'),
         },

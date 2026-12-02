@@ -26,6 +26,7 @@ Instrucciones base para agentes de IA que trabajan en **Card Value Collection**.
 - **Alias `@/`:** mapea a `src/` (definido en `vite.config.ts` y `tsconfig.json`). Usar siempre `@/`, nunca imports relativos con `../`.
 - **`src/components/base/`:** componentes de UI genéricos y reutilizables sin lógica de negocio (prefijo `Base*`).
 - **`src/components/layout/`:** componentes de estructura de página (`AppHeader`, `AppSidebar`).
+- **`src/components/search/`:** Buscador Universal (`UniversalSearchModal`), montado una sola vez en `App.vue` y abierto vía `useSearchStore`.
 - **`src/components/cards/`:** componentes específicos del dominio de cartas y guía de precios.
 - **`src/data/`:** datos mock temporales; serán reemplazados por llamadas a la API en la fase Backend. No agregar lógica de negocio acá.
 - **`src/types/index.ts`:** interfaces y tipos TypeScript compartidos.
