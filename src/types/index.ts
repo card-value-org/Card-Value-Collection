@@ -92,6 +92,22 @@ export type Locale = 'es' | 'en' | 'fr'
 
 export type CardSearchMode = 'text' | 'cert'
 
+export type SearchTab = CardSearchMode | 'photo'
+
+export type PhotoSide = 'front' | 'back'
+
+export interface UploadedPhoto {
+  name: string
+  /** URL temporal (`blob:`) para el preview; se libera al reemplazar o descartar la foto. */
+  url: string
+}
+
+export interface PhotoMatch {
+  card: TradingCard
+  /** Porcentaje de coincidencia (0–100). */
+  score: number
+}
+
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */
 type LeafPaths<T> = {
   [K in keyof T & string]: T[K] extends string ? K : `${K}.${LeafPaths<T[K]>}`

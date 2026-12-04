@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-04
+
+### Added
+- Búsqueda visual por foto en el Buscador Universal: pestaña "Subir foto / imagen" con recuadros de frente (obligatorio) y dorso (opcional), click o arrastrar y soltar, preview con línea de escaneo dorada y Top 3 coincidencias simuladas ordenadas por % de match, cada una con link a `/cards/:id`. Rechaza archivos que no sean JPG, PNG o WEBP con un mensaje claro (CVC-20).
+- Composable `usePhotoSearch`, componentes `PhotoSearchPanel` y `PhotoDropzone`, respuesta mock en `src/data/photoMatches.ts` y dos cartas mock de Messi 2014 Prizm (Base Raw y Red/Blue /149 BGS 9.5) (CVC-20).
+- Token `gold` (`#C9A24D`, igual en Light y Dark) y animación `scan` en Tailwind (CVC-20).
+
+### Changed
+- `SearchResultItem` acepta un `score` opcional para mostrar el badge "% match" (CVC-20).
+
+### Removed
+- Texto "Próximamente" de la pestaña de foto del buscador (`search.comingSoon`) (CVC-20).
+
 ## 2026-12-02
 
 ### Added
