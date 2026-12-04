@@ -45,4 +45,20 @@ export const fr: Messages = {
   card: {
     label: 'Carte',
   },
+  home: {
+    eyebrow: 'Guide des prix · Football',
+    title: 'La vraie valeur de chaque carte de votre collection.',
+    lead: 'Identifiez n’importe quelle carte par photo, nom ou certificat et consultez les ventes réelles conclues sur les principaux marchés.',
+    searchLabel: 'Rechercher des cartes',
+    searchPlaceholder: 'Recherchez par joueur, set, ID/certificat ou importez une photo…',
+    uploadPhoto: 'Importer photo / image',
+    photoComingSoon: 'La recherche par photo sera bientôt disponible.',
+    exploreMarket: 'Explorer le marché, les cotes et les statistiques',
+    featured: 'Carte à la une · Marché',
+    viewCard: 'Voir la fiche',
+    days30: '30 jours',
+    pop: 'Pop',
+    recentSales: 'Dernières ventes vérifiées',
+    recentSalesColumns: 'Source · Variation · Prix',
+  },
 }
