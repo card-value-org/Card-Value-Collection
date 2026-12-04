@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04
+
+### Added
+- Vista Mercado (`/mercado`): índice de precios con barra de filtros combinables (Competición, Grader, Formato y Rango USD), orden (mayor/menor valor, mayor suba 30D, más ventas por mes) y contador de resultados. La lista se actualiza en vivo y muestra `BaseEmptyState` con "Limpiar filtros" si no hay coincidencias (CVC-21).
+- Tabla editorial con Pop, Liquidez, Tendencia 30D y Última venta; en móvil cada fila pasa a tarjeta con etiquetas visibles. "Ver ficha" aparece al pasar el mouse o con foco de teclado (CVC-21).
+- Componentes `BaseSparkline` (barras verdes/rojas según la tendencia) y `BaseSelect` (select nativo con estilo de chip), store Pinia `useMarketStore` y textos `market.*` en ES/EN/FR (CVC-21).
+- Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-21).
+
 ## 2026-11-26
 
 ### Added
