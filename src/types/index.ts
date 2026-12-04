@@ -114,6 +114,24 @@ export interface MarketFilters {
   range: PriceRange | 'all'
 }
 
+/** Una copia comprada; la misma carta puede aparecer varias veces con distinto costo. */
+export interface CollectionItem {
+  id: string
+  cardId: string
+  /** Precio de compra en USD. */
+  purchasePrice: number
+  /** Fecha ISO `AAAA-MM-DD`. */
+  addedAt: string
+}
+
+export type CollectionTab = 'all' | 'graded' | 'raw' | 'sealed'
+
+/** Ítem de la colección unido a su carta del catálogo. */
+export interface CollectionEntry {
+  item: CollectionItem
+  card: TradingCard
+}
+
 export interface SelectOption<T extends string> {
   value: T
   label: string
