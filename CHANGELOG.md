@@ -16,9 +16,17 @@
 - Gráfico de evolución de precio en barras SVG con rangos 1M / 6M / 1A / MÁX, tooltip de fecha y precio con mouse o flechas del teclado y variación del período. El historial es mock y se genera de forma determinística desde cada carta (`usePriceHistory`) (CVC-23).
 - Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
 - Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
+- Búsqueda visual por foto en el Buscador Universal: pestaña "Subir foto / imagen" con recuadros de frente (obligatorio) y dorso (opcional), click o arrastrar y soltar, preview con línea de escaneo dorada y Top 3 coincidencias simuladas ordenadas por % de match, cada una con link a `/cards/:id`. Rechaza archivos que no sean JPG, PNG o WEBP con un mensaje claro (CVC-20).
+- Composable `usePhotoSearch`, componentes `PhotoSearchPanel` y `PhotoDropzone`, respuesta mock en `src/data/photoMatches.ts` y dos cartas mock de Messi 2014 Prizm (Base Raw y Red/Blue /149 BGS 9.5) (CVC-20).
+- Token `gold` (`#C9A24D`, igual en Light y Dark) y animación `scan` en Tailwind (CVC-20).
 
 ### Changed
 - La barra de búsqueda de Inicio abre el Buscador Universal con el texto ya escrito; antes enviaba a `/mercado?q=`, que Mercado no leía (CVC-19).
+- `SearchResultItem` acepta un `score` opcional para mostrar el badge "% match" (CVC-20).
+- El botón "Subir foto / imagen" de Inicio abre el Buscador Universal directo en la pestaña de foto (CVC-20).
+
+### Removed
+- Textos "Próximamente" de la búsqueda por foto en el buscador (`search.comingSoon`) y en Inicio (`home.photoComingSoon`) (CVC-20).
 
 ## 2026-12-02
 
