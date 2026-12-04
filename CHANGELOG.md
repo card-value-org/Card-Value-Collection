@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-04
+
+### Added
+- Detalle de carta (`/cards/:id`): visor Frente / Dorso (placeholder "Dorso no disponible" si falta la foto), KPIs de Última venta, Tendencia 1M, Pop y Liquidez 30d, y últimas ventas multi-fuente. Si el id no existe se muestra `BaseEmptyState` con vuelta a Mercado (CVC-23).
+- Gráfico de evolución de precio en barras SVG con rangos 1M / 6M / 1A / MÁX, tooltip de fecha y precio con mouse o flechas del teclado y variación del período. El historial es mock y se genera de forma determinística desde cada carta (`usePriceHistory`) (CVC-23).
+- Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
+- Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
+- Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-23).
+
 ## 2026-11-26
 
 ### Added

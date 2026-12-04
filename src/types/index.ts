@@ -67,6 +67,8 @@ export interface TradingCard {
   variant: string
   grade: CardGrade
   image: string
+  /** Foto del dorso; si falta, el visor muestra el placeholder. */
+  backImage?: string
   population: number | null
   monthlyChange: number
   lastSold: number
@@ -85,6 +87,16 @@ export type ButtonVariant = 'primary' | 'crimson' | 'outline' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 export type Locale = 'es' | 'en' | 'fr'
+
+export type CardSide = 'front' | 'back'
+export type ChartRange = '1m' | '6m' | '1y' | 'max'
+
+export interface PricePoint {
+  /** Fecha ISO `AAAA-MM-DD`. */
+  date: string
+  /** Precio en USD. */
+  price: number
+}
 
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */
 type LeafPaths<T> = {
