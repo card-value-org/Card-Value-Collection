@@ -71,6 +71,8 @@ export interface TradingCard {
   /** Código de barras del producto sellado (`null` en cartas sueltas). */
   upc: string | null
   image: string
+  /** Foto del dorso; si falta, el visor muestra el placeholder. */
+  backImage?: string
   population: number | null
   monthlyChange: number
   lastSold: number
@@ -87,10 +89,59 @@ export interface TradingCard {
 export type BadgeTone = 'neutral' | 'psa' | 'bgs' | 'positive' | 'plain'
 export type ButtonVariant = 'primary' | 'crimson' | 'outline' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg'
+export type PriceSize = 'md' | 'lg'
 
 export type Locale = 'es' | 'en' | 'fr'
 
 export type CardSearchMode = 'text' | 'cert'
+
+export type CardSide = 'front' | 'back'
+export type ChartRange = '1m' | '6m' | '1y' | 'max'
+
+export interface PricePoint {
+  /** Fecha ISO `AAAA-MM-DD`. */
+  date: string
+  /** Precio en USD. */
+  price: number
+}
+
+export type CardFormat = 'card' | 'sealed'
+
+/** Rangos de precio (USD) del filtro de Mercado: mínimo incluido, máximo excluido. */
+export type PriceRange = 'under-500' | '500-2000' | '2000-5000' | 'over-5000'
+
+export type MarketSort = 'price-desc' | 'price-asc' | 'change-desc' | 'liquidity-desc'
+export type MarketLayout = 'list' | 'grid'
+
+export interface MarketFilters {
+  competition: Competition | 'all'
+  grader: Grader | 'all'
+  format: CardFormat | 'all'
+  range: PriceRange | 'all'
+}
+
+/** Una copia comprada; la misma carta puede aparecer varias veces con distinto costo. */
+export interface CollectionItem {
+  id: string
+  cardId: string
+  /** Precio de compra en USD. */
+  purchasePrice: number
+  /** Fecha ISO `AAAA-MM-DD`. */
+  addedAt: string
+}
+
+export type CollectionTab = 'all' | 'graded' | 'raw' | 'sealed'
+
+/** Ítem de la colección unido a su carta del catálogo. */
+export interface CollectionEntry {
+  item: CollectionItem
+  card: TradingCard
+}
+
+export interface SelectOption<T extends string> {
+  value: T
+  label: string
+}
 
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */
 type LeafPaths<T> = {

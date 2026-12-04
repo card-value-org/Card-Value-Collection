@@ -28,6 +28,7 @@ Instrucciones base para agentes de IA que trabajan en **Card Value Collection**.
 - **`src/components/layout/`:** componentes de estructura de página (`AppHeader`, `AppSidebar`).
 - **`src/components/search/`:** Buscador Universal (`UniversalSearchModal`), montado una sola vez en `App.vue` y abierto vía `useSearchStore`.
 - **`src/components/cards/`:** componentes específicos del dominio de cartas y guía de precios.
+- **`src/components/<vista>/`:** secciones propias de una sola vista (ej. `home/` para `HomeView`); si se reutilizan en otra vista, mover a `cards/` o `base/`.
 - **`src/data/`:** datos mock temporales; serán reemplazados por llamadas a la API en la fase Backend. No agregar lógica de negocio acá.
 - **`src/types/index.ts`:** interfaces y tipos TypeScript compartidos.
 - **`src/composables/`:** lógica reactiva reutilizable (`use*.ts`).
