@@ -2,20 +2,43 @@ import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { cards } from '@/data/cards'
 import { demoCollection } from '@/data/collection'
-import type { CollectionEntry, CollectionItem, CollectionTab, TradingCard } from '@/types'
+import type {
+  CollectionEntry,
+  CollectionItem,
+  CollectionItemDraft,
+  CollectionTab,
+  ManualItemDetails,
+} from '@/types'
 
 const ITEMS_STORAGE_KEY = 'cvc-collection'
 const TAB_STORAGE_KEY = 'cvc-collection-tab'
 const TABS: readonly CollectionTab[] = ['all', 'graded', 'raw', 'sealed']
+const PLACEHOLDER_IMAGE = '/cards/placeholder-card.svg'
 
-function isCollectionItem(value: unknown): value is CollectionItem {
-  if (typeof value !== 'object' || value === null) return false
-  const item = value as Record<string, unknown>
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+function isManualDetails(value: unknown): value is ManualItemDetails {
+  if (!isRecord(value) || !isRecord(value.grade)) return false
   return (
-    typeof item.id === 'string' &&
-    typeof item.cardId === 'string' &&
-    typeof item.purchasePrice === 'number' &&
-    typeof item.addedAt === 'string'
+    typeof value.name === 'string' &&
+    typeof value.set === 'string' &&
+    typeof value.number === 'string' &&
+    (value.format === 'card' || value.format === 'sealed') &&
+    ['PSA', 'BGS', 'Raw'].includes(String(value.grade.grader)) &&
+    (value.currentValue === undefined || typeof value.currentValue === 'number')
+  )
+}
+
+// Acepta ítems guardados por versiones anteriores (solo `cardId`) y los nuevos manuales.
+function isCollectionItem(value: unknown): value is CollectionItem {
+  if (!isRecord(value)) return false
+  return (
+    typeof value.id === 'string' &&
+    typeof value.purchasePrice === 'number' &&
+    typeof value.addedAt === 'string' &&
+    (typeof value.cardId === 'string' || isManualDetails(value.manual))
   )
 }
 
@@ -36,10 +59,44 @@ function readTab(): CollectionTab {
   return TABS.find((tab) => tab === stored) ?? 'all'
 }
 
-function matchesTab(card: TradingCard, tab: CollectionTab): boolean {
-  if (tab === 'sealed') return card.isSealed
-  if (tab === 'graded') return !card.isSealed && card.grade.grader !== 'Raw'
-  if (tab === 'raw') return !card.isSealed && card.grade.grader === 'Raw'
+// Ítems del catálogo cuya carta ya no existe se ignoran.
+function toEntry(item: CollectionItem): CollectionEntry | null {
+  if (item.manual) {
+    const { name, set, number, format, grade, currentValue } = item.manual
+    return {
+      item,
+      name,
+      number,
+      set,
+      variant: '',
+      grade,
+      isSealed: format === 'sealed',
+      image: PLACEHOLDER_IMAGE,
+      currentValue: currentValue ?? item.purchasePrice,
+      monthlyChange: 0,
+    }
+  }
+  const card = cards.find((candidate) => candidate.id === item.cardId)
+  if (!card) return null
+  return {
+    item,
+    name: card.name,
+    number: card.number,
+    set: card.set,
+    variant: card.variant,
+    grade: card.grade,
+    isSealed: card.isSealed,
+    image: card.image,
+    currentValue: card.lastSold,
+    monthlyChange: card.monthlyChange,
+    cardId: card.id,
+  }
+}
+
+function matchesTab(entry: CollectionEntry, tab: CollectionTab): boolean {
+  if (tab === 'sealed') return entry.isSealed
+  if (tab === 'graded') return !entry.isSealed && entry.grade.grader !== 'Raw'
+  if (tab === 'raw') return !entry.isSealed && entry.grade.grader === 'Raw'
   return true
 }
 
@@ -57,31 +114,28 @@ export const useCollectionStore = defineStore('collection', () => {
   })
   watch(tab, (value) => localStorage.setItem(TAB_STORAGE_KEY, value), { flush: 'sync' })
 
-  // Ítems cuya carta ya no existe en el catálogo se ignoran.
   const entries = computed<CollectionEntry[]>(() =>
     items.value.flatMap((item) => {
-      const card = cards.find((candidate) => candidate.id === item.cardId)
-      return card ? [{ item, card }] : []
+      const entry = toEntry(item)
+      return entry ? [entry] : []
     }),
   )
 
-  const visibleEntries = computed(() => entries.value.filter(({ card }) => matchesTab(card, tab.value)))
+  const visibleEntries = computed(() => entries.value.filter((entry) => matchesTab(entry, tab.value)))
 
   const tabCounts = computed<Record<CollectionTab, number>>(() => {
-    const count = (key: CollectionTab) => entries.value.filter(({ card }) => matchesTab(card, key)).length
+    const count = (key: CollectionTab) => entries.value.filter((entry) => matchesTab(entry, key)).length
     return { all: count('all'), graded: count('graded'), raw: count('raw'), sealed: count('sealed') }
   })
 
   const summary = computed(() => {
-    const totalValue = entries.value.reduce((sum, { card }) => sum + card.lastSold, 0)
+    const totalValue = entries.value.reduce((sum, entry) => sum + entry.currentValue, 0)
     const totalCost = entries.value.reduce((sum, { item }) => sum + item.purchasePrice, 0)
     const valueMonthAgo = entries.value.reduce(
-      (sum, { card }) => sum + card.lastSold / (1 + card.monthlyChange / 100),
+      (sum, entry) => sum + entry.currentValue / (1 + entry.monthlyChange / 100),
       0,
     )
-    const sealedSets = [
-      ...new Set(entries.value.filter(({ card }) => card.isSealed).map(({ card }) => card.set)),
-    ]
+    const sealedSets = [...new Set(entries.value.filter((entry) => entry.isSealed).map((entry) => entry.set))]
     return {
       totalValue,
       gain: totalValue - totalCost,
@@ -92,18 +146,17 @@ export const useCollectionStore = defineStore('collection', () => {
     }
   })
 
-  function addItem(cardId: string, purchasePrice: number): void {
-    items.value.push({
-      id: crypto.randomUUID(),
-      cardId,
-      purchasePrice,
-      addedAt: new Date().toISOString().slice(0, 10),
-    })
+  function addItem(draft: CollectionItemDraft): void {
+    items.value.push({ id: crypto.randomUUID(), ...draft })
+  }
+
+  function updateItem(id: string, draft: CollectionItemDraft): void {
+    items.value = items.value.map((item) => (item.id === id ? { id, ...draft } : item))
   }
 
   function removeItem(id: string): void {
     items.value = items.value.filter((item) => item.id !== id)
   }
 
-  return { items, tab, entries, visibleEntries, tabCounts, summary, addItem, removeItem }
+  return { items, tab, entries, visibleEntries, tabCounts, summary, addItem, updateItem, removeItem }
 })
