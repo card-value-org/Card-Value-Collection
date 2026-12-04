@@ -16,6 +16,15 @@
 - Gráfico de evolución de precio en barras SVG con rangos 1M / 6M / 1A / MÁX, tooltip de fecha y precio con mouse o flechas del teclado y variación del período. El historial es mock y se genera de forma determinística desde cada carta (`usePriceHistory`) (CVC-23).
 - Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
 - Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
+- Modal `CollectionItemModal` en Mi Colección para agregar y editar ítems: desde el catálogo (el grado lo define la carta) o manual (nombre, set, número, carta o caja sellada, grader y nota, y valor actual estimado opcional), con costo (>= 0) y fecha de compra. Valida campos requeridos con mensajes junto a cada campo (CVC-26).
+- Eliminar un ítem desde el modal de edición, con confirmación previa. KPIs y lista se actualizan al instante y persisten en localStorage (CVC-26).
+
+### Changed
+- En cada fila de Mi Colección el botón "Quitar" pasa a "Editar"; la fila muestra la fecha de compra y la etiqueta "Manual" en ítems cargados a mano (CVC-26).
+- `CollectionItem` admite ítems manuales (`manual`) y `cardId` pasa a ser opcional; los datos guardados por CVC-25 siguen siendo válidos (CVC-26).
+
+### Removed
+- `AddCollectionItemDialog`, reemplazado por `CollectionItemModal` (CVC-26).
 
 ## 2026-12-02
 
