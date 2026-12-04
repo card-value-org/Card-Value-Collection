@@ -43,6 +43,7 @@ src/
 ├── components/
 │   ├── base/           # Componentes UI genéricos reutilizables
 │   ├── cards/          # Componentes del catálogo y guía de precios
+│   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
 │   └── layout/         # Estructura general (nav superior y ticker de mercado)
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales

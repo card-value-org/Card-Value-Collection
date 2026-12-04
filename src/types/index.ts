@@ -83,6 +83,7 @@ export interface TradingCard {
 export type BadgeTone = 'neutral' | 'psa' | 'bgs' | 'positive' | 'plain'
 export type ButtonVariant = 'primary' | 'crimson' | 'outline' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg'
+export type PriceSize = 'md' | 'lg'
 
 export type Locale = 'es' | 'en' | 'fr'
 

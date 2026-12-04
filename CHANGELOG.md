@@ -7,6 +7,16 @@
 - Tabla editorial con Pop, Liquidez, Tendencia 30D y Última venta; en móvil cada fila pasa a tarjeta con etiquetas visibles. "Ver ficha" aparece al pasar el mouse o con foco de teclado (CVC-21).
 - Componentes `BaseSparkline` (barras verdes/rojas según la tendencia) y `BaseSelect` (select nativo con estilo de chip), store Pinia `useMarketStore` y textos `market.*` en ES/EN/FR (CVC-21).
 - Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-21).
+## 2026-12-02
+
+### Added
+- Pantalla de Inicio editorial en `/`: hero con buscador (envía a `/mercado?q=`), botón "Subir foto" con aviso de "próximamente", enlace a Mercado, vitrina con la carta destacada (inclinación y brillo sutiles) y 3 filas de Últimas Ventas Verificadas; la vitrina y cada venta llevan al detalle de la carta (CVC-18).
+- Componentes `HomeHero`, `HomeSearchBar`, `FeaturedCardShowcase`, `FeaturedCardSlab` y `RecentSalesList` en `src/components/home/`, `BasePrice` en `base/` y selección mock de la portada en `src/data/home.ts` (CVC-18).
+- Tokens `showcase-*`, iguales en Light y Dark, formateadores `formatAmount` y `formatGrade`, y textos `home.*` en ES/EN/FR (CVC-18).
+
+### Changed
+- `formatChange` acepta la cantidad de decimales (por defecto 2) (CVC-18).
+- `HomeView` deja de mostrar la guía de precios, los filtros y la lista de cartas; esos componentes se conservan para usarlos en funcionalidades futuras (CVC-18).
 
 ## 2026-11-26
 
