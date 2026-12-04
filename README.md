@@ -43,12 +43,13 @@ src/
 ├── components/
 │   ├── base/           # Componentes UI genéricos reutilizables
 │   ├── cards/          # Componentes del catálogo y guía de precios
+│   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
 │   └── layout/         # Estructura general (nav superior y ticker de mercado)
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr)
 ├── router/             # Rutas de la aplicación
-├── stores/             # Preferencias globales persistidas localmente
+├── stores/             # Estado global Pinia (preferencias y filtros de Mercado)
 ├── types/              # Interfaces y tipos TypeScript compartidos
 ├── views/              # Pantallas de la aplicación
 ├── App.vue             # Shell con RouterView

@@ -18,7 +18,7 @@ const router = createRouter({
     {
       path: '/mercado',
       name: 'market',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/MarketView.vue'),
       meta: { titleKey: 'nav.market' },
     },
     {

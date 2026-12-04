@@ -3,16 +3,32 @@
 ## 2026-12-04
 
 ### Added
+- Vista Mercado (`/mercado`): índice de precios con barra de filtros combinables (Competición, Grader, Formato y Rango USD), orden (mayor/menor valor, mayor suba 30D, más ventas por mes) y contador de resultados. La lista se actualiza en vivo y muestra `BaseEmptyState` con "Limpiar filtros" si no hay coincidencias (CVC-21).
+- Tabla editorial con Pop, Liquidez, Tendencia 30D y Última venta; en móvil cada fila pasa a tarjeta con etiquetas visibles. "Ver ficha" aparece al pasar el mouse o con foco de teclado (CVC-21).
+- Componentes `BaseSparkline` (barras verdes/rojas según la tendencia) y `BaseSelect` (select nativo con estilo de chip), store Pinia `useMarketStore` y textos `market.*` en ES/EN/FR (CVC-21).
+- Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-21).
+- Toggle "Mesa (lista)" / "Galería (grilla)" en Mercado: la vista elegida se guarda en `usePreferencesStore` (localStorage) y los filtros se mantienen al cambiar (CVC-22).
+- Vista galería con `CardGridTile` (foto protagonista, grado, última venta y tendencia 30D; toda la tarjeta lleva a la ficha) en grilla responsiva de 1 a 4 columnas (CVC-22).
 - Detalle de carta (`/cards/:id`): visor Frente / Dorso (placeholder "Dorso no disponible" si falta la foto), KPIs de Última venta, Tendencia 1M, Pop y Liquidez 30d, y últimas ventas multi-fuente. Si el id no existe se muestra `BaseEmptyState` con vuelta a Mercado (CVC-23).
 - Gráfico de evolución de precio en barras SVG con rangos 1M / 6M / 1A / MÁX, tooltip de fecha y precio con mouse o flechas del teclado y variación del período. El historial es mock y se genera de forma determinística desde cada carta (`usePriceHistory`) (CVC-23).
 - Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
 - Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
-- Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-23).
 - Detalle de carta: tabla de últimas ventas multi-fuente (fuente, fecha, grado y precio) y bloque informativo "Pop Report y valor por grado" (Raw, PSA 9, PSA 10, BGS 9.5) con Pop, valor, barra comparativa, diferencia vs Raw y el grado de la carta resaltado. Se oculta en productos sellados (CVC-24).
 - Campo opcional `grade` en `Sale`, campo `gradeReport` en `TradingCard` y helpers `GRADE_TONES` / `isSameGrade` en `useGrades` (CVC-24).
 
 ### Changed
 - Datos mock: 5 o 6 ventas por carta con grado y fuentes eBay, Goldin, CardHobby, Heritage y PWCC, más su comparativa por grado (CVC-24).
+
+## 2026-12-02
+
+### Added
+- Pantalla de Inicio editorial en `/`: hero con buscador (envía a `/mercado?q=`), botón "Subir foto" con aviso de "próximamente", enlace a Mercado, vitrina con la carta destacada (inclinación y brillo sutiles) y 3 filas de Últimas Ventas Verificadas; la vitrina y cada venta llevan al detalle de la carta (CVC-18).
+- Componentes `HomeHero`, `HomeSearchBar`, `FeaturedCardShowcase`, `FeaturedCardSlab` y `RecentSalesList` en `src/components/home/`, `BasePrice` en `base/` y selección mock de la portada en `src/data/home.ts` (CVC-18).
+- Tokens `showcase-*`, iguales en Light y Dark, formateadores `formatAmount` y `formatGrade`, y textos `home.*` en ES/EN/FR (CVC-18).
+
+### Changed
+- `formatChange` acepta la cantidad de decimales (por defecto 2) (CVC-18).
+- `HomeView` deja de mostrar la guía de precios, los filtros y la lista de cartas; esos componentes se conservan para usarlos en funcionalidades futuras (CVC-18).
 
 ## 2026-11-26
 
