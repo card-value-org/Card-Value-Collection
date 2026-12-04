@@ -82,6 +82,9 @@ export const es = {
     viewCard: 'Ver ficha',
     noResults: 'Ninguna carta coincide con estos filtros.',
     clearFilters: 'Limpiar filtros',
+    layout: 'Vista',
+    layoutList: 'Mesa (lista)',
+    layoutGrid: 'Galería (grilla)',
   },
 }
 

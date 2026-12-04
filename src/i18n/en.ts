@@ -83,5 +83,8 @@ export const en: Messages = {
     viewCard: 'View card',
     noResults: 'No cards match these filters.',
     clearFilters: 'Clear filters',
+    layout: 'View',
+    layoutList: 'Table (list)',
+    layoutGrid: 'Gallery (grid)',
   },
 }

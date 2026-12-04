@@ -7,6 +7,8 @@
 - Tabla editorial con Pop, Liquidez, Tendencia 30D y Última venta; en móvil cada fila pasa a tarjeta con etiquetas visibles. "Ver ficha" aparece al pasar el mouse o con foco de teclado (CVC-21).
 - Componentes `BaseSparkline` (barras verdes/rojas según la tendencia) y `BaseSelect` (select nativo con estilo de chip), store Pinia `useMarketStore` y textos `market.*` en ES/EN/FR (CVC-21).
 - Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-21).
+- Toggle "Mesa (lista)" / "Galería (grilla)" en Mercado: la vista elegida se guarda en `usePreferencesStore` (localStorage) y los filtros se mantienen al cambiar (CVC-22).
+- Vista galería con `CardGridTile` (foto protagonista, grado, última venta y tendencia 30D; toda la tarjeta lleva a la ficha) en grilla responsiva de 1 a 4 columnas (CVC-22).
 
 ## 2026-11-26
 

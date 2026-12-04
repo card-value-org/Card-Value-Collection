@@ -92,6 +92,7 @@ export type CardFormat = 'card' | 'sealed'
 export type PriceRange = 'under-500' | '500-2000' | '2000-5000' | 'over-5000'
 
 export type MarketSort = 'price-desc' | 'price-asc' | 'change-desc' | 'liquidity-desc'
+export type MarketLayout = 'list' | 'grid'
 
 export interface MarketFilters {
   competition: Competition | 'all'
