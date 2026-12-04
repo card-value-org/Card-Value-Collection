@@ -137,6 +137,27 @@ export interface SelectOption<T extends string> {
   label: string
 }
 
+/** `special` agrupa paralelas y autógrafos (todo lo que no es base). */
+export type ChecklistRarity = 'base' | 'parallel' | 'autograph'
+export type ChecklistFilter = 'all' | 'owned' | 'missing' | 'special'
+
+export interface ChecklistCard {
+  /** Único entre todos los sets, ej. 'vamos-campeones-08'. */
+  id: string
+  number: string
+  player: string
+  subset: string
+  variant: string
+  rarity: ChecklistRarity
+}
+
+export interface ChecklistSet {
+  id: string
+  brand: string
+  name: string
+  cards: ChecklistCard[]
+}
+
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */
 type LeafPaths<T> = {
   [K in keyof T & string]: T[K] extends string ? K : `${K}.${LeafPaths<T[K]>}`
