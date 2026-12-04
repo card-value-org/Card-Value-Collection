@@ -3,24 +3,44 @@
 ## 2026-12-04
 
 ### Added
+- Vista Mercado (`/mercado`): índice de precios con barra de filtros combinables (Competición, Grader, Formato y Rango USD), orden (mayor/menor valor, mayor suba 30D, más ventas por mes) y contador de resultados. La lista se actualiza en vivo y muestra `BaseEmptyState` con "Limpiar filtros" si no hay coincidencias (CVC-21).
+- Tabla editorial con Pop, Liquidez, Tendencia 30D y Última venta; en móvil cada fila pasa a tarjeta con etiquetas visibles. "Ver ficha" aparece al pasar el mouse o con foco de teclado (CVC-21).
+- Componentes `BaseSparkline` (barras verdes/rojas según la tendencia) y `BaseSelect` (select nativo con estilo de chip), store Pinia `useMarketStore` y textos `market.*` en ES/EN/FR (CVC-21).
+- Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-21).
+- Toggle "Mesa (lista)" / "Galería (grilla)" en Mercado: la vista elegida se guarda en `usePreferencesStore` (localStorage) y los filtros se mantienen al cambiar (CVC-22).
+- Vista galería con `CardGridTile` (foto protagonista, grado, última venta y tendencia 30D; toda la tarjeta lleva a la ficha) en grilla responsiva de 1 a 4 columnas (CVC-22).
+- Vista Mi Colección (`/coleccion`): KPIs de Valor total (ganancia vs costo), Rendimiento 30d, Cartas (gradeadas / raw) y Producto sellado; tabs Todas / Gradeadas / Raw / Sellado con contador, listado con costo, valor actual y ROI, botón "Quitar" y `BaseEmptyState` si la colección está vacía (CVC-25).
+- Formulario "Cargar carta o caja sellada" (diálogo nativo) para sumar ítems del catálogo con su precio de compra; la misma carta se puede cargar varias veces (CVC-25).
+- Store Pinia `useCollectionStore` con persistencia en localStorage de ítems y tab activa, colección demo inicial (`src/data/collection.ts`) y textos `collection.*` en ES/EN/FR (CVC-25).
+- Detalle de carta (`/cards/:id`): visor Frente / Dorso (placeholder "Dorso no disponible" si falta la foto), KPIs de Última venta, Tendencia 1M, Pop y Liquidez 30d, y últimas ventas multi-fuente. Si el id no existe se muestra `BaseEmptyState` con vuelta a Mercado (CVC-23).
+- Gráfico de evolución de precio en barras SVG con rangos 1M / 6M / 1A / MÁX, tooltip de fecha y precio con mouse o flechas del teclado y variación del período. El historial es mock y se genera de forma determinística desde cada carta (`usePriceHistory`) (CVC-23).
+- Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
+- Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
 - Búsqueda visual por foto en el Buscador Universal: pestaña "Subir foto / imagen" con recuadros de frente (obligatorio) y dorso (opcional), click o arrastrar y soltar, preview con línea de escaneo dorada y Top 3 coincidencias simuladas ordenadas por % de match, cada una con link a `/cards/:id`. Rechaza archivos que no sean JPG, PNG o WEBP con un mensaje claro (CVC-20).
 - Composable `usePhotoSearch`, componentes `PhotoSearchPanel` y `PhotoDropzone`, respuesta mock en `src/data/photoMatches.ts` y dos cartas mock de Messi 2014 Prizm (Base Raw y Red/Blue /149 BGS 9.5) (CVC-20).
 - Token `gold` (`#C9A24D`, igual en Light y Dark) y animación `scan` en Tailwind (CVC-20).
 
 ### Changed
+- La barra de búsqueda de Inicio abre el Buscador Universal con el texto ya escrito; antes enviaba a `/mercado?q=`, que Mercado no leía (CVC-19).
 - `SearchResultItem` acepta un `score` opcional para mostrar el badge "% match" (CVC-20).
+- El botón "Subir foto / imagen" de Inicio abre el Buscador Universal directo en la pestaña de foto (CVC-20).
 
 ### Removed
-- Texto "Próximamente" de la pestaña de foto del buscador (`search.comingSoon`) (CVC-20).
+- Textos "Próximamente" de la búsqueda por foto en el buscador (`search.comingSoon`) y en Inicio (`home.photoComingSoon`) (CVC-20).
 
 ## 2026-12-02
 
 ### Added
+- Pantalla de Inicio editorial en `/`: hero con buscador (envía a `/mercado?q=`), botón "Subir foto" con aviso de "próximamente", enlace a Mercado, vitrina con la carta destacada (inclinación y brillo sutiles) y 3 filas de Últimas Ventas Verificadas; la vitrina y cada venta llevan al detalle de la carta (CVC-18).
+- Componentes `HomeHero`, `HomeSearchBar`, `FeaturedCardShowcase`, `FeaturedCardSlab` y `RecentSalesList` en `src/components/home/`, `BasePrice` en `base/` y selección mock de la portada en `src/data/home.ts` (CVC-18).
+- Tokens `showcase-*`, iguales en Light y Dark, formateadores `formatAmount` y `formatGrade`, y textos `home.*` en ES/EN/FR (CVC-18).
 - Buscador Universal (`UniversalSearchModal`): se abre con Ctrl+K / ⌘K o desde el botón del header, filtra el catálogo mock en vivo por texto (jugador, set, variante, número o certificado) o solo por certificado / UPC, y cada resultado abre `/cards/:id`. Esc o click afuera lo cierran. La pestaña de foto queda visible como "Próximamente" (CVC-19).
 - Store `useSearchStore` y composable `useSearchShortcut` para abrir el buscador desde cualquier pantalla (CVC-19).
 - Campos `cert` y `upc` en `TradingCard`, con valores mock en el catálogo, token `overlay` para el fondo de modales y textos `search.*` en ES/EN/FR (CVC-19).
 
 ### Changed
+- `formatChange` acepta la cantidad de decimales (por defecto 2) (CVC-18).
+- `HomeView` deja de mostrar la guía de precios, los filtros y la lista de cartas; esos componentes se conservan para usarlos en funcionalidades futuras (CVC-18).
 - `useCardSearch` acepta un modo de búsqueda (`text` por defecto o `cert`) (CVC-19).
 
 ## 2026-11-26

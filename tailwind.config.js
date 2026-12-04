@@ -40,6 +40,16 @@ export default {
           up: token('ticker-up'),
           live: token('ticker-live'),
         },
+        showcase: {
+          from: token('showcase-from'),
+          to: token('showcase-to'),
+          gold: token('showcase-gold'),
+          ink: token('showcase-ink'),
+          plate: token('showcase-plate'),
+          up: token('showcase-up'),
+          down: token('showcase-down'),
+          slab: token('showcase-slab'),
+        },
         // Alias legacy
         line: token('border-hairline'),
         negative: token('brand-crimson-text'),

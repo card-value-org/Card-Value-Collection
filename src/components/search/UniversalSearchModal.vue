@@ -13,7 +13,7 @@ import type { CardSearchMode, MessageKey, SearchTab } from '@/types'
 
 // <dialog> nativo: atrapa el foco, cierra con Esc y devuelve el foco al elemento que lo abrió.
 const search = useSearchStore()
-const { isOpen } = storeToRefs(search)
+const { isOpen, initialQuery } = storeToRefs(search)
 const { t } = useI18n()
 
 const dialog = ref<HTMLDialogElement | null>(null)
@@ -31,8 +31,11 @@ const modes: { id: SearchTab; labelKey: MessageKey }[] = [
 const hasQuery = computed(() => query.value.trim() !== '')
 
 watch(isOpen, (open) => {
-  if (open) dialog.value?.showModal()
-  else if (dialog.value?.open) dialog.value.close()
+  if (open) {
+    mode.value = 'text'
+    query.value = initialQuery.value
+    dialog.value?.showModal()
+  } else if (dialog.value?.open) dialog.value.close()
 })
 
 function onClose() {

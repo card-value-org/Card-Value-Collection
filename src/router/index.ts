@@ -18,13 +18,13 @@ const router = createRouter({
     {
       path: '/mercado',
       name: 'market',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/MarketView.vue'),
       meta: { titleKey: 'nav.market' },
     },
     {
       path: '/coleccion',
       name: 'collection',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/CollectionView.vue'),
       meta: { titleKey: 'nav.collection' },
     },
     {
@@ -48,7 +48,8 @@ const router = createRouter({
     {
       path: '/cards/:id',
       name: 'card-detail',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/CardDetailView.vue'),
+      props: true,
       meta: { titleKey: 'nav.cardDetail' },
     },
   ],

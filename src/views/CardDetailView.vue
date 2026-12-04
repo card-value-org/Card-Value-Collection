@@ -1,0 +1,117 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref } from 'vue'
+import { ArrowLeft, Plus, Radar } from 'lucide-vue-next'
+import BaseButton from '@/components/base/BaseButton.vue'
+import BaseEmptyState from '@/components/base/BaseEmptyState.vue'
+import CardImageViewer from '@/components/cards/CardImageViewer.vue'
+import CardRecentSales from '@/components/cards/CardRecentSales.vue'
+import PriceHistoryChart from '@/components/cards/PriceHistoryChart.vue'
+import { formatAmount, formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
+import { useI18n } from '@/composables/useI18n'
+import { cards } from '@/data/cards'
+
+const props = defineProps<{ id: string }>()
+const { t } = useI18n()
+
+const NOTICE_DURATION_MS = 3000
+
+const card = computed(() => cards.find((item) => item.id === props.id))
+
+const kpis = computed(() => {
+  if (!card.value) return []
+  const { lastSold, monthlyChange, population, grade, liquidity } = card.value
+  return [
+    { label: t('cardDetail.lastSold'), value: `$${formatAmount(lastSold)} USD`, tone: 'text-ink-heading' },
+    {
+      label: t('cardDetail.change1m'),
+      value: formatChange(monthlyChange, 1),
+      tone: monthlyChange >= 0 ? 'text-positive' : 'text-negative',
+    },
+    {
+      label: `${t('cardDetail.pop')} ${formatGrade(grade)}`,
+      value: population === null ? formatPopulation(population) : `${formatPopulation(population)} ${t('cardDetail.copies')}`,
+      tone: 'text-ink-heading',
+    },
+    {
+      label: t('cardDetail.liquidity'),
+      value: `${liquidity.salesPerMonth} ${t('cardDetail.sales')}`,
+      tone: 'text-ink-heading',
+    },
+  ]
+})
+
+// Agregar / Seguir todavía no existen: avisan "Próximamente" hasta los tickets de Colección y Radar.
+const showNotice = ref(false)
+let noticeTimer: ReturnType<typeof setTimeout> | undefined
+
+function announceComingSoon(): void {
+  showNotice.value = true
+  clearTimeout(noticeTimer)
+  noticeTimer = setTimeout(() => (showNotice.value = false), NOTICE_DURATION_MS)
+}
+
+onBeforeUnmount(() => clearTimeout(noticeTimer))
+</script>
+
+<template>
+  <main class="flex justify-center px-4 pb-16 pt-6 md:px-8 lg:pt-8">
+    <div class="flex w-full max-w-6xl flex-col gap-6">
+      <RouterLink
+        :to="{ name: 'market' }"
+        class="inline-flex w-fit items-center gap-2 rounded-sm border border-line bg-surface px-3 py-1.5 text-xs font-bold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+        {{ t('cardDetail.backToMarket') }}
+      </RouterLink>
+
+      <div v-if="card" class="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <aside class="flex flex-col gap-4 self-start rounded-sm border border-line bg-subtle p-6">
+          <CardImageViewer :key="card.id" :card="card" />
+          <div class="flex flex-col gap-2">
+            <BaseButton variant="primary" size="sm" block @click="announceComingSoon">
+              <Plus class="mr-2 h-4 w-4" aria-hidden="true" />
+              {{ t('cardDetail.addToCollection') }}
+            </BaseButton>
+            <BaseButton variant="crimson" size="sm" block @click="announceComingSoon">
+              <Radar class="mr-2 h-4 w-4" aria-hidden="true" />
+              {{ t('cardDetail.followRadar') }}
+            </BaseButton>
+          </div>
+          <p role="status" class="min-h-[1.25rem] text-center text-xs font-bold text-ink-muted">
+            <template v-if="showNotice">{{ t('cardDetail.comingSoon') }}</template>
+          </p>
+        </aside>
+
+        <article class="flex min-w-0 flex-col gap-6">
+          <header>
+            <p class="text-sm font-semibold text-brand-crimson-text">{{ card.set }} · {{ card.variant }}</p>
+            <h1 class="mt-2 font-display text-3xl font-bold text-ink-heading md:text-4xl">
+              {{ card.name }} <span class="font-normal text-ink-muted">#{{ card.number }}</span>
+            </h1>
+          </header>
+
+          <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div v-for="kpi in kpis" :key="kpi.label" class="rounded-sm border border-line bg-surface p-4">
+              <dt class="text-xs text-ink-muted">{{ kpi.label }}</dt>
+              <dd class="mt-1 text-xl font-bold tabular-nums" :class="kpi.tone">{{ kpi.value }}</dd>
+            </div>
+          </dl>
+
+          <PriceHistoryChart :key="card.id" :card="card" />
+          <CardRecentSales :card="card" />
+        </article>
+      </div>
+
+      <BaseEmptyState v-else :message="t('cardDetail.notFound')">
+        <template #cta>
+          <RouterLink
+            :to="{ name: 'market' }"
+            class="rounded-sm border border-brand px-3 py-1.5 text-sm font-bold text-brand transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            {{ t('cardDetail.backToMarket') }}
+          </RouterLink>
+        </template>
+      </BaseEmptyState>
+    </div>
+  </main>
+</template>
