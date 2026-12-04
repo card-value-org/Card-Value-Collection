@@ -8,6 +8,11 @@
 - Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
 - Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
 - Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-23).
+- Detalle de carta: tabla de últimas ventas multi-fuente (fuente, fecha, grado y precio) y bloque informativo "Pop Report y valor por grado" (Raw, PSA 9, PSA 10, BGS 9.5) con Pop, valor, barra comparativa, diferencia vs Raw y el grado de la carta resaltado. Se oculta en productos sellados (CVC-24).
+- Campo opcional `grade` en `Sale`, campo `gradeReport` en `TradingCard` y helpers `GRADE_TONES` / `isSameGrade` en `useGrades` (CVC-24).
+
+### Changed
+- Datos mock: 5 o 6 ventas por carta con grado y fuentes eBay, Goldin, CardHobby, Heritage y PWCC, más su comparativa por grado (CVC-24).
 
 ## 2026-11-26
 
