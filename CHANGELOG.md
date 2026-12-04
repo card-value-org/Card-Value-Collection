@@ -7,6 +7,10 @@
 - Tabla editorial con Pop, Liquidez, Tendencia 30D y Última venta; en móvil cada fila pasa a tarjeta con etiquetas visibles. "Ver ficha" aparece al pasar el mouse o con foco de teclado (CVC-21).
 - Componentes `BaseSparkline` (barras verdes/rojas según la tendencia) y `BaseSelect` (select nativo con estilo de chip), store Pinia `useMarketStore` y textos `market.*` en ES/EN/FR (CVC-21).
 - Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-21).
+- Vista Mi Colección (`/coleccion`): KPIs de Valor total (ganancia vs costo), Rendimiento 30d, Cartas (gradeadas / raw) y Producto sellado; tabs Todas / Gradeadas / Raw / Sellado con contador, listado con costo, valor actual y ROI, botón "Quitar" y `BaseEmptyState` si la colección está vacía (CVC-25).
+- Formulario "Cargar carta o caja sellada" (diálogo nativo) para sumar ítems del catálogo con su precio de compra; la misma carta se puede cargar varias veces (CVC-25).
+- Store Pinia `useCollectionStore` con persistencia en localStorage de ítems y tab activa, colección demo inicial (`src/data/collection.ts`) y textos `collection.*` en ES/EN/FR (CVC-25).
+
 ## 2026-12-02
 
 ### Added

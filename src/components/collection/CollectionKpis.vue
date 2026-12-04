@@ -1,0 +1,66 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { formatAmount, formatChange } from '@/composables/useFormatters'
+import { useI18n } from '@/composables/useI18n'
+import { useCollectionStore } from '@/stores/useCollectionStore'
+
+const { t } = useI18n()
+const { summary, tabCounts } = storeToRefs(useCollectionStore())
+
+function signedAmount(value: number): string {
+  return `${value < 0 ? '-' : '+'}$${formatAmount(Math.abs(value))}`
+}
+
+function toneFor(value: number): string {
+  return value >= 0 ? 'text-positive' : 'text-negative'
+}
+
+const kpis = computed(() => {
+  const { totalValue, gain, monthGain, monthChange, sealedSets } = summary.value
+  const { graded, raw, sealed } = tabCounts.value
+  const cardCount = graded + raw
+  return [
+    {
+      label: t('collection.totalValue'),
+      value: `$${formatAmount(totalValue)} USD`,
+      valueTone: 'text-ink-heading',
+      detail: `${signedAmount(gain)} ${t('collection.vsCost')}`,
+      detailTone: toneFor(gain),
+    },
+    {
+      label: t('collection.performance30d'),
+      value: formatChange(monthChange, 1),
+      valueTone: toneFor(monthChange),
+      detail: `${signedAmount(monthGain)} ${t('collection.thisMonth')}`,
+      detailTone: 'text-ink-muted',
+    },
+    {
+      label: t('collection.cardsInCollection'),
+      value: `${cardCount} ${cardCount === 1 ? t('collection.cardOne') : t('collection.cardMany')}`,
+      valueTone: 'text-ink-heading',
+      detail: `${graded} ${t('collection.graded')} · ${raw} ${t('collection.raw')}`,
+      detailTone: 'text-ink-muted',
+    },
+    {
+      label: t('collection.sealedProduct'),
+      value: `${sealed} ${sealed === 1 ? t('collection.boxOne') : t('collection.boxMany')}`,
+      valueTone: 'text-ink-heading',
+      detail: sealedSets.length > 0 ? sealedSets.join(' & ') : t('collection.noSealed'),
+      detailTone: 'text-ink-muted',
+    },
+  ]
+})
+</script>
+
+<template>
+  <section :aria-label="t('collection.summary')">
+    <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div v-for="kpi in kpis" :key="kpi.label" class="flex flex-col gap-1 rounded-sm border border-line bg-surface p-5">
+        <dt class="text-xs text-ink-muted">{{ kpi.label }}</dt>
+        <dd class="font-display text-2xl font-bold tabular-nums" :class="kpi.valueTone">{{ kpi.value }}</dd>
+        <dd class="truncate text-xs font-semibold tabular-nums" :class="kpi.detailTone">{{ kpi.detail }}</dd>
+      </div>
+    </dl>
+  </section>
+</template>

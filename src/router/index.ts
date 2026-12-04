@@ -24,7 +24,7 @@ const router = createRouter({
     {
       path: '/coleccion',
       name: 'collection',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/CollectionView.vue'),
       meta: { titleKey: 'nav.collection' },
     },
     {
