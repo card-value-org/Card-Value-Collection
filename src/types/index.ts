@@ -66,6 +66,10 @@ export interface TradingCard {
   number: string
   variant: string
   grade: CardGrade
+  /** Número de certificado del grader (`null` en cartas Raw y producto sellado). */
+  cert: string | null
+  /** Código de barras del producto sellado (`null` en cartas sueltas). */
+  upc: string | null
   image: string
   /** Foto del dorso; si falta, el visor muestra el placeholder. */
   backImage?: string
@@ -88,6 +92,8 @@ export type ButtonSize = 'sm' | 'md' | 'lg'
 export type PriceSize = 'md' | 'lg'
 
 export type Locale = 'es' | 'en' | 'fr'
+
+export type CardSearchMode = 'text' | 'cert'
 
 export type CardSide = 'front' | 'back'
 export type ChartRange = '1m' | '6m' | '1y' | 'max'

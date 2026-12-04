@@ -2,9 +2,12 @@
 import { watch } from 'vue'
 import AppTopNav from '@/components/layout/AppTopNav.vue'
 import MarketPulseTicker from '@/components/layout/MarketPulseTicker.vue'
+import UniversalSearchModal from '@/components/search/UniversalSearchModal.vue'
+import { useSearchShortcut } from '@/composables/useSearchShortcut'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
 
 const preferences = usePreferencesStore()
+useSearchShortcut()
 
 watch(
   () => preferences.theme,
@@ -23,4 +26,5 @@ watch(
   <AppTopNav />
   <MarketPulseTicker />
   <RouterView />
+  <UniversalSearchModal />
 </template>
