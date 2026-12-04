@@ -85,6 +85,7 @@ export interface TradingCard {
 export type BadgeTone = 'neutral' | 'psa' | 'bgs' | 'positive' | 'plain'
 export type ButtonVariant = 'primary' | 'crimson' | 'outline' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg'
+export type PriceSize = 'md' | 'lg'
 
 export type Locale = 'es' | 'en' | 'fr'
 
@@ -96,6 +97,26 @@ export interface PricePoint {
   date: string
   /** Precio en USD. */
   price: number
+}
+
+export type CardFormat = 'card' | 'sealed'
+
+/** Rangos de precio (USD) del filtro de Mercado: mínimo incluido, máximo excluido. */
+export type PriceRange = 'under-500' | '500-2000' | '2000-5000' | 'over-5000'
+
+export type MarketSort = 'price-desc' | 'price-asc' | 'change-desc' | 'liquidity-desc'
+export type MarketLayout = 'list' | 'grid'
+
+export interface MarketFilters {
+  competition: Competition | 'all'
+  grader: Grader | 'all'
+  format: CardFormat | 'all'
+  range: PriceRange | 'all'
+}
+
+export interface SelectOption<T extends string> {
+  value: T
+  label: string
 }
 
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */
