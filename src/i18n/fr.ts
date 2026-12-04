@@ -83,6 +83,9 @@ export const fr: Messages = {
     viewCard: 'Voir la fiche',
     noResults: 'Aucune carte ne correspond à ces filtres.',
     clearFilters: 'Effacer les filtres',
+    layout: 'Vue',
+    layoutList: 'Tableau (liste)',
+    layoutGrid: 'Galerie (grille)',
   },
   home: {
     eyebrow: 'Guide des prix · Football',
