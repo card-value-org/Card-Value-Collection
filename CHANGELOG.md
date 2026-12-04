@@ -16,6 +16,11 @@
 - Gráfico de evolución de precio en barras SVG con rangos 1M / 6M / 1A / MÁX, tooltip de fecha y precio con mouse o flechas del teclado y variación del período. El historial es mock y se genera de forma determinística desde cada carta (`usePriceHistory`) (CVC-23).
 - Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
 - Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
+- Vista Sets & Checklists (`/checklists`): selector de set (3 sets mock de ~20 cromos entre base, paralelas y autógrafos), tarjeta de progreso con "X / Y cromos (% completado)" y barra, filtros Todas / Tengo / Me faltan / Paralelas y Autos con contador y listado donde toda la fila marca o desmarca "La tengo" / "Me falta" con click, Espacio o Enter (CVC-35).
+- Store Pinia `useChecklistStore` con persistencia en localStorage de cromos marcados, set elegido y filtro activo; checklists mock en `src/data/checklists.ts` con algunas cartas marcadas de inicio, tipos `ChecklistSet`, `ChecklistCard`, `ChecklistRarity` y `ChecklistFilter`, y textos `checklists.*` en ES/EN/FR (CVC-35).
+
+### Changed
+- `BaseSelect` se achica al ancho disponible y recorta con "…" las opciones largas, para que no desborde en móvil (CVC-35).
 
 ### Changed
 - La barra de búsqueda de Inicio abre el Buscador Universal con el texto ya escrito; antes enviaba a `/mercado?q=`, que Mercado no leía (CVC-19).

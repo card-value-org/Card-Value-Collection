@@ -177,6 +177,23 @@ export const es = {
     priceField: 'Precio de compra (USD)',
     invalidPrice: 'Ingresá un precio mayor a 0.',
   },
+  checklists: {
+    overline: 'Checklists oficiales · Fútbol',
+    title: 'Sets & Checklists Oficiales',
+    set: 'Set',
+    progress: 'Progreso de colección',
+    stickers: 'cromos',
+    completed: 'completado',
+    filter: 'Filtrar checklist',
+    all: 'Todas',
+    owned: 'Tengo',
+    missing: 'Me faltan',
+    special: 'Paralelas y Autos',
+    cards: 'Cromos del set',
+    have: 'La tengo',
+    need: 'Me falta',
+    emptyFilter: 'No hay cromos en este filtro.',
+  },
 }
 
 export type Messages = typeof es
