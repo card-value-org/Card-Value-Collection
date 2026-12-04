@@ -9,6 +9,11 @@
 - Formateadores `formatAmount` y `formatGrade`, y decimales configurables en `formatChange` (CVC-21).
 - Toggle "Mesa (lista)" / "Galería (grilla)" en Mercado: la vista elegida se guarda en `usePreferencesStore` (localStorage) y los filtros se mantienen al cambiar (CVC-22).
 - Vista galería con `CardGridTile` (foto protagonista, grado, última venta y tendencia 30D; toda la tarjeta lleva a la ficha) en grilla responsiva de 1 a 4 columnas (CVC-22).
+- Detalle de carta (`/cards/:id`): visor Frente / Dorso (placeholder "Dorso no disponible" si falta la foto), KPIs de Última venta, Tendencia 1M, Pop y Liquidez 30d, y últimas ventas multi-fuente. Si el id no existe se muestra `BaseEmptyState` con vuelta a Mercado (CVC-23).
+- Gráfico de evolución de precio en barras SVG con rangos 1M / 6M / 1A / MÁX, tooltip de fecha y precio con mouse o flechas del teclado y variación del período. El historial es mock y se genera de forma determinística desde cada carta (`usePriceHistory`) (CVC-23).
+- Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
+- Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
+
 ## 2026-12-02
 
 ### Added
