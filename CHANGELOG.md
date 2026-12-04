@@ -12,6 +12,10 @@
 - Vista Mi Colección (`/coleccion`): KPIs de Valor total (ganancia vs costo), Rendimiento 30d, Cartas (gradeadas / raw) y Producto sellado; tabs Todas / Gradeadas / Raw / Sellado con contador, listado con costo, valor actual y ROI, botón "Quitar" y `BaseEmptyState` si la colección está vacía (CVC-25).
 - Formulario "Cargar carta o caja sellada" (diálogo nativo) para sumar ítems del catálogo con su precio de compra; la misma carta se puede cargar varias veces (CVC-25).
 - Store Pinia `useCollectionStore` con persistencia en localStorage de ítems y tab activa, colección demo inicial (`src/data/collection.ts`) y textos `collection.*` en ES/EN/FR (CVC-25).
+- Detalle de carta (`/cards/:id`): visor Frente / Dorso (placeholder "Dorso no disponible" si falta la foto), KPIs de Última venta, Tendencia 1M, Pop y Liquidez 30d, y últimas ventas multi-fuente. Si el id no existe se muestra `BaseEmptyState` con vuelta a Mercado (CVC-23).
+- Gráfico de evolución de precio en barras SVG con rangos 1M / 6M / 1A / MÁX, tooltip de fecha y precio con mouse o flechas del teclado y variación del período. El historial es mock y se genera de forma determinística desde cada carta (`usePriceHistory`) (CVC-23).
+- Botones "Agregar a Mi Colección" y "Seguir en Radar" con aviso "Próximamente" hasta que existan esas secciones (CVC-23).
+- Campo opcional `backImage` en `TradingCard`, tipos `CardSide`, `ChartRange` y `PricePoint`, y textos `cardDetail.*` en ES/EN/FR (CVC-23).
 
 ## 2026-12-02
 

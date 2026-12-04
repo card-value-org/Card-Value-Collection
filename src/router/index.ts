@@ -48,7 +48,8 @@ const router = createRouter({
     {
       path: '/cards/:id',
       name: 'card-detail',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/CardDetailView.vue'),
+      props: true,
       meta: { titleKey: 'nav.cardDetail' },
     },
   ],
