@@ -55,3 +55,12 @@ src/
 └── main.ts             # Punto de entrada
 docs/PROJECT_PLAN.md    # Plan, fases y decisiones del proyecto
 ```
+
+<img width="1893" height="924" alt="image" src="https://github.com/user-attachments/assets/9a109fde-a11e-4296-990e-9532d67b5bcd" />
+
+
+
+<img width="1914" height="912" alt="image" src="https://github.com/user-attachments/assets/97bcb753-f3d2-4172-97d2-ec2a6da0f77d" />
+
+
+<img width="1906" height="909" alt="image" src="https://github.com/user-attachments/assets/9233a9fc-292a-42d3-8e6b-58dcfa8a2bf4" />
