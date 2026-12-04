@@ -148,7 +148,6 @@ export const es = {
     searchLabel: 'Buscar cartas',
     searchPlaceholder: 'Buscá por jugador, set, ID/certificado o subí una foto…',
     uploadPhoto: 'Subir foto / imagen',
-    photoComingSoon: 'La búsqueda por foto estará disponible próximamente.',
     exploreMarket: 'Explorar mercado, cotizaciones y estadísticas',
     featured: 'Carta destacada · Mercado',
     viewCard: 'Ver ficha',

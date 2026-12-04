@@ -149,7 +149,6 @@ export const fr: Messages = {
     searchLabel: 'Rechercher des cartes',
     searchPlaceholder: 'Recherchez par joueur, set, ID/certificat ou importez une photo…',
     uploadPhoto: 'Importer photo / image',
-    photoComingSoon: 'La recherche par photo sera bientôt disponible.',
     exploreMarket: 'Explorer le marché, les cotes et les statistiques',
     featured: 'Carte à la une · Marché',
     viewCard: 'Voir la fiche',

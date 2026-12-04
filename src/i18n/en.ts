@@ -149,7 +149,6 @@ export const en: Messages = {
     searchLabel: 'Search cards',
     searchPlaceholder: 'Search by player, set, ID/certificate or upload a photo…',
     uploadPhoto: 'Upload photo / image',
-    photoComingSoon: 'Photo search will be available soon.',
     exploreMarket: 'Explore market, prices and stats',
     featured: 'Featured card · Market',
     viewCard: 'View card',
