@@ -22,9 +22,10 @@ interface FormState {
   format: CardFormat
   grader: Grader
   gradeValue: string
-  cost: string
+  /** v-model en `type="number"` entrega número (o '' si está vacío). */
+  cost: string | number
   date: string
-  currentValue: string
+  currentValue: string | number
 }
 
 const GRADE_VALUES = ['10', '9.5', '9', '8.5', '8', '7.5', '7', '6', '5', '4', '3', '2', '1']
@@ -119,8 +120,12 @@ function close(): void {
   dialog.value?.close()
 }
 
-function parseAmount(value: string): number | null {
-  if (value.trim() === '') return null
+function isBlank(value: string | number): boolean {
+  return String(value).trim() === ''
+}
+
+function parseAmount(value: string | number): number | null {
+  if (isBlank(value)) return null
   const amount = Number(value)
   return Number.isFinite(amount) ? amount : null
 }
@@ -132,10 +137,10 @@ function validate(): Partial<Record<Field, MessageKey>> {
     if (!form.name.trim()) result.name = 'collection.required'
     if (!form.set.trim()) result.set = 'collection.required'
     const value = parseAmount(form.currentValue)
-    if (form.currentValue.trim() !== '' && (value === null || value < 0)) result.currentValue = 'collection.invalidValue'
+    if (!isBlank(form.currentValue) && (value === null || value < 0)) result.currentValue = 'collection.invalidValue'
   }
   const cost = parseAmount(form.cost)
-  if (form.cost.trim() === '') result.cost = 'collection.required'
+  if (isBlank(form.cost)) result.cost = 'collection.required'
   else if (cost === null || cost < 0) result.cost = 'collection.invalidCost'
   if (!form.date) result.date = 'collection.required'
   else if (Number.isNaN(Date.parse(form.date)) || form.date > today()) result.date = 'collection.invalidDate'
