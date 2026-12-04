@@ -49,7 +49,7 @@ src/
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr)
 ├── router/             # Rutas de la aplicación
-├── stores/             # Preferencias globales persistidas localmente
+├── stores/             # Estado global Pinia (preferencias y filtros de Mercado)
 ├── types/              # Interfaces y tipos TypeScript compartidos
 ├── views/              # Pantallas de la aplicación
 ├── App.vue             # Shell con RouterView
