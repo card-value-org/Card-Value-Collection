@@ -6,10 +6,12 @@ import BrandLogo from '@/components/base/BrandLogo.vue'
 import { useI18n } from '@/composables/useI18n'
 import { navItems } from '@/data/navigation'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
+import { useSearchStore } from '@/stores/useSearchStore'
 import type { Locale } from '@/types'
 
 const route = useRoute()
 const { t } = useI18n()
+const search = useSearchStore()
 const { theme, currency, locale } = storeToRefs(usePreferencesStore())
 
 const locales: Locale[] = ['es', 'en', 'fr']
@@ -42,6 +44,8 @@ const control =
           :class="control"
           class="inline-flex items-center gap-2 bg-surface px-2.5 lg:px-3"
           :aria-label="t('actions.searchPhoto')"
+          aria-haspopup="dialog"
+          @click="search.open()"
         >
           <Search class="h-4 w-4 lg:hidden" aria-hidden="true" />
           <span class="hidden lg:inline">{{ t('actions.searchPhoto') }}</span>

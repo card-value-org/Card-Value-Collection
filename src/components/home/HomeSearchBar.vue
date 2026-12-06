@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 import { ArrowRight } from 'lucide-vue-next'
 import BaseButton from '@/components/base/BaseButton.vue'
 import { useI18n } from '@/composables/useI18n'
+import { useSearchStore } from '@/stores/useSearchStore'
 
-// Buscador de portada: envía la búsqueda a /mercado. La búsqueda por foto llega en otro ticket.
-const router = useRouter()
+// Buscador de portada: abre el Buscador Universal con el texto escrito. La búsqueda por foto llega en otro ticket.
+const searchStore = useSearchStore()
 const { t } = useI18n()
 
 const query = ref('')
 const showPhotoNotice = ref(false)
 
 function search() {
-  const q = query.value.trim()
-  router.push({ name: 'market', query: q ? { q } : {} })
+  searchStore.open(query.value.trim())
+  query.value = ''
 }
 </script>
 

@@ -18,6 +18,8 @@
   --color-brand-crimson-soft: #f9ecec;
   --color-border-hairline: #e5e1d8;
   --color-positive: #15803d;
+  /* Fondo detrás de modales: oscuro en ambos temas. */
+  --color-overlay: #0b0b0e;
 
   /* Iguales en Light y Dark (Figma · 01 Inicio): la cinta y el ticker no cambian con el tema. */
   --color-ribbon-mid: #ffffff;
