@@ -22,12 +22,10 @@
 ### Changed
 - En cada fila de Mi Colección el botón "Quitar" pasa a "Editar"; la fila muestra la fecha de compra y la etiqueta "Manual" en ítems cargados a mano (CVC-26).
 - `CollectionItem` admite ítems manuales (`manual`) y `cardId` pasa a ser opcional; los datos guardados por CVC-25 siguen siendo válidos (CVC-26).
+- La barra de búsqueda de Inicio abre el Buscador Universal con el texto ya escrito; antes enviaba a `/mercado?q=`, que Mercado no leía (CVC-19).
 
 ### Removed
 - `AddCollectionItemDialog`, reemplazado por `CollectionItemModal` (CVC-26).
-
-### Changed
-- La barra de búsqueda de Inicio abre el Buscador Universal con el texto ya escrito; antes enviaba a `/mercado?q=`, que Mercado no leía (CVC-19).
 
 ## 2026-12-02
 
