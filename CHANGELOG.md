@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07
+
+### Added
+- Vista Watchlist & Radar (`/radar`): panel de Alertas de Precio Objetivo con formulario (carta del catálogo + precio objetivo; una alerta por carta, si ya existe se actualiza), badge rojo con campana cuando la última venta baja al target o menos, link a la ficha, botón Eliminar y `BaseEmptyState` si no hay alertas (CVC-36).
+- Panel de Subastas Activas (eBay, Goldin y CardHobby) con puja actual, cantidad de pujas y cuenta regresiva que se actualiza cada minuto ("Finalizada" al terminar); cada subasta lleva a la ficha de la carta (CVC-36).
+- Store Pinia `useRadarStore` con persistencia de alertas en localStorage, mock `src/data/radar.ts` (2 alertas demo y 3 subastas), composable `useCountdown` (`useNow`, `formatRemaining`), tipos `PriceAlert`, `PriceAlertEntry`, `AuctionHouse` y `RadarAuction`, y textos `radar.*` en ES/EN/FR (CVC-36).
+
 ## 2026-12-04
 
 ### Added

@@ -143,6 +143,32 @@ export interface SelectOption<T extends string> {
   label: string
 }
 
+/** Alerta de compra: se activa cuando la última venta baja hasta `targetPrice` (USD) o menos. */
+export interface PriceAlert {
+  id: string
+  cardId: string
+  targetPrice: number
+}
+
+export interface PriceAlertEntry {
+  alert: PriceAlert
+  card: TradingCard
+  isTriggered: boolean
+}
+
+export type AuctionHouse = 'eBay' | 'Goldin' | 'CardHobby'
+
+export interface RadarAuction {
+  id: string
+  cardId: string
+  house: AuctionHouse
+  /** Puja actual en USD. */
+  currentBid: number
+  bids: number
+  /** Cierre en milisegundos desde epoch (`Date.now()`). */
+  endsAt: number
+}
+
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */
 type LeafPaths<T> = {
   [K in keyof T & string]: T[K] extends string ? K : `${K}.${LeafPaths<T[K]>}`
