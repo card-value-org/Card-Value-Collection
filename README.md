@@ -44,6 +44,7 @@ src/
 │   ├── base/           # Componentes UI genéricos reutilizables
 │   ├── cards/          # Componentes del catálogo y guía de precios
 │   ├── collection/     # KPIs, tabs, listado y formulario de Mi Colección
+│   ├── compare/        # Selectores, columnas y gráfico del Comparador
 │   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
 │   ├── layout/         # Estructura general (nav superior y ticker de mercado)
 │   └── search/         # Buscador Universal (modal global, Ctrl+K)

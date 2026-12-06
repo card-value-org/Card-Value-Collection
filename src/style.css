@@ -18,6 +18,10 @@
   --color-brand-crimson-soft: #f9ecec;
   --color-border-hairline: #e5e1d8;
   --color-positive: #15803d;
+  /* Series del comparador (validadas para daltonismo): identidad de cada carta en el gráfico. */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
   /* Fondo detrás de modales: oscuro en ambos temas. */
   --color-overlay: #0b0b0e;
 
@@ -53,6 +57,9 @@
   --color-brand-crimson-soft: #2e1216;
   --color-border-hairline: #262936;
   --color-positive: #4ade80;
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
 }
 
 @layer base {

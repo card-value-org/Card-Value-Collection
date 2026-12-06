@@ -177,6 +177,24 @@ export const es = {
     priceField: 'Precio de compra (USD)',
     invalidPrice: 'Ingresá un precio mayor a 0.',
   },
+  compare: {
+    overline: 'Comparador · Fútbol',
+    title: 'Comparador de Cartas Lado a Lado',
+    pickCards: 'Elegir cartas para comparar',
+    card: 'Carta',
+    none: 'Ninguna',
+    needTwo: 'Elegí al menos 2 cartas para compararlas lado a lado.',
+    metrics: 'Métricas de las cartas',
+    trend: 'Tendencia (1M)',
+    population: 'Población (Pop)',
+    liquidity: 'Liquidez',
+    salesPerMonth: 'ventas/mes',
+    chartTitle: 'Evolución de precio comparada',
+    chartHint: 'Variación % desde el inicio del rango.',
+    chartLabel: 'Gráfico comparado. Usá las flechas izquierda y derecha para recorrer cada punto.',
+    legend: 'Cartas del gráfico',
+    change: 'Variación',
+  },
 }
 
 export type Messages = typeof es
