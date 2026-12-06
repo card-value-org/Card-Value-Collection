@@ -77,6 +77,10 @@ export interface TradingCard {
   number: string
   variant: string
   grade: CardGrade
+  /** Número de certificado del grader (`null` en cartas Raw y producto sellado). */
+  cert: string | null
+  /** Código de barras del producto sellado (`null` en cartas sueltas). */
+  upc: string | null
   image: string
   /** Foto del dorso; si falta, el visor muestra el placeholder. */
   backImage?: string
@@ -102,6 +106,8 @@ export type PriceSize = 'md' | 'lg'
 
 export type Locale = 'es' | 'en' | 'fr'
 
+export type CardSearchMode = 'text' | 'cert'
+
 export type CardSide = 'front' | 'back'
 export type ChartRange = '1m' | '6m' | '1y' | 'max'
 
@@ -125,6 +131,24 @@ export interface MarketFilters {
   grader: Grader | 'all'
   format: CardFormat | 'all'
   range: PriceRange | 'all'
+}
+
+/** Una copia comprada; la misma carta puede aparecer varias veces con distinto costo. */
+export interface CollectionItem {
+  id: string
+  cardId: string
+  /** Precio de compra en USD. */
+  purchasePrice: number
+  /** Fecha ISO `AAAA-MM-DD`. */
+  addedAt: string
+}
+
+export type CollectionTab = 'all' | 'graded' | 'raw' | 'sealed'
+
+/** Ítem de la colección unido a su carta del catálogo. */
+export interface CollectionEntry {
+  item: CollectionItem
+  card: TradingCard
 }
 
 export interface SelectOption<T extends string> {
