@@ -28,6 +28,11 @@ export default {
         },
         hairline: token('border-hairline'),
         positive: token('positive'),
+        series: {
+          1: token('series-1'),
+          2: token('series-2'),
+          3: token('series-3'),
+        },
         overlay: token('overlay'),
         gold: token('gold'),
         ribbon: {

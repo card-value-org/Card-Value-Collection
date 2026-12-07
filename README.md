@@ -45,6 +45,7 @@ src/
 │   ├── cards/          # Componentes del catálogo y guía de precios
 │   ├── checklists/     # Progreso, filtros y filas de Sets & Checklists
 │   ├── collection/     # KPIs, tabs, listado y formulario de Mi Colección
+│   ├── compare/        # Selectores, columnas y gráfico del Comparador
 │   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
 │   ├── layout/         # Estructura general (nav superior y ticker de mercado)
 │   ├── radar/          # Alertas de precio objetivo y subastas activas del Radar

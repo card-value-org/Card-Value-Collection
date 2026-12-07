@@ -3,6 +3,10 @@
 ## 2026-12-07
 
 ### Added
+- Vista Comparador (`/comparar`): 3 selectores (Carta 1/2/3, el que no se usa queda en "Ninguna" y no se puede repetir carta) y una columna por carta con foto, set y grado, precio, Tendencia 1M, Pop y liquidez alineados con `tabular-nums`; cada carta lleva a su ficha. Con menos de 2 cartas se muestra una guía con `BaseEmptyState` (CVC-37).
+- Gráfico de evolución comparada: líneas superpuestas en % de variación desde el inicio del rango (1M / 6M / 1A / MÁX, reutiliza `buildPriceHistory`), leyenda con la variación de cada carta, tooltip con mouse o flechas del teclado y tabla oculta para lectores de pantalla (CVC-37).
+- La selección se guarda en la URL (`/comparar?ids=a,b,c`): se mantiene al recargar y se puede compartir; sin `ids` arranca con Messi, Yamal y Maradona. Composable `useCompareSelection` (CVC-37).
+- Tokens `series-1/2/3` (azul, naranja y verde agua, validados para daltonismo en Light y Dark) para identificar cada carta en el gráfico, y textos `compare.*` en ES/EN/FR (CVC-37).
 - Vista Watchlist & Radar (`/radar`): panel de Alertas de Precio Objetivo con formulario (carta del catálogo + precio objetivo; una alerta por carta, si ya existe se actualiza), badge rojo con campana cuando la última venta baja al target o menos, link a la ficha, botón Eliminar y `BaseEmptyState` si no hay alertas (CVC-36).
 - Panel de Subastas Activas (eBay, Goldin y CardHobby) con puja actual, cantidad de pujas y cuenta regresiva que se actualiza cada minuto ("Finalizada" al terminar); cada subasta lleva a la ficha de la carta (CVC-36).
 - Store Pinia `useRadarStore` con persistencia de alertas en localStorage, mock `src/data/radar.ts` (2 alertas demo y 3 subastas), composable `useCountdown` (`useNow`, `formatRemaining`), tipos `PriceAlert`, `PriceAlertEntry`, `AuctionHouse` y `RadarAuction`, y textos `radar.*` en ES/EN/FR (CVC-36).

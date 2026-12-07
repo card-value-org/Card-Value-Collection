@@ -42,7 +42,7 @@ const router = createRouter({
     {
       path: '/comparar',
       name: 'compare',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/CompareView.vue'),
       meta: { titleKey: 'nav.compare' },
     },
     {
