@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref } from 'vue'
 import { ArrowLeft, Plus, Radar } from 'lucide-vue-next'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseEmptyState from '@/components/base/BaseEmptyState.vue'
+import CardGradeReport from '@/components/cards/CardGradeReport.vue'
 import CardImageViewer from '@/components/cards/CardImageViewer.vue'
 import CardRecentSales from '@/components/cards/CardRecentSales.vue'
 import PriceHistoryChart from '@/components/cards/PriceHistoryChart.vue'
@@ -99,6 +100,7 @@ onBeforeUnmount(() => clearTimeout(noticeTimer))
 
           <PriceHistoryChart :key="card.id" :card="card" />
           <CardRecentSales :card="card" />
+          <CardGradeReport v-if="card.gradeReport?.length" :entries="card.gradeReport" :current-grade="card.grade" />
         </article>
       </div>
 
