@@ -36,7 +36,7 @@ const router = createRouter({
     {
       path: '/radar',
       name: 'radar',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/RadarView.vue'),
       meta: { titleKey: 'nav.radar' },
     },
     {

@@ -238,6 +238,27 @@ export const es = {
     need: 'Me falta',
     emptyFilter: 'No hay cromos en este filtro.',
   },
+  radar: {
+    overline: 'Watchlist · Subastas en vivo',
+    title: 'Watchlist & Radar de Subastas',
+    alertsTitle: 'Alertas de Precio Objetivo',
+    newAlert: 'Nueva alerta',
+    cardField: 'Carta o caja',
+    targetField: 'Precio objetivo (USD)',
+    addAlert: 'Agregar alerta',
+    updateAlert: 'Actualizar alerta',
+    invalidTarget: 'Ingresá un precio objetivo mayor a 0.',
+    target: 'Target',
+    current: 'Actual',
+    triggered: 'Alerta activada',
+    removeAlert: 'Eliminar alerta',
+    noAlerts: 'Todavía no tenés alertas de precio. Elegí una carta y su precio objetivo.',
+    auctionsTitle: 'Subastas Activas (eBay · Goldin · CardHobby)',
+    bidOne: 'puja',
+    bidMany: 'pujas',
+    endsIn: 'Quedan',
+    ended: 'Finalizada',
+  },
 }
 
 export type Messages = typeof es

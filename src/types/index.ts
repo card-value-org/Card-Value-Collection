@@ -203,7 +203,31 @@ export interface SelectOption<T extends string> {
   value: T
   label: string
 }
+/** Alerta de compra: se activa cuando la última venta baja hasta `targetPrice` (USD) o menos. */
+export interface PriceAlert {
+  id: string
+  cardId: string
+  targetPrice: number
+}
 
+export interface PriceAlertEntry {
+  alert: PriceAlert
+  card: TradingCard
+  isTriggered: boolean
+}
+
+export type AuctionHouse = 'eBay' | 'Goldin' | 'CardHobby'
+
+export interface RadarAuction {
+  id: string
+  cardId: string
+  house: AuctionHouse
+  /** Puja actual en USD. */
+  currentBid: number
+  bids: number
+  /** Cierre en milisegundos desde epoch (`Date.now()`). */
+  endsAt: number
+}
 /** `special` agrupa paralelas y autógrafos (todo lo que no es base). */
 export type ChecklistRarity = 'base' | 'parallel' | 'autograph'
 export type ChecklistFilter = 'all' | 'owned' | 'missing' | 'special'
