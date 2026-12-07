@@ -149,22 +149,54 @@ export interface MarketFilters {
   range: PriceRange | 'all'
 }
 
-/** Una copia comprada; la misma carta puede aparecer varias veces con distinto costo. */
+/** Datos de un ítem cargado a mano (no está en el catálogo). */
+export interface ManualItemDetails {
+  name: string
+  set: string
+  /** Puede quedar vacío (ej. cajas selladas). */
+  number: string
+  format: CardFormat
+  /** En cajas selladas es siempre `Raw`. */
+  grade: CardGrade
+  /** Valor actual estimado en USD; si falta, se usa el costo. */
+  currentValue?: number
+}
+
+/**
+ * Una copia comprada; la misma carta puede aparecer varias veces con distinto costo.
+ * Viene del catálogo (`cardId`) o se carga a mano (`manual`).
+ */
 export interface CollectionItem {
   id: string
-  cardId: string
+  cardId?: string
+  manual?: ManualItemDetails
   /** Precio de compra en USD. */
   purchasePrice: number
-  /** Fecha ISO `AAAA-MM-DD`. */
+  /** Fecha de compra ISO `AAAA-MM-DD`. */
   addedAt: string
 }
 
+export type CollectionItemDraft = Omit<CollectionItem, 'id'>
+
 export type CollectionTab = 'all' | 'graded' | 'raw' | 'sealed'
 
-/** Ítem de la colección unido a su carta del catálogo. */
+/** Ítem listo para mostrar: une catálogo y datos manuales en una misma forma. */
 export interface CollectionEntry {
   item: CollectionItem
-  card: TradingCard
+  name: string
+  number: string
+  set: string
+  /** Variante del catálogo; vacía en ítems manuales. */
+  variant: string
+  grade: CardGrade
+  isSealed: boolean
+  image: string
+  /** Valor actual en USD. */
+  currentValue: number
+  /** Variación de 30 días; 0 en ítems manuales (no hay historial). */
+  monthlyChange: number
+  /** Solo los ítems del catálogo tienen ficha. */
+  cardId?: string
 }
 
 export interface SelectOption<T extends string> {

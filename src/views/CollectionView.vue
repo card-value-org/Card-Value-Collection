@@ -4,21 +4,25 @@ import { storeToRefs } from 'pinia'
 import { Plus } from 'lucide-vue-next'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseEmptyState from '@/components/base/BaseEmptyState.vue'
-import AddCollectionItemDialog from '@/components/collection/AddCollectionItemDialog.vue'
+import CollectionItemModal from '@/components/collection/CollectionItemModal.vue'
 import CollectionItemRow from '@/components/collection/CollectionItemRow.vue'
 import CollectionKpis from '@/components/collection/CollectionKpis.vue'
 import CollectionTabs from '@/components/collection/CollectionTabs.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useCollectionStore } from '@/stores/useCollectionStore'
+import type { CollectionItem } from '@/types'
 
 const { t } = useI18n()
-const collection = useCollectionStore()
-const { entries, visibleEntries } = storeToRefs(collection)
+const { entries, visibleEntries } = storeToRefs(useCollectionStore())
 
-const addDialog = ref<InstanceType<typeof AddCollectionItemDialog> | null>(null)
+const itemModal = ref<InstanceType<typeof CollectionItemModal> | null>(null)
 
 function openAddDialog(): void {
-  addDialog.value?.open()
+  itemModal.value?.openNew()
+}
+
+function openEditDialog(item: CollectionItem): void {
+  itemModal.value?.openEdit(item)
 }
 </script>
 
@@ -44,7 +48,7 @@ function openAddDialog(): void {
           <h2 id="collection-items-title" class="sr-only">{{ t('collection.items') }}</h2>
           <ul v-if="visibleEntries.length > 0" class="rounded-sm border border-line bg-surface">
             <li v-for="entry in visibleEntries" :key="entry.item.id" class="border-b border-line last:border-b-0">
-              <CollectionItemRow :entry="entry" @remove="collection.removeItem" />
+              <CollectionItemRow :entry="entry" @edit="openEditDialog" />
             </li>
           </ul>
           <p v-else class="rounded-sm border border-line bg-surface p-6 text-center text-sm text-ink-muted">
@@ -63,6 +67,6 @@ function openAddDialog(): void {
       </BaseEmptyState>
     </div>
 
-    <AddCollectionItemDialog ref="addDialog" />
+    <CollectionItemModal ref="itemModal" />
   </main>
 </template>
