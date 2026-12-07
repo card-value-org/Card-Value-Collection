@@ -34,6 +34,7 @@ export default {
           3: token('series-3'),
         },
         overlay: token('overlay'),
+        gold: token('gold'),
         ribbon: {
           mid: token('ribbon-mid'),
         },
@@ -65,6 +66,15 @@ export default {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         display: ['"Playfair Display"', 'Georgia', 'serif'],
+      },
+      keyframes: {
+        scan: {
+          '0%, 100%': { top: '0%' },
+          '50%': { top: 'calc(100% - 2px)' },
+        },
+      },
+      animation: {
+        scan: 'scan 1.6s ease-in-out infinite',
       },
     },
   },

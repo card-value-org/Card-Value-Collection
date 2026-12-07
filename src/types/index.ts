@@ -57,6 +57,17 @@ export interface Sale {
   /** Precio en USD. */
   price: number
   source: SaleSource
+  /** Grado vendido; si falta, es el de la carta. */
+  grade?: CardGrade
+}
+
+/** Valor de referencia y población certificada de un grado (Pop Report, solo informativo). */
+export interface GradeReportEntry {
+  grade: CardGrade
+  /** Precio de referencia en USD. */
+  price: number
+  /** Copias certificadas; `null` en Raw. */
+  population: number | null
 }
 
 export interface TradingCard {
@@ -83,6 +94,8 @@ export interface TradingCard {
   /** Precios de venta de los últimos 30 días, del más antiguo al más reciente. */
   sparkline: number[]
   recentSales: Sale[]
+  /** Comparativa por grado; los productos sellados no la tienen. */
+  gradeReport?: GradeReportEntry[]
   isSealed: boolean
 }
 
@@ -94,6 +107,22 @@ export type PriceSize = 'md' | 'lg'
 export type Locale = 'es' | 'en' | 'fr'
 
 export type CardSearchMode = 'text' | 'cert'
+
+export type SearchTab = CardSearchMode | 'photo'
+
+export type PhotoSide = 'front' | 'back'
+
+export interface UploadedPhoto {
+  name: string
+  /** URL temporal (`blob:`) para el preview; se libera al reemplazar o descartar la foto. */
+  url: string
+}
+
+export interface PhotoMatch {
+  card: TradingCard
+  /** Porcentaje de coincidencia (0–100). */
+  score: number
+}
 
 export type CardSide = 'front' | 'back'
 export type ChartRange = '1m' | '6m' | '1y' | 'max'
@@ -120,27 +149,104 @@ export interface MarketFilters {
   range: PriceRange | 'all'
 }
 
-/** Una copia comprada; la misma carta puede aparecer varias veces con distinto costo. */
+/** Datos de un ítem cargado a mano (no está en el catálogo). */
+export interface ManualItemDetails {
+  name: string
+  set: string
+  /** Puede quedar vacío (ej. cajas selladas). */
+  number: string
+  format: CardFormat
+  /** En cajas selladas es siempre `Raw`. */
+  grade: CardGrade
+  /** Valor actual estimado en USD; si falta, se usa el costo. */
+  currentValue?: number
+}
+
+/**
+ * Una copia comprada; la misma carta puede aparecer varias veces con distinto costo.
+ * Viene del catálogo (`cardId`) o se carga a mano (`manual`).
+ */
 export interface CollectionItem {
   id: string
-  cardId: string
+  cardId?: string
+  manual?: ManualItemDetails
   /** Precio de compra en USD. */
   purchasePrice: number
-  /** Fecha ISO `AAAA-MM-DD`. */
+  /** Fecha de compra ISO `AAAA-MM-DD`. */
   addedAt: string
 }
 
+export type CollectionItemDraft = Omit<CollectionItem, 'id'>
+
 export type CollectionTab = 'all' | 'graded' | 'raw' | 'sealed'
 
-/** Ítem de la colección unido a su carta del catálogo. */
+/** Ítem listo para mostrar: une catálogo y datos manuales en una misma forma. */
 export interface CollectionEntry {
   item: CollectionItem
-  card: TradingCard
+  name: string
+  number: string
+  set: string
+  /** Variante del catálogo; vacía en ítems manuales. */
+  variant: string
+  grade: CardGrade
+  isSealed: boolean
+  image: string
+  /** Valor actual en USD. */
+  currentValue: number
+  /** Variación de 30 días; 0 en ítems manuales (no hay historial). */
+  monthlyChange: number
+  /** Solo los ítems del catálogo tienen ficha. */
+  cardId?: string
 }
 
 export interface SelectOption<T extends string> {
   value: T
   label: string
+}
+/** Alerta de compra: se activa cuando la última venta baja hasta `targetPrice` (USD) o menos. */
+export interface PriceAlert {
+  id: string
+  cardId: string
+  targetPrice: number
+}
+
+export interface PriceAlertEntry {
+  alert: PriceAlert
+  card: TradingCard
+  isTriggered: boolean
+}
+
+export type AuctionHouse = 'eBay' | 'Goldin' | 'CardHobby'
+
+export interface RadarAuction {
+  id: string
+  cardId: string
+  house: AuctionHouse
+  /** Puja actual en USD. */
+  currentBid: number
+  bids: number
+  /** Cierre en milisegundos desde epoch (`Date.now()`). */
+  endsAt: number
+}
+/** `special` agrupa paralelas y autógrafos (todo lo que no es base). */
+export type ChecklistRarity = 'base' | 'parallel' | 'autograph'
+export type ChecklistFilter = 'all' | 'owned' | 'missing' | 'special'
+
+export interface ChecklistCard {
+  /** Único entre todos los sets, ej. 'vamos-campeones-08'. */
+  id: string
+  number: string
+  player: string
+  subset: string
+  variant: string
+  rarity: ChecklistRarity
+}
+
+export interface ChecklistSet {
+  id: string
+  brand: string
+  name: string
+  cards: ChecklistCard[]
 }
 
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */

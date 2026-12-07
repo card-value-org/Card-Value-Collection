@@ -1,0 +1,82 @@
+import { defineStore } from 'pinia'
+import { computed, ref, watch } from 'vue'
+import { checklistSets, demoOwnedCardIds } from '@/data/checklists'
+import type { ChecklistCard, ChecklistFilter, ChecklistSet } from '@/types'
+
+const OWNED_STORAGE_KEY = 'cvc-checklist-owned'
+const SET_STORAGE_KEY = 'cvc-checklist-set'
+const FILTER_STORAGE_KEY = 'cvc-checklist-filter'
+const FILTERS: readonly ChecklistFilter[] = ['all', 'owned', 'missing', 'special']
+
+// Sin datos guardados se cargan las marcas demo; si lo guardado está dañado, se descarta.
+function readOwned(): string[] {
+  const stored = localStorage.getItem(OWNED_STORAGE_KEY)
+  if (stored === null) return [...demoOwnedCardIds]
+  try {
+    const parsed: unknown = JSON.parse(stored)
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+function readSetId(): string {
+  const stored = localStorage.getItem(SET_STORAGE_KEY)
+  return checklistSets.find((set) => set.id === stored)?.id ?? checklistSets[0].id
+}
+
+function readFilter(): ChecklistFilter {
+  const stored = localStorage.getItem(FILTER_STORAGE_KEY)
+  return FILTERS.find((filter) => filter === stored) ?? 'all'
+}
+
+export const useChecklistStore = defineStore('checklist', () => {
+  const ownedIds = ref<string[]>(readOwned())
+  const selectedSetId = ref<string>(readSetId())
+  const filter = ref<ChecklistFilter>(readFilter())
+
+  watch(ownedIds, (value) => localStorage.setItem(OWNED_STORAGE_KEY, JSON.stringify(value)), {
+    deep: true,
+    flush: 'sync',
+  })
+  watch(selectedSetId, (value) => localStorage.setItem(SET_STORAGE_KEY, value), { flush: 'sync' })
+  watch(filter, (value) => localStorage.setItem(FILTER_STORAGE_KEY, value), { flush: 'sync' })
+
+  const ownedSet = computed(() => new Set(ownedIds.value))
+
+  const selectedSet = computed<ChecklistSet>(
+    () => checklistSets.find((set) => set.id === selectedSetId.value) ?? checklistSets[0],
+  )
+
+  function isOwned(cardId: string): boolean {
+    return ownedSet.value.has(cardId)
+  }
+
+  function matchesFilter(card: ChecklistCard, key: ChecklistFilter): boolean {
+    if (key === 'owned') return isOwned(card.id)
+    if (key === 'missing') return !isOwned(card.id)
+    if (key === 'special') return card.rarity !== 'base'
+    return true
+  }
+
+  const visibleCards = computed(() => selectedSet.value.cards.filter((card) => matchesFilter(card, filter.value)))
+
+  const filterCounts = computed<Record<ChecklistFilter, number>>(() => {
+    const count = (key: ChecklistFilter) => selectedSet.value.cards.filter((card) => matchesFilter(card, key)).length
+    return { all: count('all'), owned: count('owned'), missing: count('missing'), special: count('special') }
+  })
+
+  const progress = computed(() => {
+    const total = selectedSet.value.cards.length
+    const owned = filterCounts.value.owned
+    return { owned, total, percent: total === 0 ? 0 : (owned / total) * 100 }
+  })
+
+  function toggleOwned(cardId: string): void {
+    ownedIds.value = isOwned(cardId)
+      ? ownedIds.value.filter((id) => id !== cardId)
+      : [...ownedIds.value, cardId]
+  }
+
+  return { selectedSetId, filter, selectedSet, visibleCards, filterCounts, progress, isOwned, toggleOwned }
+})

@@ -24,6 +24,8 @@
   --color-series-3: #00b894;
   /* Fondo detrás de modales: oscuro en ambos temas. */
   --color-overlay: #0b0b0e;
+  /* Dorado de acento (línea de escaneo del buscador por foto): igual en ambos temas. */
+  --color-gold: #c9a24d;
 
   /* Iguales en Light y Dark (Figma · 01 Inicio): la cinta y el ticker no cambian con el tema. */
   --color-ribbon-mid: #ffffff;

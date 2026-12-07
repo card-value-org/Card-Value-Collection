@@ -9,13 +9,13 @@ const model = defineModel<T>({ required: true })
 
 <template>
   <label
-    class="relative inline-flex items-center gap-1 rounded-sm border px-3 py-2 text-xs font-bold tracking-wide transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
+    class="relative inline-flex max-w-full items-center gap-1 rounded-sm border px-3 py-2 text-xs font-bold tracking-wide transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
     :class="active ? 'border-brand bg-brand text-canvas' : 'border-line bg-canvas text-ink-heading hover:bg-subtle'"
   >
-    <span>{{ label }}:</span>
+    <span class="shrink-0">{{ label }}:</span>
     <select
       v-model="model"
-      class="cursor-pointer appearance-none bg-transparent pr-4 font-bold focus:outline-none"
+      class="min-w-0 cursor-pointer appearance-none truncate bg-transparent pr-4 font-bold focus:outline-none"
     >
       <option v-for="option in options" :key="option.value" :value="option.value" class="bg-canvas text-ink">
         {{ option.label }}
