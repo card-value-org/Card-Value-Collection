@@ -75,7 +75,7 @@ const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
       </p>
       <RouterLink
         :to="{ name: 'card-detail', params: { id: card.id } }"
-        class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-crimson-text transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"
+        class="inline-flex items-center gap-1 py-2 text-xs font-bold uppercase tracking-wider text-brand-crimson-text transition-opacity md:py-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"
       >
         {{ t('market.viewCard') }}
         <span class="sr-only">: {{ card.name }} #{{ card.number }}</span>

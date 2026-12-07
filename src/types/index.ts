@@ -5,6 +5,7 @@ export interface NavItem {
   id: string
   labelKey: MessageKey
   to: string
+  icon: Component
 }
 
 export interface MarketPulseItem {

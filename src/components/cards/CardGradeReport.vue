@@ -32,8 +32,35 @@ const rows = computed(() => {
       <p class="mt-1 text-xs text-ink-muted">{{ t('cardDetail.gradeReportNote') }}</p>
     </header>
 
-    <div class="overflow-x-auto">
-      <table class="w-full min-w-[32rem] text-sm">
+    <ul class="flex flex-col md:hidden">
+      <li
+        v-for="row in rows"
+        :key="row.label"
+        class="flex flex-col gap-2 border-b border-line px-2 py-3 last:border-b-0"
+        :class="{ 'bg-brand/5': row.isCurrent }"
+        :aria-current="row.isCurrent ? 'true' : undefined"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <span class="flex flex-wrap items-center gap-2">
+            <BaseBadge :tone="GRADE_TONES[row.grade.grader]">{{ row.label }}</BaseBadge>
+            <span v-if="row.isCurrent" class="text-xs font-bold text-brand-crimson-text">{{ t('cardDetail.thisCard') }}</span>
+          </span>
+          <span class="font-bold tabular-nums text-ink-heading">${{ formatAmount(row.price) }}</span>
+        </div>
+        <span class="block h-2.5 rounded-sm bg-subtle" aria-hidden="true">
+          <span class="block h-full rounded-sm" :class="row.isCurrent ? 'bg-brand-crimson' : 'bg-brand'" :style="{ width: row.barWidth }" />
+        </span>
+        <p class="flex justify-between gap-3 text-xs tabular-nums text-ink-muted">
+          <span>{{ t('cardDetail.pop') }} {{ formatPopulation(row.population) }}</span>
+          <span v-if="row.vsRaw !== null" class="font-bold" :class="row.vsRaw >= 0 ? 'text-positive' : 'text-negative'">
+            {{ formatChange(row.vsRaw, 0) }} {{ t('cardDetail.vsRaw') }}
+          </span>
+          <span v-else>{{ t('cardDetail.base') }}</span>
+        </p>
+      </li>
+    </ul>
+    <div class="hidden md:block">
+      <table class="w-full text-sm">
         <thead>
           <tr class="border-b-2 border-brand text-left text-xs font-bold uppercase tracking-wider text-ink-heading">
             <th scope="col" class="py-2 pr-4">{{ t('cardDetail.grade') }}</th>

@@ -10,6 +10,15 @@
 - Vista Watchlist & Radar (`/radar`): panel de Alertas de Precio Objetivo con formulario (carta del catálogo + precio objetivo; una alerta por carta, si ya existe se actualiza), badge rojo con campana cuando la última venta baja al target o menos, link a la ficha, botón Eliminar y `BaseEmptyState` si no hay alertas (CVC-36).
 - Panel de Subastas Activas (eBay, Goldin y CardHobby) con puja actual, cantidad de pujas y cuenta regresiva que se actualiza cada minuto ("Finalizada" al terminar); cada subasta lleva a la ficha de la carta (CVC-36).
 - Store Pinia `useRadarStore` con persistencia de alertas en localStorage, mock `src/data/radar.ts` (2 alertas demo y 3 subastas), composable `useCountdown` (`useNow`, `formatRemaining`), tipos `PriceAlert`, `PriceAlertEntry`, `AuctionHouse` y `RadarAuction`, y textos `radar.*` en ES/EN/FR (CVC-36).
+- Barra de navegación inferior en móvil (menos de 768px), adaptada de Figma 03 · Mobile App: Inicio, Mercado, Mi colección y "Más" (abre Checklists, Radar y Comparar; se cierra con Esc, al tocar afuera o al navegar). `navItems` suma el ícono de cada sección (CVC-38).
+
+### Changed
+- QA responsive a 390px: en móvil el menú superior se oculta y el encabezado queda en una sola fila (logo + controles); el contenido deja lugar para la barra inferior (CVC-38).
+- Detalle de carta: "Últimas ventas" y "Pop Report" pasan de tabla con scroll horizontal a tarjetas en móvil; la imagen se limita a un ancho cómodo (CVC-38).
+- Los tooltips de los gráficos de Detalle y Comparador se alinean al borde cuando el punto está cerca de un extremo, para no salirse de la pantalla (`useTooltipAnchor`) (CVC-38).
+- Botones de Inicio ("Subir foto" / "Buscar") pasan a otra fila si no entran; botones chicos (Editar, eliminar alerta, Ver ficha, cerrar modales) con área táctil más grande en móvil; los modales usan `dvh` para no quedar tapados por la barra del navegador (CVC-38).
+- Al cambiar de sección (barra inferior, menú o links) la página arranca arriba de todo; con Atrás/Adelante se recupera la posición y en el Comparador cambiar de carta no mueve el scroll (CVC-38).
+- Tocar la sección en la que ya se está (barra inferior, "Más" o menú superior) sube al inicio de la página con scroll suave, sin perder la query actual (`useSectionLink`) (CVC-38).
 
 ## 2026-12-04
 

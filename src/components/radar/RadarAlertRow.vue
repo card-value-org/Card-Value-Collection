@@ -36,7 +36,7 @@ const title = computed(() => {
       <BaseBadge v-else tone="neutral">{{ t('radar.current') }}: ${{ formatAmount(entry.card.lastSold) }}</BaseBadge>
       <button
         type="button"
-        class="rounded-sm p-1.5 text-ink-muted transition-colors hover:bg-subtle hover:text-brand-crimson-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+        class="rounded-sm p-2.5 text-ink-muted md:p-1.5 transition-colors hover:bg-subtle hover:text-brand-crimson-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
         :aria-label="`${t('radar.removeAlert')}: ${title}`"
         @click="$emit('remove', entry.alert.id)"
       >

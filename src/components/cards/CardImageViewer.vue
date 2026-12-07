@@ -23,7 +23,7 @@ const imageAlt = computed(
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
+  <div class="mx-auto flex w-full max-w-xs flex-col gap-3 lg:max-w-none">
     <figure class="relative flex aspect-[3/4] items-center justify-center rounded-sm border-2 border-brand-crimson bg-canvas p-6">
       <img :src="imageSrc" :alt="imageAlt" class="h-full w-full object-contain" :class="{ 'opacity-40': missingBack }" />
       <figcaption

@@ -47,7 +47,7 @@ src/
 │   ├── collection/     # KPIs, tabs, listado y formulario de Mi Colección
 │   ├── compare/        # Selectores, columnas y gráfico del Comparador
 │   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
-│   ├── layout/         # Estructura general (nav superior y ticker de mercado)
+│   ├── layout/         # Estructura general (nav superior, barra inferior móvil y ticker)
 │   ├── radar/          # Alertas de precio objetivo y subastas activas del Radar
 │   └── search/         # Buscador Universal (modal global, Ctrl+K: texto, certificado y foto)
 ├── composables/        # Lógica reactiva reutilizable

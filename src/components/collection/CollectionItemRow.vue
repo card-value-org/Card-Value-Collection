@@ -78,7 +78,7 @@ const roi = computed(() => {
 
     <button
       type="button"
-      class="inline-flex w-fit items-center gap-2 rounded-sm border border-line px-3 py-1.5 text-xs font-bold text-ink-heading transition-colors hover:border-brand hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      class="inline-flex w-fit items-center gap-2 rounded-sm border border-line px-3 py-2.5 text-xs md:py-1.5 font-bold text-ink-heading transition-colors hover:border-brand hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       @click="$emit('edit', entry.item)"
     >
       <Pencil class="h-3.5 w-3.5" aria-hidden="true" />
