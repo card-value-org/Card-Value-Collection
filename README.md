@@ -46,7 +46,7 @@ src/
 │   ├── collection/     # KPIs, tabs, listado y formulario de Mi Colección
 │   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
 │   ├── layout/         # Estructura general (nav superior y ticker de mercado)
-│   └── search/         # Buscador Universal (modal global, Ctrl+K)
+│   └── search/         # Buscador Universal (modal global, Ctrl+K: texto, certificado y foto)
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr)

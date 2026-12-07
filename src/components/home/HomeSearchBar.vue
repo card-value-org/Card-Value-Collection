@@ -5,12 +5,11 @@ import BaseButton from '@/components/base/BaseButton.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useSearchStore } from '@/stores/useSearchStore'
 
-// Buscador de portada: abre el Buscador Universal con el texto escrito. La búsqueda por foto llega en otro ticket.
+// Buscador de portada: abre el Buscador Universal con el texto escrito o directo en la pestaña de foto.
 const searchStore = useSearchStore()
 const { t } = useI18n()
 
 const query = ref('')
-const showPhotoNotice = ref(false)
 
 function search() {
   searchStore.open(query.value.trim())
@@ -19,7 +18,8 @@ function search() {
 </script>
 
 <template>
-  <div>
+  <!-- pb-7 conserva el espacio que antes ocupaba el aviso de "próximamente". -->
+  <div class="pb-7">
     <form
       role="search"
       class="flex flex-col gap-2 rounded-sm border-2 border-brand bg-surface p-2 focus-within:ring-2 focus-within:ring-brand/30 sm:flex-row sm:items-center"
@@ -40,7 +40,7 @@ function search() {
           variant="crimson"
           size="sm"
           class="flex-1 uppercase tracking-wider sm:flex-none"
-          @click="showPhotoNotice = true"
+          @click="searchStore.open('', 'photo')"
         >
           {{ t('home.uploadPhoto') }}
         </BaseButton>
@@ -50,9 +50,5 @@ function search() {
         </BaseButton>
       </div>
     </form>
-
-    <p role="status" class="mt-2 min-h-5 text-sm text-ink-muted">
-      {{ showPhotoNotice ? t('home.photoComingSoon') : '' }}
-    </p>
   </div>
 </template>

@@ -57,6 +57,17 @@ export interface Sale {
   /** Precio en USD. */
   price: number
   source: SaleSource
+  /** Grado vendido; si falta, es el de la carta. */
+  grade?: CardGrade
+}
+
+/** Valor de referencia y población certificada de un grado (Pop Report, solo informativo). */
+export interface GradeReportEntry {
+  grade: CardGrade
+  /** Precio de referencia en USD. */
+  price: number
+  /** Copias certificadas; `null` en Raw. */
+  population: number | null
 }
 
 export interface TradingCard {
@@ -83,6 +94,8 @@ export interface TradingCard {
   /** Precios de venta de los últimos 30 días, del más antiguo al más reciente. */
   sparkline: number[]
   recentSales: Sale[]
+  /** Comparativa por grado; los productos sellados no la tienen. */
+  gradeReport?: GradeReportEntry[]
   isSealed: boolean
 }
 
@@ -94,6 +107,22 @@ export type PriceSize = 'md' | 'lg'
 export type Locale = 'es' | 'en' | 'fr'
 
 export type CardSearchMode = 'text' | 'cert'
+
+export type SearchTab = CardSearchMode | 'photo'
+
+export type PhotoSide = 'front' | 'back'
+
+export interface UploadedPhoto {
+  name: string
+  /** URL temporal (`blob:`) para el preview; se libera al reemplazar o descartar la foto. */
+  url: string
+}
+
+export interface PhotoMatch {
+  card: TradingCard
+  /** Porcentaje de coincidencia (0–100). */
+  score: number
+}
 
 export type CardSide = 'front' | 'back'
 export type ChartRange = '1m' | '6m' | '1y' | 'max'
