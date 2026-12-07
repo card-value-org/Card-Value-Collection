@@ -23,6 +23,8 @@
 - Campo opcional `grade` en `Sale`, campo `gradeReport` en `TradingCard` y helpers `GRADE_TONES` / `isSameGrade` en `useGrades` (CVC-24).
 - Modal `CollectionItemModal` en Mi Colección para agregar y editar ítems: desde el catálogo (el grado lo define la carta) o manual (nombre, set, número, carta o caja sellada, grader y nota, y valor actual estimado opcional), con costo (>= 0) y fecha de compra. Valida campos requeridos con mensajes junto a cada campo (CVC-26).
 - Eliminar un ítem desde el modal de edición, con confirmación previa. KPIs y lista se actualizan al instante y persisten en localStorage (CVC-26).
+- Vista Sets & Checklists (`/checklists`): selector de set (3 sets mock de ~20 cromos entre base, paralelas y autógrafos), tarjeta de progreso con "X / Y cromos (% completado)" y barra, filtros Todas / Tengo / Me faltan / Paralelas y Autos con contador y listado donde toda la fila marca o desmarca "La tengo" / "Me falta" con click, Espacio o Enter (CVC-35).
+- Store Pinia `useChecklistStore` con persistencia en localStorage de cromos marcados, set elegido y filtro activo; checklists mock en `src/data/checklists.ts` con algunas cartas marcadas de inicio, tipos `ChecklistSet`, `ChecklistCard`, `ChecklistRarity` y `ChecklistFilter`, y textos `checklists.*` en ES/EN/FR (CVC-35).
 ### Changed
 - Datos mock: 5 o 6 ventas por carta con grado y fuentes eBay, Goldin, CardHobby, Heritage y PWCC, más su comparativa por grado (CVC-24).
 - La barra de búsqueda de Inicio abre el Buscador Universal con el texto ya escrito; antes enviaba a `/mercado?q=`, que Mercado no leía (CVC-19).
@@ -30,6 +32,7 @@
 - El botón "Subir foto / imagen" de Inicio abre el Buscador Universal directo en la pestaña de foto (CVC-20).
 - En cada fila de Mi Colección el botón "Quitar" pasa a "Editar"; la fila muestra la fecha de compra y la etiqueta "Manual" en ítems cargados a mano (CVC-26).
 - `CollectionItem` admite ítems manuales (`manual`) y `cardId` pasa a ser opcional; los datos guardados por CVC-25 siguen siendo válidos (CVC-26).
+- `BaseSelect` se achica al ancho disponible y recorta con "…" las opciones largas, para que no desborde en móvil (CVC-35).
 ### Removed
 - Textos "Próximamente" de la búsqueda por foto en el buscador (`search.comingSoon`) y en Inicio (`home.photoComingSoon`) (CVC-20).
 - `AddCollectionItemDialog`, reemplazado por `CollectionItemModal` (CVC-26).

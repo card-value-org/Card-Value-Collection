@@ -221,6 +221,23 @@ export const es = {
     invalidValue: 'Ingresá un valor mayor o igual a 0.',
     invalidDate: 'Ingresá una fecha válida que no sea futura.',
   },
+  checklists: {
+    overline: 'Checklists oficiales · Fútbol',
+    title: 'Sets & Checklists Oficiales',
+    set: 'Set',
+    progress: 'Progreso de colección',
+    stickers: 'cromos',
+    completed: 'completado',
+    filter: 'Filtrar checklist',
+    all: 'Todas',
+    owned: 'Tengo',
+    missing: 'Me faltan',
+    special: 'Paralelas y Autos',
+    cards: 'Cromos del set',
+    have: 'La tengo',
+    need: 'Me falta',
+    emptyFilter: 'No hay cromos en este filtro.',
+  },
 }
 
 export type Messages = typeof es
