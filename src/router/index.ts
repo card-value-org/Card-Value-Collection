@@ -30,7 +30,7 @@ const router = createRouter({
     {
       path: '/checklists',
       name: 'checklists',
-      component: () => import('@/views/PlaceholderView.vue'),
+      component: () => import('@/views/ChecklistsView.vue'),
       meta: { titleKey: 'nav.checklists' },
     },
     {

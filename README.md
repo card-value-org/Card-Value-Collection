@@ -43,16 +43,17 @@ src/
 ├── components/
 │   ├── base/           # Componentes UI genéricos reutilizables
 │   ├── cards/          # Componentes del catálogo y guía de precios
+│   ├── checklists/     # Progreso, filtros y filas de Sets & Checklists
 │   ├── collection/     # KPIs, tabs, listado y formulario de Mi Colección
 │   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
 │   ├── layout/         # Estructura general (nav superior y ticker de mercado)
 │   ├── radar/          # Alertas de precio objetivo y subastas activas del Radar
-│   └── search/         # Buscador Universal (modal global, Ctrl+K)
+│   └── search/         # Buscador Universal (modal global, Ctrl+K: texto, certificado y foto)
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr)
 ├── router/             # Rutas de la aplicación
-├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, colección y radar)
+├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, colección, checklists y radar)
 ├── types/              # Interfaces y tipos TypeScript compartidos
 ├── views/              # Pantallas de la aplicación
 ├── App.vue             # Shell con RouterView
