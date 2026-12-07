@@ -108,6 +108,22 @@ export type Locale = 'es' | 'en' | 'fr'
 
 export type CardSearchMode = 'text' | 'cert'
 
+export type SearchTab = CardSearchMode | 'photo'
+
+export type PhotoSide = 'front' | 'back'
+
+export interface UploadedPhoto {
+  name: string
+  /** URL temporal (`blob:`) para el preview; se libera al reemplazar o descartar la foto. */
+  url: string
+}
+
+export interface PhotoMatch {
+  card: TradingCard
+  /** Porcentaje de coincidencia (0–100). */
+  score: number
+}
+
 export type CardSide = 'front' | 'back'
 export type ChartRange = '1m' | '6m' | '1y' | 'max'
 
