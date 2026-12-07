@@ -207,14 +207,14 @@ defineExpose({ openNew, openEdit })
     aria-labelledby="item-modal-title"
     class="m-auto w-[min(36rem,calc(100%-2rem))] rounded-sm border-2 border-brand bg-canvas p-0 text-ink backdrop:bg-ink-heading/60"
   >
-    <form class="flex max-h-[90vh] flex-col gap-5 overflow-y-auto p-6" novalidate @submit.prevent="submit">
+    <form class="flex max-h-[90vh] max-h-[90dvh] flex-col gap-5 overflow-y-auto p-6" novalidate @submit.prevent="submit">
       <header class="flex items-start justify-between gap-4">
         <h2 id="item-modal-title" class="font-display text-2xl font-bold text-ink-heading">
           {{ editingId ? t('collection.editTitle') : t('collection.addTitle') }}
         </h2>
         <button
           type="button"
-          class="rounded-sm p-1 text-ink-muted hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+          class="-m-1 rounded-sm p-2 text-ink-muted hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
           :aria-label="t('actions.cancel')"
           @click="close"
         >

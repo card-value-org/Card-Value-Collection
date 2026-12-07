@@ -4,6 +4,7 @@ import { formatAmount, formatChange } from '@/composables/useFormatters'
 import type { CompareSlot } from '@/composables/useCompareSelection'
 import { useI18n } from '@/composables/useI18n'
 import { buildPriceHistory, formatDate } from '@/composables/usePriceHistory'
+import { tooltipAnchor } from '@/composables/useTooltipAnchor'
 import type { ChartRange, MessageKey } from '@/types'
 
 // Líneas superpuestas en % de variación desde el inicio del rango: así se comparan cartas de precios muy distintos.
@@ -92,9 +93,7 @@ const activeLabel = computed(() =>
     : `${activeDate.value}: ${activeRows.value.map((row) => `${row.name} ${formatChange(row.value, 1)}`).join(', ')}`,
 )
 
-const tooltipLeft = computed(() =>
-  activeIndex.value === null ? '50%' : `${Math.min(Math.max(xPercent(activeIndex.value), 15), 85)}%`,
-)
+const tooltipStyle = computed(() => tooltipAnchor(activeIndex.value === null ? 50 : xPercent(activeIndex.value)))
 
 function onPointerMove(event: PointerEvent): void {
   const target = event.currentTarget as HTMLElement
@@ -207,8 +206,8 @@ function onFocus(): void {
             aria-hidden="true"
           />
           <div
-            class="pointer-events-none absolute top-1 z-10 -translate-x-1/2 whitespace-nowrap rounded-sm bg-ink-heading px-3 py-2 text-xs text-canvas"
-            :style="{ left: tooltipLeft }"
+            class="pointer-events-none absolute top-1 z-10 whitespace-nowrap rounded-sm bg-ink-heading px-3 py-2 text-xs text-canvas"
+            :style="tooltipStyle"
             aria-hidden="true"
           >
             <p class="mb-1 opacity-80">{{ activeDate }}</p>

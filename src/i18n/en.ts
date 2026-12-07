@@ -25,6 +25,8 @@ export const en: Messages = {
     mainNav: 'Main navigation',
     language: 'Language',
     currency: 'Currency',
+    more: 'More',
+    moreSections: 'More sections',
   },
   theme: {
     dark: 'Dark',

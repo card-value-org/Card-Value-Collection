@@ -24,6 +24,8 @@ export const es = {
     mainNav: 'Navegación principal',
     language: 'Idioma',
     currency: 'Moneda',
+    more: 'Más',
+    moreSections: 'Más secciones',
   },
   theme: {
     dark: 'Oscuro',

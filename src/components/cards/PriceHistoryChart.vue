@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { formatAmount, formatChange } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { buildPriceHistory, formatDate } from '@/composables/usePriceHistory'
+import { tooltipAnchor } from '@/composables/useTooltipAnchor'
 import type { ChartRange, MessageKey, TradingCard } from '@/types'
 
 const props = defineProps<{ card: TradingCard }>()
@@ -45,12 +46,9 @@ const activePoint = computed(() =>
   activeIndex.value === null ? null : (points.value[activeIndex.value] ?? null),
 )
 
-// El tooltip se ancla a la barra activa, sin salirse de los bordes del gráfico.
-const tooltipLeft = computed(() => {
-  if (activeIndex.value === null) return '50%'
-  const percent = ((activeIndex.value + 0.5) / points.value.length) * 100
-  return `${Math.min(Math.max(percent, 12), 88)}%`
-})
+const tooltipStyle = computed(() =>
+  tooltipAnchor(activeIndex.value === null ? 50 : ((activeIndex.value + 0.5) / points.value.length) * 100),
+)
 
 const firstDate = computed(() => formatPointDate(points.value[0]?.date))
 const lastDate = computed(() => formatPointDate(points.value[points.value.length - 1]?.date))
@@ -122,8 +120,8 @@ function jumpTo(index: number): void {
     >
       <p
         v-if="activePoint"
-        class="pointer-events-none absolute top-2 z-10 -translate-x-1/2 whitespace-nowrap rounded-sm bg-ink-heading px-3 py-1.5 text-xs text-canvas"
-        :style="{ left: tooltipLeft }"
+        class="pointer-events-none absolute top-2 z-10 whitespace-nowrap rounded-sm bg-ink-heading px-3 py-1.5 text-xs text-canvas"
+        :style="tooltipStyle"
         aria-hidden="true"
       >
         {{ formatPointDate(activePoint.date) }} ·

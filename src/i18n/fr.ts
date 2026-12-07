@@ -25,6 +25,8 @@ export const fr: Messages = {
     mainNav: 'Navigation principale',
     language: 'Langue',
     currency: 'Devise',
+    more: 'Plus',
+    moreSections: 'Autres sections',
   },
   theme: {
     dark: 'Sombre',

@@ -2,6 +2,7 @@
 import { watch } from 'vue'
 import AppTopNav from '@/components/layout/AppTopNav.vue'
 import MarketPulseTicker from '@/components/layout/MarketPulseTicker.vue'
+import MobileTabBar from '@/components/layout/MobileTabBar.vue'
 import UniversalSearchModal from '@/components/search/UniversalSearchModal.vue'
 import { useSearchShortcut } from '@/composables/useSearchShortcut'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
@@ -25,6 +26,10 @@ watch(
 <template>
   <AppTopNav />
   <MarketPulseTicker />
-  <RouterView />
+  <!-- En móvil se deja lugar abajo para que la barra fija no tape el final del contenido. -->
+  <div class="pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+    <RouterView />
+  </div>
+  <MobileTabBar />
   <UniversalSearchModal />
 </template>

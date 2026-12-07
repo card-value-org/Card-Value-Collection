@@ -70,7 +70,7 @@ function onDialogClick(event: MouseEvent) {
     @mousedown="onDialogMousedown"
     @click="onDialogClick"
   >
-    <div class="flex max-h-[85vh] flex-col gap-5 p-5 md:p-7">
+    <div class="flex max-h-[85vh] max-h-[85dvh] flex-col gap-5 p-5 md:p-7">
       <header class="flex items-start justify-between gap-4">
         <h2
           id="search-title"
@@ -80,7 +80,7 @@ function onDialogClick(event: MouseEvent) {
         </h2>
         <button
           type="button"
-          class="text-ink-muted transition-colors hover:text-ink-heading"
+          class="-m-2 p-2 text-ink-muted transition-colors hover:text-ink-heading"
           :aria-label="t('search.close')"
           @click="search.close()"
         >

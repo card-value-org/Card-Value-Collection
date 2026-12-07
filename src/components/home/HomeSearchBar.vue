@@ -35,16 +35,16 @@ function search() {
         />
       </label>
 
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
         <BaseButton
           variant="crimson"
           size="sm"
-          class="flex-1 uppercase tracking-wider sm:flex-none"
+          class="flex-auto whitespace-nowrap uppercase tracking-wider sm:flex-none"
           @click="searchStore.open('', 'photo')"
         >
           {{ t('home.uploadPhoto') }}
         </BaseButton>
-        <BaseButton type="submit" size="sm" class="flex-1 gap-1.5 uppercase tracking-wider sm:flex-none">
+        <BaseButton type="submit" size="sm" class="flex-auto gap-1.5 whitespace-nowrap uppercase tracking-wider sm:flex-none">
           {{ t('actions.search') }}
           <ArrowRight class="h-4 w-4" aria-hidden="true" />
         </BaseButton>
