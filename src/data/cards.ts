@@ -1,7 +1,12 @@
-import type { TradingCard } from '@/types'
+import type { CardGrade, TradingCard } from '@/types'
 
 // Precios y ventas mock basados en el diseño de Figma (02 · Explorar / Price Guide).
 const placeholderImage = '/cards/placeholder-card.svg'
+
+const RAW: CardGrade = { grader: 'Raw' }
+const PSA_9: CardGrade = { grader: 'PSA', value: 9 }
+const PSA_10: CardGrade = { grader: 'PSA', value: 10 }
+const BGS_9_5: CardGrade = { grader: 'BGS', value: 9.5 }
 
 export const cards: TradingCard[] = [
   {
@@ -22,9 +27,18 @@ export const cards: TradingCard[] = [
     liquidity: { level: 'high', salesPerMonth: 14 },
     sparkline: [4100, 4180, 4150, 4390, 4520, 4700, 4850],
     recentSales: [
-      { date: '2026-11-19', price: 4850, source: 'eBay Best Offer' },
-      { date: '2026-11-12', price: 4700, source: 'Goldin Auctions' },
-      { date: '2026-11-04', price: 4520, source: 'eBay Subasta' },
+      { date: '2026-11-19', price: 4850, source: 'eBay Best Offer', grade: PSA_10 },
+      { date: '2026-11-14', price: 4720, source: 'Goldin Auctions', grade: PSA_10 },
+      { date: '2026-11-08', price: 3980, source: 'CardHobby', grade: BGS_9_5 },
+      { date: '2026-11-04', price: 4520, source: 'eBay Subasta', grade: PSA_10 },
+      { date: '2026-10-29', price: 1450, source: 'Heritage Auctions', grade: PSA_9 },
+      { date: '2026-10-21', price: 640, source: 'eBay Subasta', grade: RAW },
+    ],
+    gradeReport: [
+      { grade: RAW, price: 620, population: null },
+      { grade: PSA_9, price: 1450, population: 610 },
+      { grade: PSA_10, price: 4850, population: 142 },
+      { grade: BGS_9_5, price: 3980, population: 88 },
     ],
     isSealed: false,
   },
@@ -94,9 +108,17 @@ export const cards: TradingCard[] = [
     liquidity: { level: 'medium', salesPerMonth: 6 },
     sparkline: [2315, 2450, 2600, 2650, 2900, 3100, 3290],
     recentSales: [
-      { date: '2026-11-17', price: 3290, source: 'Goldin Auctions' },
-      { date: '2026-11-06', price: 3100, source: 'eBay Subasta' },
-      { date: '2026-10-28', price: 2650, source: 'PWCC Marketplace' },
+      { date: '2026-11-17', price: 3290, source: 'Goldin Auctions', grade: BGS_9_5 },
+      { date: '2026-11-10', price: 4100, source: 'Heritage Auctions', grade: PSA_10 },
+      { date: '2026-11-06', price: 3100, source: 'eBay Subasta', grade: BGS_9_5 },
+      { date: '2026-11-01', price: 1650, source: 'CardHobby', grade: PSA_9 },
+      { date: '2026-10-28', price: 2650, source: 'PWCC Marketplace', grade: BGS_9_5 },
+    ],
+    gradeReport: [
+      { grade: RAW, price: 540, population: null },
+      { grade: PSA_9, price: 1650, population: 21 },
+      { grade: PSA_10, price: 4100, population: 6 },
+      { grade: BGS_9_5, price: 3290, population: 9 },
     ],
     isSealed: false,
   },
@@ -118,9 +140,17 @@ export const cards: TradingCard[] = [
     liquidity: { level: 'low', salesPerMonth: 2 },
     sparkline: [6030, 6050, 6100, 6150, 6200, 6300, 6400],
     recentSales: [
-      { date: '2026-11-15', price: 6400, source: 'Heritage Auctions' },
-      { date: '2026-10-30', price: 6150, source: 'Goldin Auctions' },
-      { date: '2026-10-22', price: 6030, source: 'eBay Subasta' },
+      { date: '2026-11-15', price: 6400, source: 'Heritage Auctions', grade: PSA_9 },
+      { date: '2026-11-07', price: 1250, source: 'eBay Subasta', grade: RAW },
+      { date: '2026-10-30', price: 6150, source: 'Goldin Auctions', grade: PSA_9 },
+      { date: '2026-10-22', price: 6030, source: 'eBay Subasta', grade: PSA_9 },
+      { date: '2026-10-12', price: 24500, source: 'Heritage Auctions', grade: PSA_10 },
+    ],
+    gradeReport: [
+      { grade: RAW, price: 1200, population: null },
+      { grade: PSA_9, price: 6400, population: 31 },
+      { grade: PSA_10, price: 24500, population: 2 },
+      { grade: BGS_9_5, price: 15800, population: 1 },
     ],
     isSealed: false,
   },
@@ -142,9 +172,17 @@ export const cards: TradingCard[] = [
     liquidity: { level: 'medium', salesPerMonth: 5 },
     sparkline: [1035, 1050, 1080, 1070, 1110, 1150, 1180],
     recentSales: [
-      { date: '2026-11-18', price: 1180, source: 'CardHobby' },
-      { date: '2026-11-09', price: 1150, source: 'eBay Best Offer' },
-      { date: '2026-10-31', price: 1070, source: 'eBay Subasta' },
+      { date: '2026-11-18', price: 1180, source: 'CardHobby', grade: PSA_10 },
+      { date: '2026-11-12', price: 890, source: 'Goldin Auctions', grade: BGS_9_5 },
+      { date: '2026-11-09', price: 1150, source: 'eBay Best Offer', grade: PSA_10 },
+      { date: '2026-11-03', price: 420, source: 'eBay Subasta', grade: PSA_9 },
+      { date: '2026-10-31', price: 1070, source: 'eBay Subasta', grade: PSA_10 },
+    ],
+    gradeReport: [
+      { grade: RAW, price: 180, population: null },
+      { grade: PSA_9, price: 420, population: 35 },
+      { grade: PSA_10, price: 1180, population: 18 },
+      { grade: BGS_9_5, price: 890, population: 7 },
     ],
     isSealed: false,
   },
@@ -166,9 +204,17 @@ export const cards: TradingCard[] = [
     liquidity: { level: 'high', salesPerMonth: 22 },
     sparkline: [350, 348, 346, 345, 344, 342, 340],
     recentSales: [
-      { date: '2026-11-20', price: 340, source: 'eBay Subasta' },
-      { date: '2026-11-16', price: 344, source: 'eBay Best Offer' },
-      { date: '2026-11-11', price: 346, source: 'eBay Subasta' },
+      { date: '2026-11-20', price: 340, source: 'eBay Subasta', grade: RAW },
+      { date: '2026-11-16', price: 344, source: 'eBay Best Offer', grade: RAW },
+      { date: '2026-11-13', price: 780, source: 'CardHobby', grade: PSA_9 },
+      { date: '2026-11-11', price: 346, source: 'eBay Subasta', grade: RAW },
+      { date: '2026-11-02', price: 2600, source: 'Heritage Auctions', grade: PSA_10 },
+    ],
+    gradeReport: [
+      { grade: RAW, price: 340, population: null },
+      { grade: PSA_9, price: 780, population: 140 },
+      { grade: PSA_10, price: 2600, population: 24 },
+      { grade: BGS_9_5, price: 1500, population: 11 },
     ],
     isSealed: false,
   },
@@ -190,9 +236,17 @@ export const cards: TradingCard[] = [
     liquidity: { level: 'high', salesPerMonth: 18 },
     sparkline: [558, 565, 580, 575, 592, 600, 610],
     recentSales: [
-      { date: '2026-11-19', price: 610, source: 'eBay Best Offer' },
-      { date: '2026-11-14', price: 600, source: 'eBay Subasta' },
-      { date: '2026-11-08', price: 592, source: 'Goldin Auctions' },
+      { date: '2026-11-19', price: 610, source: 'eBay Best Offer', grade: PSA_10 },
+      { date: '2026-11-14', price: 600, source: 'eBay Subasta', grade: PSA_10 },
+      { date: '2026-11-11', price: 470, source: 'CardHobby', grade: BGS_9_5 },
+      { date: '2026-11-08', price: 592, source: 'Goldin Auctions', grade: PSA_10 },
+      { date: '2026-11-01', price: 240, source: 'eBay Subasta', grade: PSA_9 },
+    ],
+    gradeReport: [
+      { grade: RAW, price: 95, population: null },
+      { grade: PSA_9, price: 240, population: 150 },
+      { grade: PSA_10, price: 610, population: 64 },
+      { grade: BGS_9_5, price: 470, population: 29 },
     ],
     isSealed: false,
   },
@@ -214,9 +268,17 @@ export const cards: TradingCard[] = [
     liquidity: { level: 'low', salesPerMonth: 3 },
     sparkline: [8925, 8950, 9000, 8980, 9050, 9120, 9200],
     recentSales: [
-      { date: '2026-11-13', price: 9200, source: 'PWCC Marketplace' },
-      { date: '2026-11-02', price: 9050, source: 'Heritage Auctions' },
-      { date: '2026-10-24', price: 8980, source: 'Goldin Auctions' },
+      { date: '2026-11-13', price: 9200, source: 'PWCC Marketplace', grade: PSA_9 },
+      { date: '2026-11-05', price: 2150, source: 'CardHobby', grade: RAW },
+      { date: '2026-11-02', price: 9050, source: 'Heritage Auctions', grade: PSA_9 },
+      { date: '2026-10-24', price: 8980, source: 'Goldin Auctions', grade: PSA_9 },
+      { date: '2026-10-10', price: 38000, source: 'Heritage Auctions', grade: PSA_10 },
+    ],
+    gradeReport: [
+      { grade: RAW, price: 2100, population: null },
+      { grade: PSA_9, price: 9200, population: 210 },
+      { grade: PSA_10, price: 38000, population: 12 },
+      { grade: BGS_9_5, price: 21000, population: 5 },
     ],
     isSealed: false,
   },
