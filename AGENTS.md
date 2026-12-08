@@ -82,7 +82,8 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 
 - **Patrón Orchestrator + Especialistas:**
   - **Orchestrator (`tier: reasoning`):** agente pensador principal. Planifica, valida contra ASDD (`ai-workflow/`), redacta órdenes precisas usando los runbooks probados, **supervisa el resultado del subagente, pide correcciones si algo no cumple y recién ahí aprueba y confirma al humano**.
-  - **Subagentes Especialistas (`tier: fast`):** ejecutan tareas acotadas o repetitivas bajo orden explícita del Orchestrator (`jira-ops`, `github-pr-ops`, `qa-browser`, `repo-implementer`).
+  - **Subagentes Especialistas (`tier: fast`):** ejecutan tareas acotadas o repetitivas bajo orden explícita del Orchestrator (`jira-ops`, `github-pr-ops`, `qa-browser`, `repo-implementer`, y **`security-guardian`**).
+  - **`security-guardian` (Guardián de Seguridad y Ciberseguridad):** subagente dedicado exclusivamente a probar, auditar y asegurar la seguridad de toda la app y el repositorio (vulnerabilidades de dependencias/Dependabot, sanitización/XSS, exposición de secretos/`.env`, Auth/RBAC, CORS, headers y rate limiting). Responde directamente al Orchestrator bajo las mismas reglas de supervisión.
 - **Portabilidad y detección dinámica (Gemini / Claude):** los tiers (`reasoning` / `fast`) son agnósticos de proveedor. Cada entorno selecciona automáticamente el mejor modelo pensador para `reasoning` y el subagente rápido disponible para `fast` (con fallback automático al agente principal si el entorno actual no dispone de subagentes o browser).
 - **Runbooks reutilizables (`docs/RUNBOOKS.md`):** antes de ejecutar tareas repetitivas (Jira, GitHub PRs, QA en `localhost`), consultar [`docs/RUNBOOKS.md`](docs/RUNBOOKS.md) para no re-descubrir flujos desde cero. Si una tarea es nueva o incierta, probar y verificar primero, y luego registrar el procedimiento validado en `docs/RUNBOOKS.md`.
 - **Memoria en tickets (`### Memory & Docs Update`):** incluir dentro de `## Notes & Obvs` de cada ticket nuevo qué documentación, runbook o regla debe actualizarse antes del merge.
@@ -117,6 +118,7 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 - **`CHANGELOG.md`:** historial de versiones del proyecto. Entradas por fecha (`## AAAA-MM-DD`) con secciones `Added` / `Changed` / `Fixed` / `Removed`, citando el ticket `CVC-<N>` cuando corresponda.
 - **`README.md`:** estado actual del proyecto para humanos (qué es, stack, requisitos, instalación, cómo correrlo y estructura general), sin duplicar `AGENTS.md`.
 - **Documentos vivos (`docs/PROJECT_PLAN.md`, `docs/RUNBOOKS.md`, `AGENTS.md`):** mantenerlos siempre al día ante cada cambio de arquitectura, decisión de producto, convención UI/UX o aprendizaje operativo.
+- **Páginas oficiales en Confluence (Jira Documentos):** mantener actualizadas automáticamente al cierre de hitos/PRs relevantes las dos páginas acordadas: **`Business & Engineering - Knowledge Base`** (10 secciones base) y **`Plan Maestro · Fases, Bloques y Roadmap`**.
 - **Verificación obligatoria:** en cada iteración, después de cada commit o PR, el agente verifica que `CHANGELOG.md`, `README.md` y los documentos afectados reflejen el estado actual del repositorio. Si no coinciden, los edita en la misma rama/PR.
 
 ## What NOT to Do

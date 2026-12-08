@@ -2,7 +2,11 @@
 
 ## 2026-12-07
 
+### Fixed
+- Actualización de `vue-tsc` (`^3.4.1`) y `minimatch` en `package.json` / `package-lock.json` (`npm audit`: `0` vulnerabilidades) para resolver las alertas moderadas de Dependabot (`CVC-45`).
+
 ### Added
+- Subagente **`security-guardian`** en `AGENTS.md` y `docs/RUNBOOKS.md` para auditoría continua de seguridad/ciberseguridad, y mantenimiento automático de las 2 páginas oficiales en Confluence (`Business & Engineering - Knowledge Base` y `Plan Maestro · Fases, Bloques y Roadmap`) (`CVC-45`).
 - Documentación operativa `docs/RUNBOOKS.md` con procedimientos probados para Jira, GitHub PRs, QA en localhost y registro de aprendizajes continuos (`CVC-44`).
 - Reglas de orquestación agnóstica (**Orchestrator `tier: reasoning` + Subagentes `tier: fast`**), memoria viva en tickets (`### Memory & Docs Update`), actualización continua de documentación y normativa de **Testing, Automation & CI/CD** (Unit Tests, Test Cases por AC, E2E/Smoke y gates en GitHub Actions) en `AGENTS.md` y `docs/PROJECT_PLAN.md` (`CVC-44`).
 - Vista Comparador (`/comparar`): 3 selectores (Carta 1/2/3, el que no se usa queda en "Ninguna" y no se puede repetir carta) y una columna por carta con foto, set y grado, precio, Tendencia 1M, Pop y liquidez alineados con `tabular-nums`; cada carta lleva a su ficha. Con menos de 2 cartas se muestra una guía con `BaseEmptyState` (CVC-37).
