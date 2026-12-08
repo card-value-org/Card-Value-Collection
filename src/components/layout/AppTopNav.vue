@@ -89,7 +89,7 @@ const iconButton =
           <RouterLink
             :to="linkTo(item.to)"
             :aria-current="isActive(item.to) ? 'page' : undefined"
-            class="block border-b-2 py-2.5 text-xs uppercase tracking-widest transition-colors hover:no-underline"
+            class="block border-b-2 py-2.5 text-xs uppercase tracking-widest transition-colors hover:no-underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
             :class="
               isActive(item.to)
                 ? 'border-brand-crimson font-bold text-ink-heading dark:border-gold'

@@ -17,7 +17,7 @@ const { t } = useI18n()
 
     <h1
       id="home-title"
-      class="mt-4 max-w-2xl font-display text-4xl font-bold leading-tight text-ink-heading md:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
+      class="mt-4 max-w-2xl font-display text-4xl font-bold leading-tight text-ink-heading md:text-5xl lg:text-[clamp(2.25rem,6.5dvh,3.25rem)] lg:leading-[1.1]"
     >
       {{ t('home.title') }}
     </h1>

@@ -18,11 +18,12 @@ const recentSales = recentSaleCardIds.map(findCard)
 
 <template>
   <!-- Móvil: Hero → Vitrina → Ventas. Tablet: Hero y Vitrina lado a lado, Ventas abajo.
-       Desktop: todo entra en la pantalla sin scroll (alto = viewport − navbar de 2 niveles − Pulso 24h ≈ 8rem). -->
+       Desktop: ocupa al menos el alto de la pantalla (viewport − navbar − Pulso 24h ≈ 8.25rem) y, si el contenido
+       no entra (pantalla baja o zoom), crece en vez de comprimirse: así nada se pisa ni se corta. -->
   <main
-    class="grid grid-cols-1 gap-8 px-4 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:px-8 lg:h-[calc(100dvh-8rem)] lg:min-h-[34rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-12 lg:gap-y-6 lg:overflow-hidden lg:p-0 lg:pl-14"
+    class="grid grid-cols-1 gap-8 px-4 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:px-8 lg:min-h-[calc(100dvh-8.25rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:gap-y-6 lg:p-0 lg:pl-14"
   >
-    <HomeHero class="self-center lg:pt-6" />
+    <HomeHero class="self-center lg:py-6" />
     <FeaturedCardShowcase
       :card="featuredCard"
       class="rounded-2xl md:row-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:rounded-none"
