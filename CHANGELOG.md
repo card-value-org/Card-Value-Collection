@@ -32,8 +32,9 @@
 - Actualización de `AGENTS.md`, `docs/RUNBOOKS.md` y `docs/PROJECT_PLAN.md` formalizando la libertad del Orchestrator para crear/asignar subagentes y consultar con opciones al humano, el alcance de `security-guardian` sobre configuraciones de GitHub Security (`CodeQL`, `Dependabot`, `Secret scanning`, `Private vulnerability reporting`), y los tickets `[TEST]` por fase (`CVC-46`, `CVC-48`, `CVC-49`) (`CVC-47`).
 - Esquinas suaves en toda la app según Figma (`rounded-lg` en controles, `rounded-2xl` en paneles y modales, `rounded-full` en píldoras), `cursor-pointer` y subrayado al pasar sobre links como reglas globales (CVC-42).
 - Se quitan las aclaraciones entre paréntesis de etiquetas y botones (ej. "Tabla (lista)", "Costo (USD)") en los 6 idiomas (CVC-42).
-- Inicio: entra en una pantalla de escritorio sin scroll; buscador en forma de píldora (botón "Foto" y "Buscar →"), carta destacada más compacta y últimas ventas en acordeón en móvil (CVC-42).
+- Inicio: en escritorio ocupa el alto de la pantalla y, si el contenido no entra (pantalla baja o zoom), crece en vez de comprimirse; título que se adapta al alto; buscador en forma de píldora (botón "Foto" y "Buscar →"), carta destacada más compacta y últimas ventas en acordeón en móvil (CVC-42).
 - Búsqueda por foto en móvil: frente y dorso lado a lado y zonas de carga más chicas, sin scroll horizontal (CVC-42).
+- El foco de teclado usa el color de la marca en toda la app (regla global `:focus-visible`) (CVC-42).
 - Mi Colección: el resumen (Valor total, Rendimiento 30d, Cartas, Sellado) pasa a una franja compacta (2×2 en móvil) y el encabezado se achica (CVC-42).
 
 ### Removed
