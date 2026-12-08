@@ -48,8 +48,18 @@ Instrucciones base para agentes de IA que trabajan en **Card Value Collection**.
 
 - **Jira:** proyecto `CVC` en `https://facundodlf.atlassian.net` (tablero Kanban).
 - **GitHub:** organización `card-value-org` (`Card-Value-Collection`).
-- **Figma:** diseño maestro `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (páginas `01 · Design System`, `02 · Desktop App (1440px)`, `03 · Mobile App (390px)`).
+- **Figma:** diseño maestro `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (páginas `01 · Design System`, `02 · Desktop App (1440px)`, `03 · Mobile App (390px)`, `04 · Tablet App (768px)`). Cada pantalla existe en **Light** y **Dark Gold** con prototipo clickeable (ver *Design-First Gate*).
 - **Documentación:** consultar fuentes oficiales (`vuejs.org`, `vitejs.dev`, `v3.tailwindcss.com`, `typescriptlang.org`) o Context7 MCP cuando esté disponible en la sesión.
+
+## Design-First Gate (Figma → Código)
+
+Regla permanente (vigente desde 2026-12-08). **Figma es la fuente de verdad visual; el código la sigue, nunca al revés.**
+
+1. **Diseño primero:** todo cambio de maquetado/UI del FE (layout, componentes, estados, gráficos, interacciones) se **diseña primero en Figma**, se valida y debe ser **aprobado por al menos 1 de los 2 humanos (Facundo o Franco)**. Recién después se crea/ejecuta el ticket de código. Prohibido codificar un cambio visual no aprobado en Figma.
+2. **Figma siempre actualizado:** el Design System (variables/tokens), las pantallas en las **3 resoluciones** (Desktop 1440, Mobile 390, Tablet 768), en **Light y Dark Gold**, y el prototipo (flujos, overlays, tabs, tema, moneda, idioma, Auth/Guest) deben reflejar cómo se verá la app terminada. Si cambia la UI, se actualiza el mismo diseño existente: **no se crea uno paralelo ni se rompe lo ya aprobado**.
+3. **Links de Figma obligatorios:** todo ticket `[FE]`/`[CONFIG]` con impacto visual incluye en `## Links to Figma` los **links exactos con `node-id`** de cada pantalla/overlay afectado (en las 3 resoluciones). Un ticket FE sin links de Figma no se asigna ni se empieza.
+4. **Orden de trabajo:** cambio pedido → actualizar Figma → aprobación humana → ticket con links → código → PR. Si el código y Figma difieren, se corrige el que no coincida con lo aprobado (por defecto, el código).
+5. **Regla de `/Inicio`:** el contenido completo de `/` (Inicio) entra en el viewport de laptop (`1440×760`) **sin scrollbar vertical**; en las otras vistas el scroll es válido.
 
 ## Basic Project Commands
 
@@ -131,5 +141,6 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 - **No hardcodear colores hexadecimales** en componentes o estilos.
 - **No modificar archivos dentro de `ai-workflow/`** (pertenece a un repositorio separado).
 - **No silenciar errores de compilación o tipos** (`// @ts-ignore`, `as any`, etc.) para hacer pasar un check.
+- **No codificar cambios visuales que no estén diseñados y aprobados en Figma**, ni crear/asignar tickets FE sin los links `node-id` de Figma (ver *Design-First Gate*).
 - **No salir del alcance del ticket:** si aparece una mejora o deuda técnica fuera de alcance, proponerla como un ticket separado.
 - **No diseñar ni implementar backend, base de datos o hosting** hasta que el PM/TL cierre la fase Frontend y habilite esa etapa.

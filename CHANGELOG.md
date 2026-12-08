@@ -28,6 +28,8 @@
 - Checklists: cada cromo lleva a su ficha con "Ver en Mercado" si está en el catálogo (`marketSet` en el set + `marketCardId`) o abre el Buscador Universal con el jugador ("Buscar en Mercado") (CVC-42).
 - Radar → **Dashboard** ("RADAR · DASHBOARD"): botón "+ Agregar widget" y tarjeta punteada con un catálogo de 4 widgets (Alertas de Precio Objetivo, Subastas Activas, **Mi Watchlist · Variación 7d** y **Resumen de Mi Colección**); cada widget se quita con "×" y la elección se guarda en localStorage (`useDashboardStore`, `changeOverDays`) (CVC-42).
 - Comparador 50/50: panel "Piezas a comparar" con filtro Todas / Mi Colección / Guía de Mercado, buscador que suma la carta al primer lugar libre y las **3 cartas lado a lado** en columnas compactas (entran a 390px) con "×" y badge "En colección" / "Mercado"; a la derecha, carrusel de gráficos (evolución %, último precio y liquidez 30d) (CVC-42).
+- Regla permanente **Design-First Gate** en `AGENTS.md`, `docs/RUNBOOKS.md` y `docs/PROJECT_PLAN.md`: los cambios visuales del FE se diseñan y aprueban primero en Figma (Facundo o Franco) y todo ticket FE incluye links `node-id` de Figma.
+- Figma maestro actualizado y aprobado: páginas Desktop 1440, Mobile 390 y nueva `04 · Tablet App (768px)`, todas las pantallas en Light y Dark Gold, overlays y prototipo clickeable.
 
 ### Changed
 - Mercado: toda la fila (y la tarjeta de la galería) es clickeable hacia la ficha; las cajas selladas ya no muestran "#" sin número (formateador `cardTitle`) (CVC-41).

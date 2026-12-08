@@ -14,7 +14,7 @@ Construir la aplicación web de referencia para coleccionistas de cartas de **F�
   3. **Core / Retención:** Ficha de carta (ventas multi-fuente, Pop Report), Mi Colección (cartas + sellado, ROI), Checklists oficiales (Panini/Topps), Radar/Watchlist y Comparador.
 - **Diferencial:** UI/UX limpia estilo galería europea (esquinas suaves, corona de 3 puntas redondas), **Light Mode** (`#FFFFFF`, `#F6F3EC`, `#00004A`, `#8A0A0A`) y **Dark Mode Gold Edition** (`#0B0B0E`, `#C9A24D`), i18n (**ES** default / **EN** / **FR** / **PT** / **JA** / **ZH**), 6 monedas (`USD/EUR/ARS/BRL/JPY/CNY`), y múltiples formatos de salida.
 - **Regla sobre gradeo:** las páginas de empresas de gradeo (PSA, BGS, CGC) se utilizan **únicamente como fuente de información**; **NO** vamos a construir una aplicación de gradeo.
-- **Diseño maestro (Figma):** `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (`01 · Design System`, `02 · Desktop App (1440px)`, `03 · Mobile App (390px)`).
+- **Diseño maestro (Figma):** `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (`01 · Design System`, `02 · Desktop App (1440px)`, `03 · Mobile App (390px)`, `04 · Tablet App (768px)`), con todas las pantallas en Light y Dark Gold y prototipo clickeable.
 
 ---
 
@@ -95,6 +95,7 @@ Construir la aplicación web de referencia para coleccionistas de cartas de **F�
 - **Rama obligatoria en el ticket:** cada ticket de código incluye en `## ToDo` la instrucción explícita de crear una nueva rama desde `main` actualizada con el **nombre exacto de la rama** (para que el agente del dev advierta si intenta trabajar en `main`).
 - **Definition of Done (DoD) obligatorio:** todo ticket incluye una sección explícita de **Definition of Done** para que el dev sepa exactamente qué debe lograr para darlo por terminado (en archivos ASDD vive como `### Definition of Done` dentro de `## Notes & Obvs` para preservar los 4 headings principales inmutables).
 - **Formato de tickets:** todos los tickets siguen la plantilla inmutable ASDD (`## ToDo / ## AC / ## Links to Figma / ## Notes & Obvs` para FE/CONFIG; `## ToDo / ## AC / ## Contracts & Specs / ## Notes & Obvs` para BE/DB). *(Otros tipos como Bugs se definirán más adelante).*
+- **Design-First Gate (Figma → código):** todo cambio visual del FE se diseña primero en Figma (3 resoluciones, Light + Dark Gold, prototipo incluido), lo aprueba al menos 1 de los 2 humanos (Facundo o Franco) y recién después se ejecuta el ticket de código. Todo ticket FE incluye en `## Links to Figma` los links exactos con `node-id`. Detalle en `AGENTS.md` y `docs/RUNBOOKS.md`.
 - **Mantenimiento de la memoria (SSOT):** toda decisión de producto o proceso se registra en la sección *Registro de decisiones* de este archivo; toda convención técnica se agrega en `AGENTS.md` (ampliándolo sin descartar lo existente y sin duplicar reglas).
 
 ---
@@ -116,6 +117,7 @@ Construir la aplicación web de referencia para coleccionistas de cartas de **F�
 - **2026-12-08:** Se habilitan las protecciones gratuitas de GitHub Security (`Dependabot security updates`, `CodeQL`, `Private vulnerability reporting`), se formaliza la libertad del Orchestrator para crear/solicitar subagentes y consultar con opciones al humano, se asigna a `security-guardian` el mantenimiento continuo de seguridad en repo/código/app, y se crean los 3 tickets `[TEST]` por fase (`CVC-46` Fase 1 FE en `To Do`, `CVC-48` Fase 2 BE y `CVC-49` Fase 3 Prod en `Backlog`) (`CVC-47`).
 - **2026-12-08:** Rediseño UI/UX (`CVC-42`): esquinas suaves según Figma, desplegable propio (`BaseDropdown`) en lugar de `<select>`, navbar de 2 niveles con pulso LIVE, galería estilo marketplace como vista por defecto en **Mercado y Mi Colección**, gráficos estilo bolsa (ejes, grilla y tooltip), carrusel de paneles con "fijar" en el Detalle, Checklists enlazadas al Mercado, Radar como **Dashboard de widgets** y Comparador 50/50 con las 3 cartas lado a lado. El botón "Ingresar" de Figma queda para `CVC-43`.
 - **2026-12-08:** Autenticación simulada en FE (`CVC-43`): se arranca como **Invitado** (explora todo y ve los datos demo), el login es un **modal** (Google, Outlook, Email + contraseña, "Continuar como Invitado") que se abre desde "Ingresar" o al intentar guardar, y la acción pendiente se retoma tras ingresar. Las marcas "La tengo" de Checklists quedan libres para Invitado. La sesión real (OAuth / JWT) se conecta en `F2.B1`.
+- **2026-12-08:** Se rediseña y **aprueba** el Figma completo (Desktop 1440, Mobile 390 y nueva página `04 · Tablet App (768px)`) con todas las pantallas en Light y Dark Gold, overlays, 6 monedas, 6 idiomas, Auth/Guest, Radar Dashboard, Comparador 50/50, Carta destacada PSA y `/Inicio` sin scrollbar vertical (`1440×760`). Se instituye el **Design-First Gate**: ningún cambio visual se codifica sin diseño aprobado en Figma por Facundo o Franco, y todo ticket FE lleva links `node-id` de Figma.
 
 ---
 
