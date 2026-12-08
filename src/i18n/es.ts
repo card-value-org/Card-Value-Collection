@@ -304,6 +304,8 @@ export const es = {
     have: 'La tengo',
     need: 'Me falta',
     emptyFilter: 'No hay cromos en este filtro.',
+    viewInMarket: 'Ver en Mercado',
+    searchInMarket: 'Buscar en Mercado',
   },
   radar: {
     overline: 'Watchlist · Subastas en vivo',

@@ -305,6 +305,8 @@ export const en: Messages = {
     have: 'Got it',
     need: 'Need it',
     emptyFilter: 'No cards in this filter.',
+    viewInMarket: 'View in Market',
+    searchInMarket: 'Search in Market',
   },
   radar: {
     overline: 'Watchlist · Live auctions',

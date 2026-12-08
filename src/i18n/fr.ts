@@ -305,6 +305,8 @@ export const fr: Messages = {
     have: "Je l'ai",
     need: 'Il me manque',
     emptyFilter: 'Aucune carte dans ce filtre.',
+    viewInMarket: 'Voir sur le Marché',
+    searchInMarket: 'Chercher sur le Marché',
   },
   radar: {
     overline: 'Watchlist · Enchères en direct',

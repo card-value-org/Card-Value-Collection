@@ -305,6 +305,8 @@ export const pt: Messages = {
     have: 'Tenho',
     need: 'Falta',
     emptyFilter: 'Não há figurinhas neste filtro.',
+    viewInMarket: 'Ver no Mercado',
+    searchInMarket: 'Buscar no Mercado',
   },
   radar: {
     overline: 'Watchlist · Leilões ao vivo',

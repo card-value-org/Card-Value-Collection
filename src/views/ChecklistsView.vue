@@ -63,7 +63,12 @@ const setOptions = computed<SelectOption<string>[]>(() =>
         <h2 id="checklist-cards-title" class="sr-only">{{ t('checklists.cards') }}</h2>
         <ul v-if="visibleCards.length > 0" class="rounded-2xl border border-line bg-surface">
           <li v-for="card in visibleCards" :key="card.id" class="border-b border-line last:border-b-0">
-            <ChecklistRow :card="card" :owned="checklist.isOwned(card.id)" @toggle="checklist.toggleOwned" />
+            <ChecklistRow
+              :card="card"
+              :owned="checklist.isOwned(card.id)"
+              :market-card-id="checklist.marketCardId(card)"
+              @toggle="checklist.toggleOwned"
+            />
           </li>
         </ul>
         <p v-else class="rounded-lg border border-line bg-surface p-6 text-center text-sm text-ink-muted">

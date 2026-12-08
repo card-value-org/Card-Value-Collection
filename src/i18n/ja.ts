@@ -305,6 +305,8 @@ export const ja: Messages = {
     have: '所持',
     need: '未所持',
     emptyFilter: 'このフィルターにはカードがありません。',
+    viewInMarket: 'マーケットで見る',
+    searchInMarket: 'マーケットで検索',
   },
   radar: {
     overline: 'ウォッチリスト · ライブオークション',

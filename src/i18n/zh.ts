@@ -305,6 +305,8 @@ export const zh: Messages = {
     have: '已拥有',
     need: '缺少',
     emptyFilter: '此筛选中没有卡片。',
+    viewInMarket: '在市场查看',
+    searchInMarket: '在市场搜索',
   },
   radar: {
     overline: '关注列表 · 实时拍卖',
