@@ -1,17 +1,22 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
 import { useRadarStore } from '@/stores/useRadarStore'
 
 const { t } = useI18n()
 const radar = useRadarStore()
+const { currency, inputStep, toUsd } = useMoney()
 
 const cardId = ref(cards[0]?.id ?? '')
 // Un input number vacío devuelve '' en v-model, por eso se acepta string o number.
 const target = ref<string | number>('')
 const showError = ref(false)
+
+// El monto escrito está en la moneda anterior: al cambiarla se limpia para no guardar un valor equivocado.
+watch(currency, () => (target.value = ''))
 
 const options = computed(() =>
   cards.map((card) => ({
@@ -30,7 +35,7 @@ function submit(): void {
     showError.value = true
     return
   }
-  radar.saveAlert(cardId.value, price)
+  radar.saveAlert(cardId.value, toUsd(price))
   target.value = ''
 }
 </script>
@@ -49,12 +54,12 @@ function submit(): void {
         </select>
       </label>
       <label class="flex flex-col gap-1.5 text-xs font-semibold text-ink-muted md:w-36">
-        {{ t('radar.targetField') }}
+        {{ t('radar.targetField') }} ({{ currency }})
         <input
           v-model="target"
           type="number"
           min="1"
-          step="1"
+          :step="inputStep"
           inputmode="decimal"
           :aria-invalid="showError"
           :aria-describedby="showError ? 'radar-target-error' : undefined"

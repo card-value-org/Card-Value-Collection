@@ -39,7 +39,7 @@ const { t } = useI18n()
           >
             {{ formatChange(card.monthlyChange, 1) }}
           </span>
-          <BasePrice :value="card.lastSold" class="w-24 shrink-0 justify-end text-ink-heading" />
+          <BasePrice :value="card.lastSold" class="min-w-[6rem] shrink-0 justify-end text-ink-heading" />
         </RouterLink>
       </li>
     </ul>

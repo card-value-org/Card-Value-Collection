@@ -3,12 +3,14 @@ import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseSparkline from '@/components/base/BaseSparkline.vue'
-import { formatAmount, formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
+import { formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import type { BadgeTone, Grader, LiquidityLevel, MessageKey, TradingCard } from '@/types'
 
 const props = defineProps<{ card: TradingCard }>()
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 
 const gradeTones: Record<Grader, BadgeTone> = { PSA: 'psa', BGS: 'bgs', Raw: 'neutral' }
 const liquidityKeys: Record<LiquidityLevel, MessageKey> = {
@@ -71,7 +73,7 @@ const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
     <div class="flex flex-col gap-1 md:items-end">
       <p class="flex flex-col text-sm md:items-end">
         <span class="text-xs text-ink-muted md:sr-only">{{ t('market.lastSold') }}</span>
-        <span class="text-lg font-bold tabular-nums text-ink-heading">${{ formatAmount(card.lastSold) }}</span>
+        <span class="text-lg font-bold tabular-nums text-ink-heading">{{ formatMoney(card.lastSold) }}</span>
       </p>
       <RouterLink
         :to="{ name: 'card-detail', params: { id: card.id } }"

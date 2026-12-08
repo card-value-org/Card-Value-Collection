@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
-import type { Locale, MarketLayout } from '@/types'
+import { CURRENCIES } from '@/data/exchangeRates'
+import type { Currency, Locale, MarketLayout } from '@/types'
 
 type Theme = 'light' | 'dark'
-type Currency = 'USD' | 'EUR'
 
 const THEME_STORAGE_KEY = 'cvc-theme'
 const CURRENCY_STORAGE_KEY = 'cvc-currency'
@@ -22,7 +22,7 @@ function readPreference<T extends string>(
 export const usePreferencesStore = defineStore('preferences', () => {
   const theme = ref<Theme>(readPreference<Theme>(THEME_STORAGE_KEY, ['light', 'dark'], 'light'))
   const currency = ref<Currency>(
-    readPreference<Currency>(CURRENCY_STORAGE_KEY, ['USD', 'EUR'], 'USD'),
+    readPreference<Currency>(CURRENCY_STORAGE_KEY, CURRENCIES, 'USD'),
   )
 
   watch(theme, (value) => localStorage.setItem(THEME_STORAGE_KEY, value), { flush: 'sync' })

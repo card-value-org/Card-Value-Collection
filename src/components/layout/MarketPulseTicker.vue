@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { liveAuction, marketPulse } from '@/data/marketPulse'
 
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 
-const formatUsd = (value: number) => `$${value.toLocaleString('en-US')}`
 const formatChange = (value: number) => `${value > 0 ? '▲' : '▼'}${Math.abs(value).toFixed(1)}%`
 </script>
 
@@ -21,7 +22,7 @@ const formatChange = (value: number) => `${value > 0 ? '▲' : '▼'}${Math.abs(
       <ul class="flex flex-1 items-center gap-8 md:justify-around">
         <li v-for="item in marketPulse" :key="item.id" class="uppercase">
           {{ item.label }}
-          <span class="ml-1.5">{{ formatUsd(item.price) }}</span>
+          <span class="ml-1.5">{{ formatMoney(item.price) }}</span>
           <span class="ml-1.5" :class="item.change >= 0 ? 'text-ticker-up' : 'text-ticker-live'">
             {{ formatChange(item.change) }}
           </span>

@@ -5,6 +5,7 @@ import { ChevronDown, Moon, Search, Sun } from 'lucide-vue-next'
 import BrandLogo from '@/components/base/BrandLogo.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useSectionLink } from '@/composables/useSectionLink'
+import { CURRENCIES as currencies } from '@/data/exchangeRates'
 import { navItems } from '@/data/navigation'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
 import { useSearchStore } from '@/stores/useSearchStore'
@@ -17,7 +18,6 @@ const search = useSearchStore()
 const { theme, currency, locale } = storeToRefs(usePreferencesStore())
 
 const locales: Locale[] = ['es', 'en', 'fr']
-const currencies = ['USD', 'EUR'] as const
 
 const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 

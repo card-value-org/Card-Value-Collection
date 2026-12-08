@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ArrowRight } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
-import { formatAmount, formatGrade } from '@/composables/useFormatters'
+import { formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import type { TradingCard } from '@/types'
 
 /** `score`: % de coincidencia de la búsqueda por foto; sin él no se muestra el badge. */
@@ -10,6 +11,7 @@ defineProps<{ card: TradingCard; score?: number }>()
 const emit = defineEmits<{ select: [] }>()
 
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 </script>
 
 <template>
@@ -33,7 +35,7 @@ const { t } = useI18n()
     </span>
 
     <span class="flex shrink-0 flex-col items-end gap-1">
-      <span class="font-bold tabular-nums text-ink-heading">${{ formatAmount(card.lastSold) }}</span>
+      <span class="font-bold tabular-nums text-ink-heading">{{ formatMoney(card.lastSold) }}</span>
       <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-crimson-text">
         {{ t('search.viewCard') }}
         <ArrowRight class="h-3 w-3" aria-hidden="true" />

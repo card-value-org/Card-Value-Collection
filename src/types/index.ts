@@ -107,6 +107,9 @@ export type PriceSize = 'md' | 'lg'
 
 export type Locale = 'es' | 'en' | 'fr'
 
+/** Todos los precios se guardan en USD; esta es solo la moneda en la que se muestran e ingresan. */
+export type Currency = 'USD' | 'EUR' | 'ARS' | 'BRL' | 'JPY' | 'CNY'
+
 export type CardSearchMode = 'text' | 'cert'
 
 export type SearchTab = CardSearchMode | 'photo'

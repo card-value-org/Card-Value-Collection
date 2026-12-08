@@ -7,12 +7,14 @@ import CardGradeReport from '@/components/cards/CardGradeReport.vue'
 import CardImageViewer from '@/components/cards/CardImageViewer.vue'
 import CardRecentSales from '@/components/cards/CardRecentSales.vue'
 import PriceHistoryChart from '@/components/cards/PriceHistoryChart.vue'
-import { formatAmount, formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
+import { formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
 
 const props = defineProps<{ id: string }>()
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 
 const NOTICE_DURATION_MS = 3000
 
@@ -22,7 +24,7 @@ const kpis = computed(() => {
   if (!card.value) return []
   const { lastSold, monthlyChange, population, grade, liquidity } = card.value
   return [
-    { label: t('cardDetail.lastSold'), value: `$${formatAmount(lastSold)} USD`, tone: 'text-ink-heading' },
+    { label: t('cardDetail.lastSold'), value: formatMoney(lastSold), tone: 'text-ink-heading' },
     {
       label: t('cardDetail.change1m'),
       value: formatChange(monthlyChange, 1),

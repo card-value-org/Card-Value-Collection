@@ -2,14 +2,16 @@
 import { computed } from 'vue'
 import { Pencil } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
-import { formatAmount, formatChange, formatGrade } from '@/composables/useFormatters'
+import { formatChange, formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { formatDate } from '@/composables/usePriceHistory'
 import type { BadgeTone, CollectionEntry, CollectionItem, Grader } from '@/types'
 
 const props = defineProps<{ entry: CollectionEntry }>()
 defineEmits<{ edit: [item: CollectionItem] }>()
 const { t, locale } = useI18n()
+const { formatMoney } = useMoney()
 
 const gradeTones: Record<Grader, BadgeTone> = { PSA: 'psa', BGS: 'bgs', Raw: 'neutral' }
 
@@ -62,11 +64,11 @@ const roi = computed(() => {
     <dl class="grid grid-cols-3 gap-4 text-sm md:flex md:gap-8 md:text-right">
       <div>
         <dt class="text-xs text-ink-muted">{{ t('collection.cost') }}</dt>
-        <dd class="tabular-nums text-ink">${{ formatAmount(entry.item.purchasePrice) }}</dd>
+        <dd class="tabular-nums text-ink">{{ formatMoney(entry.item.purchasePrice) }}</dd>
       </div>
       <div>
         <dt class="text-xs text-ink-muted">{{ t('collection.current') }}</dt>
-        <dd class="font-bold tabular-nums text-ink-heading">${{ formatAmount(entry.currentValue) }}</dd>
+        <dd class="font-bold tabular-nums text-ink-heading">{{ formatMoney(entry.currentValue) }}</dd>
       </div>
       <div>
         <dt class="text-xs text-ink-muted">{{ t('collection.roi') }}</dt>

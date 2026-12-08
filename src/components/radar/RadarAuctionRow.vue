@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { formatAmount, formatGrade } from '@/composables/useFormatters'
+import { formatGrade } from '@/composables/useFormatters'
 import { formatRemaining } from '@/composables/useCountdown'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import type { RadarAuction, TradingCard } from '@/types'
 
 const props = defineProps<{ auction: RadarAuction; card: TradingCard; now: number }>()
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 
 const title = computed(() => `${props.card.name} ${props.card.variant} ${formatGrade(props.card.grade)}`)
 const remaining = computed(() => formatRemaining(props.auction.endsAt - props.now))
@@ -19,7 +21,7 @@ const remaining = computed(() => formatRemaining(props.auction.endsAt - props.no
   >
     <span class="min-w-0 font-semibold text-ink-heading">{{ title }} · {{ auction.house }}</span>
     <span class="shrink-0 font-bold tabular-nums text-brand-crimson-text">
-      ${{ formatAmount(auction.currentBid) }}
+      {{ formatMoney(auction.currentBid) }}
       ({{ auction.bids }} {{ auction.bids === 1 ? t('radar.bidOne') : t('radar.bidMany') }}) ·
       <template v-if="remaining">{{ t('radar.endsIn') }} {{ remaining }}</template>
       <template v-else>{{ t('radar.ended') }}</template>

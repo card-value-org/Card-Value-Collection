@@ -2,12 +2,14 @@
 import { computed } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseSparkline from '@/components/base/BaseSparkline.vue'
-import { formatAmount, formatChange, formatGrade } from '@/composables/useFormatters'
+import { formatChange, formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import type { BadgeTone, Grader, TradingCard } from '@/types'
 
 const props = defineProps<{ card: TradingCard }>()
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 
 const gradeTones: Record<Grader, BadgeTone> = { PSA: 'psa', BGS: 'bgs', Raw: 'neutral' }
 const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
@@ -47,7 +49,7 @@ const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
       <div class="mt-auto flex items-end justify-between gap-3 border-t border-line pt-3">
         <p class="flex flex-col">
           <span class="text-xs text-ink-muted">{{ t('market.lastSold') }}</span>
-          <span class="text-xl font-bold tabular-nums text-ink-heading">${{ formatAmount(card.lastSold) }}</span>
+          <span class="text-xl font-bold tabular-nums text-ink-heading">{{ formatMoney(card.lastSold) }}</span>
         </p>
         <p class="flex flex-col items-end gap-1">
           <span class="sr-only">{{ t('market.trend') }}</span>

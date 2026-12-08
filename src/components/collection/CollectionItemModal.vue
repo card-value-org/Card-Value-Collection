@@ -5,6 +5,7 @@ import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import { formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
 import { useCollectionStore } from '@/stores/useCollectionStore'
 import type { CardFormat, CollectionItem, CollectionItemDraft, Grader, MessageKey } from '@/types'
@@ -32,6 +33,7 @@ const GRADE_VALUES = ['10', '9.5', '9', '8.5', '8', '7.5', '7', '6', '5', '4', '
 const GRADERS: Grader[] = ['PSA', 'BGS', 'Raw']
 
 const { t } = useI18n()
+const { currency, inputStep, toUsd, toInputValue } = useMoney()
 const collection = useCollectionStore()
 
 const dialog = ref<HTMLDialogElement | null>(null)
@@ -83,7 +85,7 @@ function fillForm(item: CollectionItem): void {
   Object.assign(form, base, {
     source: manual ? 'manual' : 'catalog',
     cardId: item.cardId ?? base.cardId,
-    cost: String(item.purchasePrice),
+    cost: String(toInputValue(item.purchasePrice)),
     date: item.addedAt,
     ...(manual && {
       name: manual.name,
@@ -92,7 +94,7 @@ function fillForm(item: CollectionItem): void {
       format: manual.format,
       grader: manual.grade.grader,
       gradeValue: manual.grade.value === undefined ? base.gradeValue : String(manual.grade.value),
-      currentValue: manual.currentValue === undefined ? '' : String(manual.currentValue),
+      currentValue: manual.currentValue === undefined ? '' : String(toInputValue(manual.currentValue)),
     }),
   })
 }
@@ -148,7 +150,8 @@ function validate(): Partial<Record<Field, MessageKey>> {
 }
 
 function toDraft(): CollectionItemDraft {
-  const base = { purchasePrice: parseAmount(form.cost) ?? 0, addedAt: form.date }
+  // Los montos se escriben en la moneda elegida y se guardan en USD.
+  const base = { purchasePrice: toUsd(parseAmount(form.cost) ?? 0), addedAt: form.date }
   if (form.source === 'catalog') return { ...base, cardId: form.cardId }
   const currentValue = parseAmount(form.currentValue)
   return {
@@ -161,7 +164,7 @@ function toDraft(): CollectionItemDraft {
       grade: needsGradeValue.value
         ? { grader: form.grader, value: Number(form.gradeValue) }
         : { grader: isManualCard.value ? form.grader : 'Raw' },
-      ...(currentValue !== null && { currentValue }),
+      ...(currentValue !== null && { currentValue: toUsd(currentValue) }),
     },
   }
 }
@@ -329,12 +332,12 @@ defineExpose({ openNew, openEdit })
       <div class="grid gap-4 sm:grid-cols-2">
         <div class="flex flex-col gap-2">
           <label :class="labelClass">
-            {{ t('collection.costField') }}
+            {{ t('collection.costField') }} ({{ currency }})
             <input
               v-model="form.cost"
               type="number"
               min="0"
-              step="any"
+              :step="inputStep"
               inputmode="decimal"
               :class="[fieldClass, borderFor('cost'), 'tabular-nums']"
               :aria-invalid="!!errors.cost"
@@ -361,12 +364,12 @@ defineExpose({ openNew, openEdit })
 
       <div v-if="form.source === 'manual'" class="flex flex-col gap-2">
         <label :class="labelClass">
-          {{ t('collection.currentValueField') }}
+          {{ t('collection.currentValueField') }} · {{ currency }}
           <input
             v-model="form.currentValue"
             type="number"
             min="0"
-            step="any"
+            :step="inputStep"
             inputmode="decimal"
             :class="[fieldClass, borderFor('currentValue'), 'tabular-nums']"
             :aria-invalid="!!errors.currentValue"

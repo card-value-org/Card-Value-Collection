@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
-import { formatAmount, formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
+import { formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
 import { GRADE_TONES, isSameGrade } from '@/composables/useGrades'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import type { CardGrade, GradeReportEntry } from '@/types'
 
 const props = defineProps<{ entries: GradeReportEntry[]; currentGrade: CardGrade }>()
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 
 const rows = computed(() => {
   const maxPrice = Math.max(...props.entries.map((entry) => entry.price))
@@ -45,7 +47,7 @@ const rows = computed(() => {
             <BaseBadge :tone="GRADE_TONES[row.grade.grader]">{{ row.label }}</BaseBadge>
             <span v-if="row.isCurrent" class="text-xs font-bold text-brand-crimson-text">{{ t('cardDetail.thisCard') }}</span>
           </span>
-          <span class="font-bold tabular-nums text-ink-heading">${{ formatAmount(row.price) }}</span>
+          <span class="font-bold tabular-nums text-ink-heading">{{ formatMoney(row.price) }}</span>
         </div>
         <span class="block h-2.5 rounded-sm bg-subtle" aria-hidden="true">
           <span class="block h-full rounded-sm" :class="row.isCurrent ? 'bg-brand-crimson' : 'bg-brand'" :style="{ width: row.barWidth }" />
@@ -85,7 +87,7 @@ const rows = computed(() => {
               </span>
             </th>
             <td class="py-2.5 pr-4 text-right tabular-nums text-ink">{{ formatPopulation(row.population) }}</td>
-            <td class="py-2.5 pr-4 text-right font-bold tabular-nums text-ink-heading">${{ formatAmount(row.price) }}</td>
+            <td class="py-2.5 pr-4 text-right font-bold tabular-nums text-ink-heading">{{ formatMoney(row.price) }}</td>
             <td class="py-2.5 pr-4" aria-hidden="true">
               <span class="block h-2.5 rounded-sm bg-subtle">
                 <span

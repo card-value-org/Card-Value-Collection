@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { formatAmount, formatChange } from '@/composables/useFormatters'
+import { formatChange } from '@/composables/useFormatters'
 import type { CompareSlot } from '@/composables/useCompareSelection'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { buildPriceHistory, formatDate } from '@/composables/usePriceHistory'
 import { tooltipAnchor } from '@/composables/useTooltipAnchor'
 import type { ChartRange, MessageKey } from '@/types'
@@ -10,6 +11,7 @@ import type { ChartRange, MessageKey } from '@/types'
 // Líneas superpuestas en % de variación desde el inicio del rango: así se comparan cartas de precios muy distintos.
 const props = defineProps<{ items: CompareSlot[] }>()
 const { t, locale } = useI18n()
+const { formatMoney } = useMoney()
 
 const ranges: { value: ChartRange; labelKey: MessageKey }[] = [
   { value: '1m', labelKey: 'cardDetail.range1m' },
@@ -240,8 +242,8 @@ function onFocus(): void {
       <tbody>
         <tr v-for="item in series" :key="item.slot">
           <th scope="row">{{ item.card.name }}</th>
-          <td>${{ formatAmount(item.points[0]?.price ?? 0) }}</td>
-          <td>${{ formatAmount(item.points[item.points.length - 1]?.price ?? 0) }}</td>
+          <td>{{ formatMoney(item.points[0]?.price ?? 0) }}</td>
+          <td>{{ formatMoney(item.points[item.points.length - 1]?.price ?? 0) }}</td>
           <td>{{ formatChange(item.change, 1) }}</td>
         </tr>
       </tbody>
