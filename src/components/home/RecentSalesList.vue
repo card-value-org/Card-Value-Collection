@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BasePrice from '@/components/base/BasePrice.vue'
-import { formatChange, formatGrade } from '@/composables/useFormatters'
+import { cardTitle, formatChange, formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import type { TradingCard } from '@/types'
 
@@ -30,7 +30,7 @@ const { t } = useI18n()
           class="flex items-center gap-3 px-2 py-3 transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
         >
           <span class="min-w-0 flex-1 truncate text-sm text-ink-heading">
-            {{ card.name }} #{{ card.number }} · {{ card.set }} {{ formatGrade(card.grade) }}
+            {{ cardTitle(card) }} · {{ card.set }} {{ formatGrade(card.grade) }}
           </span>
           <span class="hidden shrink-0 text-xs text-ink-muted md:inline">{{ card.source }}</span>
           <span

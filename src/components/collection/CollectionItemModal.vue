@@ -15,7 +15,7 @@ import {
   parseAmount,
   splitLot,
 } from '@/composables/useCollectionInputs'
-import { formatGrade } from '@/composables/useFormatters'
+import { cardTitle, formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
@@ -103,14 +103,10 @@ const lotOptions = computed<CheckOption[]>(() => {
     const editingId = editing.value.id
     return collection.entries
       .filter((entry) => entry.item.id !== editingId)
-      .map((entry) => ({ value: entry.item.id, label: `${shortName(entry.name, entry.number)} · ${entry.set}` }))
+      .map((entry) => ({ value: entry.item.id, label: `${cardTitle(entry)} · ${entry.set}` }))
   }
   return cardOptions.value.filter((option) => option.value !== form.cardId)
 })
-
-function shortName(name: string, number: string): string {
-  return number ? `${name} #${number}` : name
-}
 
 function fillForm(item: CollectionItem): void {
   const base = emptyForm()
@@ -217,8 +213,8 @@ function draftValue(draft: CollectionItemDraft): number {
 
 function draftName(draft: CollectionItemDraft): string {
   const card = draft.cardId ? cards.find((candidate) => candidate.id === draft.cardId) : undefined
-  if (card) return shortName(card.name, card.number)
-  return draft.manual ? shortName(draft.manual.name, draft.manual.number) : ''
+  if (card) return cardTitle(card)
+  return draft.manual ? cardTitle(draft.manual) : ''
 }
 
 // Prepara el reparto proporcional y lo deja pendiente hasta que el usuario confirme el resumen.
@@ -234,7 +230,7 @@ function prepareLot(): void {
     lotPreview.value = [
       { name: draftName(main), newCost: shares[0] ?? 0, oldCost: editing.value.purchasePrice },
       ...companions.map((entry, index) => ({
-        name: shortName(entry.name, entry.number),
+        name: cardTitle(entry),
         newCost: shares[index + 1] ?? 0,
         oldCost: entry.item.purchasePrice,
       })),

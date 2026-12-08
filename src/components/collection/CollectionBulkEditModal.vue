@@ -5,6 +5,7 @@ import BaseButton from '@/components/base/BaseButton.vue'
 import CollectionLotFields from '@/components/collection/CollectionLotFields.vue'
 import CollectionLotPreview from '@/components/collection/CollectionLotPreview.vue'
 import { isBlank, isValidPastDate, localToday, parseAmount, splitLot } from '@/composables/useCollectionInputs'
+import { cardTitle } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import { formatDate } from '@/composables/usePriceHistory'
@@ -81,7 +82,7 @@ function review(): void {
       targets.value.map((entry) => entry.currentValue),
     )
     lotPreview.value = targets.value.map((entry, index) => ({
-      name: entry.number ? `${entry.name} #${entry.number}` : entry.name,
+      name: cardTitle(entry),
       newCost: shares[index] ?? 0,
       oldCost: entry.item.purchasePrice,
     }))

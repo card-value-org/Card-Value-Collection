@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseSparkline from '@/components/base/BaseSparkline.vue'
-import { formatChange, formatGrade } from '@/composables/useFormatters'
+import { cardTitle, formatChange, formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import type { BadgeTone, Grader, TradingCard } from '@/types'
@@ -17,12 +17,12 @@ const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
 
 <template>
   <article
-    class="group relative flex h-full flex-col overflow-hidden rounded-sm border-2 border-line bg-surface transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand hover:border-brand"
+    class="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-sm border-2 border-line bg-surface transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand hover:border-brand"
   >
     <div class="flex aspect-[3/4] items-center justify-center bg-subtle p-6">
       <img
         :src="card.image"
-        :alt="`${card.name} #${card.number}, ${card.set}`"
+        :alt="`${cardTitle(card)}, ${card.set}`"
         class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
         loading="lazy"
       />
@@ -30,14 +30,14 @@ const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
 
     <div class="flex flex-1 flex-col gap-3 p-4">
       <div class="flex flex-col gap-1">
-        <p class="truncate text-xs text-ink-muted">{{ card.set }} · {{ card.variant }}</p>
+        <p class="truncate text-xs text-ink-muted">{{ [card.set, card.variant].filter(Boolean).join(' · ') }}</p>
         <h2 class="truncate font-display text-lg font-bold leading-tight text-ink-heading">
           <!-- El enlace cubre toda la tarjeta (::after) para que sea clickeable completa. -->
           <RouterLink
             :to="{ name: 'card-detail', params: { id: card.id } }"
             class="after:absolute after:inset-0 focus-visible:outline-none"
           >
-            {{ card.name }} <span class="font-normal text-ink-muted">#{{ card.number }}</span>
+            {{ card.name }} <span v-if="card.number" class="font-normal text-ink-muted">#{{ card.number }}</span>
           </RouterLink>
         </h2>
         <p class="flex flex-wrap items-center gap-2 text-xs text-ink-muted">

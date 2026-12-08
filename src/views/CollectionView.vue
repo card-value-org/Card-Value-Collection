@@ -10,6 +10,7 @@ import CollectionItemModal from '@/components/collection/CollectionItemModal.vue
 import CollectionItemRow from '@/components/collection/CollectionItemRow.vue'
 import CollectionKpis from '@/components/collection/CollectionKpis.vue'
 import CollectionTabs from '@/components/collection/CollectionTabs.vue'
+import { cardTitle } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { useCollectionStore } from '@/stores/useCollectionStore'
 import { useToastStore } from '@/stores/useToastStore'
@@ -73,8 +74,7 @@ function confirmDelete(): void {
 const deleteMessage = computed(() => {
   const [first] = pendingDelete.value
   if (pendingDelete.value.length === 1 && first) {
-    const name = first.number ? `${first.name} #${first.number}` : first.name
-    return `${t('collection.confirmDelete')} (${name})`
+    return `${t('collection.confirmDelete')} (${cardTitle(first)})`
   }
   return `${t('collection.confirmDeleteMany')} (${pendingDelete.value.length})`
 })

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { Pencil, Trash2 } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
-import { formatChange, formatGrade } from '@/composables/useFormatters'
+import { cardTitle, formatChange, formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import { formatDate } from '@/composables/usePriceHistory'
@@ -15,10 +15,7 @@ const { formatMoney } = useMoney()
 
 const gradeTones: Record<Grader, BadgeTone> = { PSA: 'psa', BGS: 'bgs', Raw: 'neutral' }
 
-const title = computed(() => {
-  const { name, number } = props.entry
-  return number ? `${name} #${number}` : name
-})
+const title = computed(() => cardTitle(props.entry))
 const subtitle = computed(() => [props.entry.set, props.entry.variant].filter(Boolean).join(' · '))
 const roi = computed(() => {
   const cost = props.entry.item.purchasePrice

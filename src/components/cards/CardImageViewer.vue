@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { cardTitle } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import type { CardSide, MessageKey, TradingCard } from '@/types'
 
@@ -18,7 +19,7 @@ const imageSrc = computed(() =>
   side.value === 'front' ? props.card.image : (props.card.backImage ?? PLACEHOLDER_IMAGE),
 )
 const imageAlt = computed(
-  () => `${props.card.name} #${props.card.number}, ${props.card.set} (${t(`cardDetail.${side.value}`)})`,
+  () => `${cardTitle(props.card)}, ${props.card.set} (${t(`cardDetail.${side.value}`)})`,
 )
 </script>
 
