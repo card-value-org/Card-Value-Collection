@@ -53,7 +53,26 @@ Mantener sincronizadas automáticamente ante cambios de arquitectura, seguridad,
 - **`Business & Engineering - Knowledge Base`:** `https://facundodlf.atlassian.net/wiki/spaces/CVC/pages/4128772/Business+Engineering+-+Knowledge+Base`
 - **`Plan Maestro · Fases, Bloques y Roadmap`:** `https://facundodlf.atlassian.net/wiki/spaces/CVC/pages/393217/Plan+Maestro+Fases+Bloques+y+Roadmap`
 
-## 6. Decisiones y Aprendizajes Acumulados
+## 6. Figma — Design-First Gate
+
+- **Archivo:** `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (`01 · Design System` `0:1`, `02 · Desktop App` `1:2`, `03 · Mobile App` `1:3`, `04 · Tablet App` `79:21`).
+- **Flujo obligatorio:** cambio pedido → actualizar Figma (3 resoluciones, Light + Dark) → aprobación de Facundo o Franco → ticket con links `node-id` en `## Links to Figma` → código → PR.
+- **Formato de link a un nodo:** `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM?node-id=<A>-<B>` (el id `A:B` se escribe con guion). Prototipo: `https://www.figma.com/proto/LFddOklRxz3cTqxAf9odEM?node-id=<A>-<B>&scaling=scale-down-width`.
+- **Nodos de referencia (aprobados 2026-12-08):**
+  - Inicio: Desktop `91:3` (Light) / `91:99` (Dark) · Mobile `83:2` / `83:76` · Tablet `83:662` / `83:744`.
+  - Mercado: Desktop `91:197` / `109:2` · Mobile `83:150` / `110:2` · Tablet `83:819` / `110:696`.
+  - Detalle: Desktop `109:180` / `91:375` · Mobile `110:121` / `83:269` · Tablet `110:819` / `83:942`.
+  - Auth (Login/Signup/Guest): Desktop `92:417` · Mobile `83:641` · Tablet `83:1299`.
+  - Resto de pantallas y overlays: ver la página correspondiente en Figma (cada pantalla tiene sufijo ` · Light` / ` · Dark`).
+- **Aprendizajes técnicos (`use_figma`):**
+  - Cargar skills `figma-use` + `figma-generate-design` y pasar el `sessionId` de `create_session` en cada llamada.
+  - Actualizar los frames existentes; nunca duplicar pantallas en frames paralelos.
+  - Variante de tema faltante: clonar el frame y mapear colores Light ↔ Dark Gold (fills, strokes y textos; excluir ticker `Pulso 24h LIVE`, barra gradient y slabs de carta).
+  - Prototipo: un `NAVIGATE` a su propio frame es rechazado (esperado); las tabs/toggles de cada tema apuntan a pantallas del mismo tema, y el ☾/☀ a la misma pantalla en el otro tema. Los overlays tienen versión Light y Dark.
+  - `overlayPositionType` es de solo lectura en `FRAME`; `appendChild` antes de `layoutPositioning = 'ABSOLUTE'`.
+  - Verificar siempre con `get_screenshot` y auditar destinos de reacciones (0 rotos, 0 saltos de tema).
+
+## 7. Decisiones y Aprendizajes Acumulados
 
 - **Stacking de PRs:** evitar apilar ramas salvo necesidad; cuando ocurra, mergear la PR base primero y esperar que GitHub re-apunte la dependiente a `main` antes de correr CI y mergear.
 - **Documentación como gate:** toda PR debe mantener sincronizados `CHANGELOG.md`, `README.md` y los docs en `docs/` cuando corresponda.
