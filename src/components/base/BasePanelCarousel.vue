@@ -6,7 +6,8 @@ import type { CarouselPanel } from '@/types'
 
 // Carrusel de paneles (Figma · Detalle): uno visible con flechas y puntos; "+" fija el actual debajo y "×" lo devuelve.
 // Cada panel se dibuja con el slot de su mismo `id`.
-const props = defineProps<{ panels: CarouselPanel[]; label: string }>()
+// `pinnable: false` oculta el botón "+" (carrusel simple, ej. gráficos del Comparador).
+const props = withDefaults(defineProps<{ panels: CarouselPanel[]; label: string; pinnable?: boolean }>(), { pinnable: true })
 defineSlots<Record<string, () => unknown>>()
 const { t } = useI18n()
 
@@ -88,6 +89,7 @@ function unpin(id: string): void {
       <p class="sr-only" aria-live="polite">{{ active.title }}</p>
 
       <button
+        v-if="pinnable"
         type="button"
         class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand text-canvas shadow-md transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         :aria-label="`${t('actions.pin')}: ${active.title}`"
