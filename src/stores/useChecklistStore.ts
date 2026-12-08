@@ -66,11 +66,13 @@ export const useChecklistStore = defineStore('checklist', () => {
     return { all: count('all'), owned: count('owned'), missing: count('missing'), special: count('special') }
   })
 
-  const progress = computed(() => {
-    const total = selectedSet.value.cards.length
-    const owned = filterCounts.value.owned
+  function progressFor(set: ChecklistSet): { owned: number; total: number; percent: number } {
+    const total = set.cards.length
+    const owned = set.cards.filter((card) => isOwned(card.id)).length
     return { owned, total, percent: total === 0 ? 0 : (owned / total) * 100 }
-  })
+  }
+
+  const progress = computed(() => progressFor(selectedSet.value))
 
   function toggleOwned(cardId: string): void {
     ownedIds.value = isOwned(cardId)
@@ -78,5 +80,5 @@ export const useChecklistStore = defineStore('checklist', () => {
       : [...ownedIds.value, cardId]
   }
 
-  return { selectedSetId, filter, selectedSet, visibleCards, filterCounts, progress, isOwned, toggleOwned }
+  return { selectedSetId, filter, selectedSet, visibleCards, filterCounts, progress, progressFor, isOwned, toggleOwned }
 })

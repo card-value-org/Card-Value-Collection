@@ -292,7 +292,7 @@ export const ja: Messages = {
   checklists: {
     overline: '公式チェックリスト · サッカー',
     title: '公式セット＆チェックリスト',
-    set: 'セット',
+    set: '確認する公式コレクション',
     progress: 'コレクションの進捗',
     stickers: '枚',
     completed: '完了',

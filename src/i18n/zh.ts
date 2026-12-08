@@ -292,7 +292,7 @@ export const zh: Messages = {
   checklists: {
     overline: '官方清单 · 足球',
     title: '官方系列与清单',
-    set: '系列',
+    set: '要查看的官方系列',
     progress: '收藏进度',
     stickers: '张',
     completed: '已完成',

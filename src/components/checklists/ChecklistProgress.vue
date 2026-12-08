@@ -11,7 +11,7 @@ const percentLabel = computed(() => `${progress.value.percent.toFixed(1)}%`)
 </script>
 
 <template>
-  <section aria-labelledby="checklist-progress-title" class="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5 md:p-6">
+  <section aria-labelledby="checklist-progress-title" class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 md:p-6">
     <div>
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-muted">{{ selectedSet.brand }}</p>
       <h2 id="checklist-progress-title" class="mt-1 font-display text-xl font-bold text-ink-heading md:text-2xl">

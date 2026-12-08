@@ -292,7 +292,7 @@ export const fr: Messages = {
   checklists: {
     overline: 'Checklists officielles · Football',
     title: 'Sets & Checklists officiels',
-    set: 'Set',
+    set: 'Collection officielle à consulter',
     progress: 'Progression de la collection',
     stickers: 'cartes',
     completed: 'complété',

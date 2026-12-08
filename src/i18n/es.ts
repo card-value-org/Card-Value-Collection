@@ -291,7 +291,7 @@ export const es = {
   checklists: {
     overline: 'Checklists oficiales · Fútbol',
     title: 'Sets & Checklists Oficiales',
-    set: 'Set',
+    set: 'Colección oficial a consultar',
     progress: 'Progreso de colección',
     stickers: 'cromos',
     completed: 'completado',
