@@ -28,6 +28,10 @@ export default {
         },
         hairline: token('border-hairline'),
         positive: token('positive'),
+        success: token('success'),
+        warning: token('warning'),
+        error: token('error'),
+        info: token('info'),
         series: {
           1: token('series-1'),
           2: token('series-2'),

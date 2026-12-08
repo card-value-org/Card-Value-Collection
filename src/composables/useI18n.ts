@@ -2,6 +2,9 @@ import { storeToRefs } from 'pinia'
 import { es } from '@/i18n/es'
 import { en } from '@/i18n/en'
 import { fr } from '@/i18n/fr'
+import { ja } from '@/i18n/ja'
+import { pt } from '@/i18n/pt'
+import { zh } from '@/i18n/zh'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
 import type { Locale, MessageKey } from '@/types'
 
@@ -22,6 +25,9 @@ const dictionaries: Record<Locale, Record<string, string>> = {
   es: flatten(es),
   en: flatten(en),
   fr: flatten(fr),
+  pt: flatten(pt),
+  ja: flatten(ja),
+  zh: flatten(zh),
 }
 
 export function useI18n() {

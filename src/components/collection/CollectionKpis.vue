@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import { formatAmount, formatChange } from '@/composables/useFormatters'
+import { formatChange } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { useCollectionStore } from '@/stores/useCollectionStore'
 
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 const { summary, tabCounts } = storeToRefs(useCollectionStore())
 
 function signedAmount(value: number): string {
-  return `${value < 0 ? '-' : '+'}$${formatAmount(Math.abs(value))}`
+  return formatMoney(value, { signed: true })
 }
 
 function toneFor(value: number): string {
@@ -23,7 +25,7 @@ const kpis = computed(() => {
   return [
     {
       label: t('collection.totalValue'),
-      value: `$${formatAmount(totalValue)} USD`,
+      value: `${formatMoney(totalValue)}`,
       valueTone: 'text-ink-heading',
       detail: `${signedAmount(gain)} ${t('collection.vsCost')}`,
       detailTone: toneFor(gain),

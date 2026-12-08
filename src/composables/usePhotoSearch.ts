@@ -6,6 +6,7 @@ import type { PhotoMatch, PhotoSide, UploadedPhoto } from '@/types'
 // Búsqueda visual simulada: valida la imagen, genera el preview y, tras el "escaneo" del frente, devuelve el Top 3.
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 export const ACCEPTED_IMAGE_TYPES = ACCEPTED_TYPES.join(',')
+export const isAcceptedImage = (file: File): boolean => ACCEPTED_TYPES.includes(file.type)
 const SCAN_DURATION_MS = 1600
 
 function findMatches(): PhotoMatch[] {
@@ -36,7 +37,7 @@ export function usePhotoSearch() {
   }
 
   function setPhoto(side: PhotoSide, file: File) {
-    invalid.value[side] = !ACCEPTED_TYPES.includes(file.type)
+    invalid.value[side] = !isAcceptedImage(file)
     if (invalid.value[side]) return
 
     const previous = photos.value[side]

@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
-import { formatAmount, formatGrade } from '@/composables/useFormatters'
+import { formatGrade } from '@/composables/useFormatters'
 import { GRADE_TONES } from '@/composables/useGrades'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { formatDate } from '@/composables/usePriceHistory'
 import type { TradingCard } from '@/types'
 
 const props = defineProps<{ card: TradingCard }>()
 const { t, locale } = useI18n()
+const { formatMoney } = useMoney()
 
 const sales = computed(() =>
   [...props.card.recentSales]
@@ -33,7 +35,7 @@ const sales = computed(() =>
           </span>
           <span class="flex shrink-0 items-center gap-2">
             <BaseBadge :tone="GRADE_TONES[sale.grade.grader]">{{ formatGrade(sale.grade) }}</BaseBadge>
-            <span class="font-bold tabular-nums text-ink-heading">${{ formatAmount(sale.price) }}</span>
+            <span class="font-bold tabular-nums text-ink-heading">{{ formatMoney(sale.price) }}</span>
           </span>
         </li>
       </ul>
@@ -56,7 +58,7 @@ const sales = computed(() =>
               <td class="py-2.5 pr-4">
                 <BaseBadge :tone="GRADE_TONES[sale.grade.grader]">{{ formatGrade(sale.grade) }}</BaseBadge>
               </td>
-              <td class="py-2.5 text-right font-bold tabular-nums text-ink-heading">${{ formatAmount(sale.price) }}</td>
+              <td class="py-2.5 text-right font-bold tabular-nums text-ink-heading">{{ formatMoney(sale.price) }}</td>
             </tr>
           </tbody>
         </table>

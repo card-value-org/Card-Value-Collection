@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { formatAmount, formatChange } from '@/composables/useFormatters'
+import { formatChange } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { buildPriceHistory, formatDate } from '@/composables/usePriceHistory'
 import { tooltipAnchor } from '@/composables/useTooltipAnchor'
 import type { ChartRange, MessageKey, TradingCard } from '@/types'
 
 const props = defineProps<{ card: TradingCard }>()
 const { t, locale } = useI18n()
+const { formatMoney } = useMoney()
 
 const ranges: { value: ChartRange; labelKey: MessageKey }[] = [
   { value: '1m', labelKey: 'cardDetail.range1m' },
@@ -59,7 +61,7 @@ function formatPointDate(date: string | undefined): string {
 
 const activeLabel = computed(() =>
   activePoint.value
-    ? `${formatPointDate(activePoint.value.date)}: $${formatAmount(activePoint.value.price)}`
+    ? `${formatPointDate(activePoint.value.date)}: ${formatMoney(activePoint.value.price)}`
     : '',
 )
 
@@ -125,7 +127,7 @@ function jumpTo(index: number): void {
         aria-hidden="true"
       >
         {{ formatPointDate(activePoint.date) }} ·
-        <span class="font-bold tabular-nums">${{ formatAmount(activePoint.price) }}</span>
+        <span class="font-bold tabular-nums">{{ formatMoney(activePoint.price) }}</span>
       </p>
       <!-- Región siempre presente: los lectores de pantalla anuncian cada punto al moverse con flechas. -->
       <p class="sr-only" aria-live="polite">{{ activeLabel }}</p>

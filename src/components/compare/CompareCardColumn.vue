@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { formatAmount, formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
+import { formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import type { TradingCard } from '@/types'
 
 const props = defineProps<{ card: TradingCard; slot: number }>()
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 
 const BORDERS = ['border-t-series-1', 'border-t-series-2', 'border-t-series-3']
 
@@ -36,7 +38,7 @@ const subtitle = computed(() =>
       </h2>
       <p class="mt-1 text-xs text-ink-muted">{{ subtitle }}</p>
     </div>
-    <p class="font-display text-3xl font-bold tabular-nums text-ink-heading">${{ formatAmount(card.lastSold) }}</p>
+    <p class="font-display text-3xl font-bold tabular-nums text-ink-heading">{{ formatMoney(card.lastSold) }}</p>
     <dl class="flex flex-col gap-2 text-sm">
       <div class="flex justify-between gap-4">
         <dt class="text-ink-muted">{{ t('compare.trend') }}</dt>

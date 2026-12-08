@@ -38,6 +38,7 @@ function isCollectionItem(value: unknown): value is CollectionItem {
     typeof value.id === 'string' &&
     typeof value.purchasePrice === 'number' &&
     typeof value.addedAt === 'string' &&
+    (value.lotId === undefined || typeof value.lotId === 'string') &&
     (typeof value.cardId === 'string' || isManualDetails(value.manual))
   )
 }
@@ -147,16 +148,43 @@ export const useCollectionStore = defineStore('collection', () => {
   })
 
   function addItem(draft: CollectionItemDraft): void {
-    items.value.push({ id: crypto.randomUUID(), ...draft })
+    addItems([draft])
+  }
+
+  function addItems(drafts: CollectionItemDraft[]): void {
+    items.value.push(...drafts.map((draft) => ({ id: crypto.randomUUID(), ...draft })))
   }
 
   function updateItem(id: string, draft: CollectionItemDraft): void {
     items.value = items.value.map((item) => (item.id === id ? { id, ...draft } : item))
   }
 
-  function removeItem(id: string): void {
-    items.value = items.value.filter((item) => item.id !== id)
+  /** Aplica cambios parciales por ítem (edición masiva o reparto de un lote). */
+  function patchItems(changes: Record<string, Partial<CollectionItemDraft>>): void {
+    items.value = items.value.map((item) => (changes[item.id] ? { ...item, ...changes[item.id] } : item))
   }
 
-  return { items, tab, entries, visibleEntries, tabCounts, summary, addItem, updateItem, removeItem }
+  function removeItem(id: string): void {
+    removeItems([id])
+  }
+
+  function removeItems(ids: string[]): void {
+    const doomed = new Set(ids)
+    items.value = items.value.filter((item) => !doomed.has(item.id))
+  }
+
+  return {
+    items,
+    tab,
+    entries,
+    visibleEntries,
+    tabCounts,
+    summary,
+    addItem,
+    addItems,
+    updateItem,
+    patchItems,
+    removeItem,
+    removeItems,
+  }
 })

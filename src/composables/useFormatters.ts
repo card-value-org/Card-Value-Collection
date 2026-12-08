@@ -28,6 +28,11 @@ export function formatPopulation(value: number | null): string {
   return value === null ? 'N/A' : value.toLocaleString('en-US')
 }
 
+/** 'Messi #12'; las cajas selladas no tienen número, así que no se muestra '#'. */
+export function cardTitle(card: { name: string; number: string }): string {
+  return card.number ? `${card.name} #${card.number}` : card.name
+}
+
 /** 'PSA 10', 'BGS 9.5' o 'Raw' (sin nota). */
 export function formatGrade(grade: CardGrade): string {
   return grade.value === undefined ? grade.grader : `${grade.grader} ${grade.value}`

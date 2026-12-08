@@ -3,11 +3,13 @@ import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import BaseSelect from '@/components/base/BaseSelect.vue'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { categories } from '@/data/categories'
 import { useMarketStore } from '@/stores/useMarketStore'
 import type { MarketFilters, MarketSort, SelectOption } from '@/types'
 
 const { t } = useI18n()
+const { formatMoney } = useMoney()
 const { filters, sort, results } = storeToRefs(useMarketStore())
 
 // computed: las etiquetas se recalculan al cambiar de idioma.
@@ -31,10 +33,10 @@ const formatOptions = computed<SelectOption<MarketFilters['format']>[]>(() => [
 
 const rangeOptions = computed<SelectOption<MarketFilters['range']>[]>(() => [
   { value: 'all', label: t('market.allRanges') },
-  { value: 'under-500', label: t('market.under500') },
-  { value: '500-2000', label: t('market.from500to2000') },
-  { value: '2000-5000', label: t('market.from2000to5000') },
-  { value: 'over-5000', label: t('market.over5000') },
+  { value: 'under-500', label: `${t('market.under')} ${formatMoney(500)}` },
+  { value: '500-2000', label: `${formatMoney(500)} – ${formatMoney(2000)}` },
+  { value: '2000-5000', label: `${formatMoney(2000)} – ${formatMoney(5000)}` },
+  { value: 'over-5000', label: `${formatMoney(5000)} ${t('market.orMore')}` },
 ])
 
 const sortOptions = computed<SelectOption<MarketSort>[]>(() => [

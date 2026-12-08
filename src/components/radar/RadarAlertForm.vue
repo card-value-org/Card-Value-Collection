@@ -1,26 +1,30 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { formatGrade } from '@/composables/useFormatters'
+import { computed, ref, watch } from 'vue'
+import { catalogCardLabel } from '@/composables/useCollectionInputs'
 import { useI18n } from '@/composables/useI18n'
+import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
 import { useRadarStore } from '@/stores/useRadarStore'
+import { useToastStore } from '@/stores/useToastStore'
+
+// Con `fixedCardId` (Detalle de Carta) se oculta el selector y la alerta es para esa carta.
+const props = defineProps<{ fixedCardId?: string }>()
+const emit = defineEmits<{ saved: [] }>()
 
 const { t } = useI18n()
 const radar = useRadarStore()
+const toast = useToastStore()
+const { currency, inputStep, toUsd } = useMoney()
 
-const cardId = ref(cards[0]?.id ?? '')
+const cardId = ref(props.fixedCardId ?? cards[0]?.id ?? '')
 // Un input number vacío devuelve '' en v-model, por eso se acepta string o number.
 const target = ref<string | number>('')
 const showError = ref(false)
 
-const options = computed(() =>
-  cards.map((card) => ({
-    value: card.id,
-    label: card.isSealed
-      ? `${card.name} · ${card.set}`
-      : `${card.name} #${card.number} · ${card.set} (${formatGrade(card.grade)})`,
-  })),
-)
+// El monto escrito está en la moneda anterior: al cambiarla se limpia para no guardar un valor equivocado.
+watch(currency, () => (target.value = ''))
+
+const options = computed(() => cards.map((card) => ({ value: card.id, label: catalogCardLabel(card) })))
 
 const hasAlert = computed(() => radar.alerts.some((alert) => alert.cardId === cardId.value))
 
@@ -30,16 +34,19 @@ function submit(): void {
     showError.value = true
     return
   }
-  radar.saveAlert(cardId.value, price)
+  const updating = hasAlert.value
+  radar.saveAlert(cardId.value, toUsd(price))
   target.value = ''
+  toast.success(updating ? t('toast.alertUpdated') : t('toast.alertSaved'))
+  emit('saved')
 }
 </script>
 
 <template>
   <form class="flex flex-col gap-3 rounded-sm border border-line bg-canvas p-4" novalidate @submit.prevent="submit">
     <p class="text-sm font-bold text-ink-heading">{{ t('radar.newAlert') }}</p>
-    <div class="flex flex-col gap-3 md:flex-row md:items-end">
-      <label class="flex min-w-0 flex-1 flex-col gap-1.5 text-xs font-semibold text-ink-muted">
+    <div class="flex flex-col gap-3" :class="!fixedCardId && 'md:flex-row md:items-end'">
+      <label v-if="!fixedCardId" class="flex min-w-0 flex-1 flex-col gap-1.5 text-xs font-semibold text-ink-muted">
         {{ t('radar.cardField') }}
         <select
           v-model="cardId"
@@ -48,13 +55,16 @@ function submit(): void {
           <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>
         </select>
       </label>
-      <label class="flex flex-col gap-1.5 text-xs font-semibold text-ink-muted md:w-36">
-        {{ t('radar.targetField') }}
+      <label
+        class="flex flex-col gap-1.5 text-xs font-semibold text-ink-muted"
+        :class="fixedCardId ? 'min-w-0 flex-1' : 'md:w-36'"
+      >
+        {{ t('radar.targetField') }} ({{ currency }})
         <input
           v-model="target"
           type="number"
           min="1"
-          step="1"
+          :step="inputStep"
           inputmode="decimal"
           :aria-invalid="showError"
           :aria-describedby="showError ? 'radar-target-error' : undefined"

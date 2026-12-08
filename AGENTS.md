@@ -33,7 +33,7 @@ Instrucciones base para agentes de IA que trabajan en **Card Value Collection**.
 - **`src/types/index.ts`:** interfaces y tipos TypeScript compartidos.
 - **`src/composables/`:** lógica reactiva reutilizable (`use*.ts`).
 - **`public/cards/`:** imágenes estáticas de cartas, referenciadas desde raíz como `/cards/<archivo>.png`.
-- **Sin router ni store global todavía:** `src/App.vue` compone la única vista actual.
+- **Router y stores:** `src/router/` define las vistas (`src/views/`) y `src/stores/` el estado global Pinia; `src/App.vue` es el shell (nav, `RouterView`, Buscador Universal y toasts).
 
 ## Domain Core
 
@@ -94,7 +94,7 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 - **Macros tipadas:** declarar `defineProps<...>()`, `defineEmits<...>()` y `defineModel<...>()` usando tipos de TypeScript.
 - **TypeScript estricto:** `strict`, `noUnusedLocals` y `noUnusedParameters` activos en `tsconfig.json`. Centralizar tipos compartidos en `src/types/index.ts`; no usar `any`.
 - **Estilos con tokens Tailwind y Dark Mode:** usar variables CSS (`--color-*` definidas en `01 · Design System` de Figma) mapeadas a tokens de `tailwind.config.js` para alternar **Light** (`#FFFFFF`, `#F6F3EC`, `#00004A`, `#8A0A0A`, `#0B0B0E`) y **Dark Gold Edition** (`#0B0B0E`, `#14161F`, `#F6F3EC`, `#C9A24D`, `#8A0A0A`, `#E04848` texto) sin duplicar componentes. Bordes rectos `2px`, tipografías `Playfair Display` + `Plus Jakarta Sans` con `tabular-nums` en precios. No hardcodear colores hexadecimales en componentes.
-- **Idiomas (i18n) y alcance:** **Español** por defecto + **English** + **Français**. Nicho actual: **solo Fútbol (Soccer)**.
+- **Idiomas (i18n) y alcance:** **Español** por defecto + **English** + **Français** + **Português** + **日本語** + **中文** (lista en `src/i18n/locales.ts`; toda clave nueva se agrega en los 6 diccionarios). Nicho actual: **solo Fútbol (Soccer)**.
 - **Estado global y ciclo de vida:** usar **Pinia** para estado compartido (filtros, moneda, tema Light/Dark, idioma, colección), evitando estado suelto en módulos y cuidando reactividad y ciclo de vida.
 - **Responsive mobile-first:** diseñar base móvil y escalar con breakpoints `md:` / `lg:`.
 - **Accesibilidad básica:** incluir `alt` descriptivo en imágenes, `aria-label` en controles sin texto visible y etiquetas HTML semánticas (`main`, `section`, `article`, `nav`).

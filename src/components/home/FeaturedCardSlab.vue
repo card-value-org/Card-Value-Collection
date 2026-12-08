@@ -36,7 +36,7 @@ const competitionLabel = computed(
       <div class="relative flex items-start justify-between gap-2">
         <span class="h-5 w-5 text-showcase-gold"><BaseCrownIcon /></span>
         <span class="text-[10px] font-semibold uppercase tracking-wider text-showcase-gold">
-          {{ card.variant }} · #{{ card.number }}
+          {{ card.variant }}<template v-if="card.number"> · #{{ card.number }}</template>
         </span>
       </div>
 

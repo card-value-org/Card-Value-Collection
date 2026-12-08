@@ -298,6 +298,7 @@ export const cards: TradingCard[] = [
     competition: 'champions-league',
     source: 'eBay Best Offer',
     liquidity: { level: 'high', salesPerMonth: 25 },
+    checklistSetId: 'topps-chrome-ucc-2324',
     sparkline: [490, 495, 500, 505, 510, 515, 520],
     recentSales: [
       { date: '2026-11-20', price: 520, source: 'eBay Best Offer' },

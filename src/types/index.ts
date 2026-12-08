@@ -98,6 +98,8 @@ export interface TradingCard {
   /** Comparativa por grado; los productos sellados no la tienen. */
   gradeReport?: GradeReportEntry[]
   isSealed: boolean
+  /** Solo producto sellado: id del `ChecklistSet` con las cartas que puede traer la caja. */
+  checklistSetId?: string
 }
 
 export type BadgeTone = 'neutral' | 'psa' | 'bgs' | 'positive' | 'plain'
@@ -105,7 +107,10 @@ export type ButtonVariant = 'primary' | 'crimson' | 'outline' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 export type PriceSize = 'md' | 'lg'
 
-export type Locale = 'es' | 'en' | 'fr'
+export type Locale = 'es' | 'en' | 'fr' | 'pt' | 'ja' | 'zh'
+
+/** Todos los precios se guardan en USD; esta es solo la moneda en la que se muestran e ingresan. */
+export type Currency = 'USD' | 'EUR' | 'ARS' | 'BRL' | 'JPY' | 'CNY'
 
 export type CardSearchMode = 'text' | 'cert'
 
@@ -175,9 +180,27 @@ export interface CollectionItem {
   purchasePrice: number
   /** Fecha de compra ISO `AAAA-MM-DD`. */
   addedAt: string
+  /** Ítems comprados juntos comparten el mismo id de lote. */
+  lotId?: string
 }
 
 export type CollectionItemDraft = Omit<CollectionItem, 'id'>
+
+/** Pestañas del modal "Agregar": Guía de Mercado (catálogo), Por Fotos (IA) o Manual. */
+export type CollectionAddSource = 'market' | 'photos' | 'manual'
+
+/** Fila del resumen de un lote: costo nuevo y, al editar, el anterior. */
+export interface LotPreviewRow {
+  name: string
+  newCost: number
+  oldCost?: number
+}
+
+/** Opción seleccionable de una lista con checkboxes (ej. cartas que vinieron en el lote). */
+export interface CheckOption {
+  value: string
+  label: string
+}
 
 export type CollectionTab = 'all' | 'graded' | 'raw' | 'sealed'
 
@@ -248,6 +271,14 @@ export interface ChecklistSet {
   brand: string
   name: string
   cards: ChecklistCard[]
+}
+
+export type ToastType = 'success' | 'info' | 'warning' | 'error'
+
+export interface Toast {
+  id: number
+  type: ToastType
+  message: string
 }
 
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */

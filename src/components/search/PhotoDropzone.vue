@@ -6,6 +6,7 @@ import { useI18n } from '@/composables/useI18n'
 import type { UploadedPhoto } from '@/types'
 
 // Recuadro de subida: click (input file) o arrastrar y soltar. La validación del archivo la hace el padre.
+// Con `multiple` emite un `select` por cada archivo elegido.
 const props = defineProps<{
   inputId: string
   label: string
@@ -13,6 +14,7 @@ const props = defineProps<{
   invalid: boolean
   scanning?: boolean
   compact?: boolean
+  multiple?: boolean
 }>()
 const emit = defineEmits<{ select: [file: File] }>()
 
@@ -23,17 +25,20 @@ const errorId = computed(() => `${props.inputId}-error`)
 const dragDepth = ref(0)
 const isDragging = computed(() => dragDepth.value > 0)
 
+function emitFiles(files: FileList | null | undefined) {
+  const list = Array.from(files ?? [])
+  ;(props.multiple ? list : list.slice(0, 1)).forEach((file) => emit('select', file))
+}
+
 function onChange(event: Event) {
   const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (file) emit('select', file)
+  emitFiles(input.files)
   input.value = ''
 }
 
 function onDrop(event: DragEvent) {
   dragDepth.value = 0
-  const file = event.dataTransfer?.files[0]
-  if (file) emit('select', file)
+  emitFiles(event.dataTransfer?.files)
 }
 
 const borderClass = computed(() => {
@@ -61,6 +66,7 @@ const borderClass = computed(() => {
         :id="inputId"
         type="file"
         :accept="ACCEPTED_IMAGE_TYPES"
+        :multiple="multiple"
         class="sr-only"
         :aria-label="`${label}: ${photo ? t('search.changePhoto') : t('search.choosePhoto')}`"
         :aria-invalid="invalid"

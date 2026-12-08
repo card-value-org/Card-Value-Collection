@@ -2,7 +2,20 @@
 
 ## 2026-12-08
 
+### Added
+- **6 monedas** (USD, EUR, ARS, BRL, JPY, CNY) con tasas mock (`src/data/exchangeRates.ts`) y composable `useMoney`: todos los precios se guardan en USD y se muestran en la moneda elegida (JPY sin decimales); los montos de los formularios se escriben en la moneda elegida (CVC-41).
+- **6 idiomas**: se suman Português (`pt`), 日本語 (`ja`) y 中文 (`zh`) a ES/EN/FR; la lista vive en `src/i18n/locales.ts` (CVC-41).
+- **Toasts globales** arriba a la derecha (máx. 3s) con `useToastStore` y `BaseToastContainer`, y tokens de estado `success` / `warning` / `error` / `info` en Light y Dark (CVC-41).
+- Mi Colección: botón "+ Agregar" con pestañas **Guía de Mercado** (vincula la carta a la planilla maestra de precios), **Por Fotos (IA)** (varias fotos, 1 ítem por foto con reconocimiento simulado y lista editable) y **Manual** (CVC-41).
+- Fecha de compra con "Fue hoy" marcado por defecto y engranaje para elegir otro día (`PurchaseDateField`) (CVC-41).
+- **"¿Fue un lote?"** al agregar (cartas del catálogo), al editar (ítems de la colección) y en "Editar (N)": el precio total se reparte en proporción al valor actual de cada carta, se muestra el costo nuevo de cada una antes de confirmar y se pisa automáticamente; los ítems llevan el badge "Lote" (`lotId`, `splitLot`) (CVC-41).
+- Selección masiva con checkbox por fila y "Seleccionar todo", acciones **Editar (N)** (mismo precio y/o fecha para todas, campos vacíos no cambian) y **Eliminar (N)**, ambas con confirmación; botón "Eliminar" en cada fila con modal de confirmación (`BaseConfirmDialog`) (CVC-41).
+- Detalle de Carta: "+ Agregar a Mi Colección" abre el formulario con la carta precargada y "Seguir en Radar" abre un mini-formulario con el precio objetivo; ambos confirman con un toast (CVC-41).
+- Ficha de caja sellada: sección **Checklist de la caja** (cantidad de cartas, paralelas/autos, cuántas tenés y vista previa) con acceso a la checklist completa en `/checklists?set=<id>`. La Hobby Box 2023-24 se vincula a la nueva checklist mock Topps Chrome UEFA 2023-24 (`checklistSetId`) (CVC-41).
+
 ### Changed
+- Mercado: toda la fila (y la tarjeta de la galería) es clickeable hacia la ficha; las cajas selladas ya no muestran "#" sin número (formateador `cardTitle`) (CVC-41).
+- El rango de precios de los filtros del Mercado y las etiquetas de costo/valor/target ya no dicen "USD": usan la moneda elegida (CVC-41).
 - Actualización de `AGENTS.md`, `docs/RUNBOOKS.md` y `docs/PROJECT_PLAN.md` formalizando la libertad del Orchestrator para crear/asignar subagentes y consultar con opciones al humano, el alcance de `security-guardian` sobre configuraciones de GitHub Security (`CodeQL`, `Dependabot`, `Secret scanning`, `Private vulnerability reporting`), y los tickets `[TEST]` por fase (`CVC-46`, `CVC-48`, `CVC-49`) (`CVC-47`).
 
 ## 2026-12-07
