@@ -75,6 +75,8 @@ export const es = {
     deletedMany: 'Eliminados de Mi Colección',
     lotSaved: 'Lote guardado',
     bulkSaved: 'Cambios aplicados',
+    alertSaved: 'Alerta guardada en Radar',
+    alertUpdated: 'Alerta de Radar actualizada',
   },
   empty: {
     comingSoon: 'Esta sección estará disponible próximamente.',
@@ -119,7 +121,6 @@ export const es = {
     thisCard: 'Esta carta',
     addToCollection: 'Agregar a Mi Colección',
     followRadar: 'Seguir en Radar',
-    comingSoon: 'Próximamente: llega con Mi Colección y Radar.',
   },
   market: {
     overline: 'Catálogo de fútbol · Mercado multi-fuente',

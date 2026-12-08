@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { ArrowLeft, Plus, Radar } from 'lucide-vue-next'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseEmptyState from '@/components/base/BaseEmptyState.vue'
@@ -7,6 +7,8 @@ import CardGradeReport from '@/components/cards/CardGradeReport.vue'
 import CardImageViewer from '@/components/cards/CardImageViewer.vue'
 import CardRecentSales from '@/components/cards/CardRecentSales.vue'
 import PriceHistoryChart from '@/components/cards/PriceHistoryChart.vue'
+import CollectionItemModal from '@/components/collection/CollectionItemModal.vue'
+import RadarAlertForm from '@/components/radar/RadarAlertForm.vue'
 import { formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
@@ -15,8 +17,6 @@ import { cards } from '@/data/cards'
 const props = defineProps<{ id: string }>()
 const { t } = useI18n()
 const { formatMoney } = useMoney()
-
-const NOTICE_DURATION_MS = 3000
 
 const card = computed(() => cards.find((item) => item.id === props.id))
 
@@ -43,17 +43,15 @@ const kpis = computed(() => {
   ]
 })
 
-// Agregar / Seguir todavía no existen: avisan "Próximamente" hasta los tickets de Colección y Radar.
-const showNotice = ref(false)
-let noticeTimer: ReturnType<typeof setTimeout> | undefined
+const itemModal = ref<InstanceType<typeof CollectionItemModal> | null>(null)
+const showRadarForm = ref(false)
 
-function announceComingSoon(): void {
-  showNotice.value = true
-  clearTimeout(noticeTimer)
-  noticeTimer = setTimeout(() => (showNotice.value = false), NOTICE_DURATION_MS)
+// Al navegar a otra carta (misma vista, otro id) se cierra el mini-formulario del Radar.
+watch(() => props.id, () => (showRadarForm.value = false))
+
+function addToCollection(): void {
+  if (card.value) itemModal.value?.openNew(card.value.id)
 }
-
-onBeforeUnmount(() => clearTimeout(noticeTimer))
 </script>
 
 <template>
@@ -71,25 +69,36 @@ onBeforeUnmount(() => clearTimeout(noticeTimer))
         <aside class="flex flex-col gap-4 self-start rounded-sm border border-line bg-subtle p-6">
           <CardImageViewer :key="card.id" :card="card" />
           <div class="flex flex-col gap-2">
-            <BaseButton variant="primary" size="sm" block @click="announceComingSoon">
+            <BaseButton variant="primary" size="sm" block @click="addToCollection">
               <Plus class="mr-2 h-4 w-4" aria-hidden="true" />
               {{ t('cardDetail.addToCollection') }}
             </BaseButton>
-            <BaseButton variant="crimson" size="sm" block @click="announceComingSoon">
+            <BaseButton
+              variant="crimson"
+              size="sm"
+              block
+              :aria-expanded="showRadarForm"
+              aria-controls="detail-radar-form"
+              @click="showRadarForm = !showRadarForm"
+            >
               <Radar class="mr-2 h-4 w-4" aria-hidden="true" />
               {{ t('cardDetail.followRadar') }}
             </BaseButton>
           </div>
-          <p role="status" class="min-h-[1.25rem] text-center text-xs font-bold text-ink-muted">
-            <template v-if="showNotice">{{ t('cardDetail.comingSoon') }}</template>
-          </p>
+          <RadarAlertForm
+            v-if="showRadarForm"
+            id="detail-radar-form"
+            :key="card.id"
+            :fixed-card-id="card.id"
+            @saved="showRadarForm = false"
+          />
         </aside>
 
         <article class="flex min-w-0 flex-col gap-6">
           <header>
-            <p class="text-sm font-semibold text-brand-crimson-text">{{ card.set }} · {{ card.variant }}</p>
+            <p class="text-sm font-semibold text-brand-crimson-text">{{ [card.set, card.variant].filter(Boolean).join(' · ') }}</p>
             <h1 class="mt-2 font-display text-3xl font-bold text-ink-heading md:text-4xl">
-              {{ card.name }} <span class="font-normal text-ink-muted">#{{ card.number }}</span>
+              {{ card.name }} <span v-if="card.number" class="font-normal text-ink-muted">#{{ card.number }}</span>
             </h1>
           </header>
 
@@ -117,5 +126,6 @@ onBeforeUnmount(() => clearTimeout(noticeTimer))
         </template>
       </BaseEmptyState>
     </div>
+    <CollectionItemModal ref="itemModal" />
   </main>
 </template>

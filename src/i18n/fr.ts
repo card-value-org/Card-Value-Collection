@@ -76,6 +76,8 @@ export const fr: Messages = {
     deletedMany: 'Supprimés de Ma Collection',
     lotSaved: 'Lot enregistré',
     bulkSaved: 'Modifications appliquées',
+    alertSaved: 'Alerte enregistrée dans le Radar',
+    alertUpdated: 'Alerte Radar mise à jour',
   },
   empty: {
     comingSoon: 'Cette section sera bientôt disponible.',
@@ -120,7 +122,6 @@ export const fr: Messages = {
     thisCard: 'Cette carte',
     addToCollection: 'Ajouter à Ma Collection',
     followRadar: 'Suivre dans Radar',
-    comingSoon: 'Bientôt disponible : arrive avec Ma Collection et Radar.',
   },
   market: {
     overline: 'Catalogue football · Marché multi-source',

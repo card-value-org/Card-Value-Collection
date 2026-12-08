@@ -76,6 +76,8 @@ export const en: Messages = {
     deletedMany: 'Removed from My Collection',
     lotSaved: 'Lot saved',
     bulkSaved: 'Changes applied',
+    alertSaved: 'Alert saved to Radar',
+    alertUpdated: 'Radar alert updated',
   },
   empty: {
     comingSoon: 'This section will be available soon.',
@@ -120,7 +122,6 @@ export const en: Messages = {
     thisCard: 'This card',
     addToCollection: 'Add to My Collection',
     followRadar: 'Follow on Radar',
-    comingSoon: 'Coming soon: arrives with My Collection and Radar.',
   },
   market: {
     overline: 'Soccer catalog · Multi-source market',
