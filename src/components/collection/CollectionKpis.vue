@@ -57,11 +57,15 @@ const kpis = computed(() => {
 
 <template>
   <section :aria-label="t('collection.summary')">
-    <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <div v-for="kpi in kpis" :key="kpi.label" class="flex flex-col gap-1 rounded-lg border border-line bg-surface p-5">
-        <dt class="text-xs text-ink-muted">{{ kpi.label }}</dt>
-        <dd class="font-display text-2xl font-bold tabular-nums" :class="kpi.valueTone">{{ kpi.value }}</dd>
-        <dd class="truncate text-xs font-semibold tabular-nums" :class="kpi.detailTone">{{ kpi.detail }}</dd>
+    <dl class="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface lg:grid-cols-4">
+      <div
+        v-for="kpi in kpis"
+        :key="kpi.label"
+        class="flex min-w-0 flex-col gap-0.5 border-line px-3 py-2 [&:nth-child(-n+2)]:border-b [&:nth-child(odd)]:border-r lg:[&:nth-child(-n+2)]:border-b-0 lg:[&:not(:last-child)]:border-r"
+      >
+        <dt class="truncate text-[11px] text-ink-muted">{{ kpi.label }}</dt>
+        <dd class="text-base font-bold leading-tight tabular-nums" :class="kpi.valueTone">{{ kpi.value }}</dd>
+        <dd class="truncate text-[11px] font-semibold tabular-nums" :class="kpi.detailTone">{{ kpi.detail }}</dd>
       </div>
     </dl>
   </section>
