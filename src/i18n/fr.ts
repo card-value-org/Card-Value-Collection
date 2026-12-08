@@ -27,6 +27,10 @@ export const fr: Messages = {
     currency: 'Devise',
     more: 'Plus',
     moreSections: 'Autres sections',
+    preferences: 'Langue et devise',
+    openMenu: 'Ouvrir le menu',
+    closeMenu: 'Fermer le menu',
+    navigation: 'Navigation',
   },
   theme: {
     dark: 'Sombre',

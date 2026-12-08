@@ -27,6 +27,10 @@ export const ja: Messages = {
     currency: '通貨',
     more: 'その他',
     moreSections: 'その他のセクション',
+    preferences: '言語と通貨',
+    openMenu: 'メニューを開く',
+    closeMenu: 'メニューを閉じる',
+    navigation: 'ナビゲーション',
   },
   theme: {
     dark: 'ダーク',

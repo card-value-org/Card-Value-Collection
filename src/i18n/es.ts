@@ -26,6 +26,10 @@ export const es = {
     currency: 'Moneda',
     more: 'Más',
     moreSections: 'Más secciones',
+    preferences: 'Idioma y moneda',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    navigation: 'Navegación',
   },
   theme: {
     dark: 'Oscuro',

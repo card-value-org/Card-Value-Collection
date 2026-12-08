@@ -39,7 +39,7 @@ onUnmounted(() => {
   document.removeEventListener('keydown', closeOnEscape)
 })
 
-const tabClass = 'flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
+const tabClass = 'hover:no-underline flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
 </script>
 
 <template>

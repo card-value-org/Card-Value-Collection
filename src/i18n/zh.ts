@@ -27,6 +27,10 @@ export const zh: Messages = {
     currency: '货币',
     more: '更多',
     moreSections: '更多栏目',
+    preferences: '语言和货币',
+    openMenu: '打开菜单',
+    closeMenu: '关闭菜单',
+    navigation: '导航',
   },
   theme: {
     dark: '深色',

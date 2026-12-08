@@ -76,9 +76,14 @@ export default {
           '0%, 100%': { top: '0%' },
           '50%': { top: 'calc(100% - 2px)' },
         },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         scan: 'scan 1.6s ease-in-out infinite',
+        marquee: 'marquee 40s linear infinite',
       },
     },
   },
