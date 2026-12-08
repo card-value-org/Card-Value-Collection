@@ -32,6 +32,8 @@
 - **E2E con Playwright** (`npm run test:e2e`): 19 flujos en escritorio (1440px) y móvil (390px) contra el build de producción. Prueban que cada vista cargue sin scroll horizontal, el Buscador Universal, Mercado → Detalle (Tabla/Galería y zoom), Checklists ("La tengo" y "Ver en Mercado"), el Comparador y Login/Invitado (validación de email, crear cuenta, cerrar sesión y aviso de login al guardar en Colección y Radar) (CVC-46).
 - **CI:** el job `Typecheck & Build` corre también `npm run test`. Un nuevo job `E2E (Playwright)` corre la suite E2E y, si falla, guarda el reporte 7 días. Las ramas `test/CVC-<N>-...` pasan la validación de nombre (CVC-46).
 - `npm overrides` de `glob` y `minimatch` para dejar `npm audit` en 0 vulnerabilidades tras sumar las dependencias de testing (CVC-46).
+- Regla permanente **Design-First Gate** en `AGENTS.md`, `docs/RUNBOOKS.md` y `docs/PROJECT_PLAN.md`: los cambios visuales del FE se diseñan y aprueban primero en Figma (Facundo o Franco) y todo ticket FE incluye links `node-id` de Figma.
+- Figma maestro actualizado y aprobado: páginas Desktop 1440, Mobile 390 y nueva `04 · Tablet App (768px)`, todas las pantallas en Light y Dark Gold, overlays y prototipo clickeable.
 
 ### Changed
 - Mercado: toda la fila (y la tarjeta de la galería) es clickeable hacia la ficha; las cajas selladas ya no muestran "#" sin número (formateador `cardTitle`) (CVC-41).
