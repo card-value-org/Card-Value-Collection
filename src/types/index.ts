@@ -242,6 +242,8 @@ export interface PriceAlertEntry {
   isTriggered: boolean
 }
 
+export type DashboardWidget = 'alerts' | 'auctions' | 'watchlist' | 'collection'
+
 export type AuctionHouse = 'eBay' | 'Goldin' | 'CardHobby'
 
 export interface RadarAuction {
