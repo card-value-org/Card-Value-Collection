@@ -178,9 +178,27 @@ export interface CollectionItem {
   purchasePrice: number
   /** Fecha de compra ISO `AAAA-MM-DD`. */
   addedAt: string
+  /** Ítems comprados juntos comparten el mismo id de lote. */
+  lotId?: string
 }
 
 export type CollectionItemDraft = Omit<CollectionItem, 'id'>
+
+/** Pestañas del modal "Agregar": Guía de Mercado (catálogo), Por Fotos (IA) o Manual. */
+export type CollectionAddSource = 'market' | 'photos' | 'manual'
+
+/** Fila del resumen de un lote: costo nuevo y, al editar, el anterior. */
+export interface LotPreviewRow {
+  name: string
+  newCost: number
+  oldCost?: number
+}
+
+/** Opción seleccionable de una lista con checkboxes (ej. cartas que vinieron en el lote). */
+export interface CheckOption {
+  value: string
+  label: string
+}
 
 export type CollectionTab = 'all' | 'graded' | 'raw' | 'sealed'
 
