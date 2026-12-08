@@ -95,3 +95,16 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 - **Documentos vivos (`docs/PROJECT_PLAN.md`, `docs/RUNBOOKS.md`, `docs/AGENT_REFERENCE.md`, `AGENTS.md`):** mantenerlos al día ante cada cambio de arquitectura, decisión de producto, convención UI/UX o aprendizaje operativo.
 - **Confluence:** mantener actualizadas al cierre de hitos/PRs relevantes **`Business & Engineering - Knowledge Base`** (10 secciones base) y **`Plan Maestro · Fases, Bloques y Roadmap`**.
 - **Verificación obligatoria:** después de cada commit o PR, verificar que `CHANGELOG.md`, `README.md` y los documentos afectados reflejen el estado del repositorio; si no, editarlos en la misma rama/PR.
+
+## 9. Fase 2 · Decisiones de arquitectura (backend)
+
+- **Stack:** monorepo. FE en la raíz; backend en `server/` con Node 22 + TypeScript estricto + **Fastify** + Zod (`fastify-type-provider-zod`), `@fastify/cors`, `helmet`, `rate-limit` y OpenAPI; contratos compartidos en `shared/` (esquemas Zod = fuente de verdad de DTOs).
+- **Datos y auth:** PostgreSQL y Supabase Auth (Email, Google, Microsoft/Outlook; Apple TBD), con RLS. Roles `collector` (por defecto) y `admin` (solo Facundo y Franco, por lista de correos de entorno). Sin token = Invitado: solo GET públicos; las mutaciones responden 401.
+- **API:** prefijo `/api/v1`; paginación `{ items, page, pageSize, total }`; errores `{ error: { code, message, details? } }`.
+- **Moneda:** todos los importes de la API van en **USD (referencia)**; las ventas conservan `priceOriginal` y `currency`. El FE convierte con `GET /api/v1/rates` (USD, EUR, ARS, BRL, JPY, CNY). Prioridad de mercado: España (EUR), EE. UU. (USD), Argentina (ARS).
+- **Datos de mercado (adaptadores):** anuncios activos y subastas por API oficial (eBay Browse; no da ventas); ventas por **ingesta con IA** (OpenRouter o Groq, modelo configurable) que solo extrae datos estructurados con URL de origen; el servidor valida, calcula medianas y rangos, y publica solo lo **aprobado por admins** en la cola de revisión. Tope diario de costo por corrida.
+- **Aviso de IA:** toda estimación o coincidencia por IA (foto, grade, precios) se muestra como orientativa y con su fuente.
+- **Plan gratis:** Supabase Free pausa el proyecto a los 7 días sin actividad (tarea diaria de keep-alive), 500 MB de base, SMTP integrado de 2 emails por hora (usar SMTP propio); límites bajos en Groq Free.
+- **Sin cobros:** planes y pagos quedan TBD; el modelo deja lugar para un campo `plan`.
+- **Mercado:** es un agregador de resultados de varios mercados con enlaces; no hay compraventa interna.
+- **SEO:** a evaluar en Fase 3 con prerender/SSG de páginas públicas (carta, rankings); las rutas de carta llevan `slug` legible desde ya.
