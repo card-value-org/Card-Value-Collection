@@ -15,6 +15,7 @@ import { formatChange, formatGrade, formatPopulation } from '@/composables/useFo
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
+import { useAuthStore } from '@/stores/useAuthStore'
 import type { CarouselPanel } from '@/types'
 
 const props = defineProps<{ id: string }>()
@@ -63,8 +64,11 @@ const showRadarForm = ref(false)
 // Al navegar a otra carta (misma vista, otro id) se cierra el mini-formulario del Radar.
 watch(() => props.id, () => (showRadarForm.value = false))
 
+const auth = useAuthStore()
+
 function addToCollection(): void {
-  if (card.value) itemModal.value?.openNew(card.value.id)
+  const id = card.value?.id
+  if (id) auth.requireAuth(() => itemModal.value?.openNew(id))
 }
 </script>
 
