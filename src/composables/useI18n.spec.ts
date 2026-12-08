@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest'
+import { useI18n } from '@/composables/useI18n'
+import { en } from '@/i18n/en'
+import { es } from '@/i18n/es'
+import { fr } from '@/i18n/fr'
+import { ja } from '@/i18n/ja'
+import { pt } from '@/i18n/pt'
+import { zh } from '@/i18n/zh'
+import { usePreferencesStore } from '@/stores/usePreferencesStore'
+
+/** Lista plana de claves, ej. 'nav.market', para comparar diccionarios. */
+function keys(node: object, prefix = ''): string[] {
+  return Object.entries(node).flatMap(([key, value]) =>
+    typeof value === 'string' ? [`${prefix}${key}`] : keys(value as object, `${prefix}${key}.`),
+  )
+}
+
+function values(node: object): string[] {
+  return Object.values(node).flatMap((value) => (typeof value === 'string' ? [value] : values(value as object)))
+}
+
+describe('useI18n', () => {
+  it('traduce según el idioma elegido', () => {
+    const preferences = usePreferencesStore()
+    const { t } = useI18n()
+    expect(t('nav.market')).toBe(es.nav.market)
+    preferences.locale = 'en'
+    expect(t('nav.market')).toBe(en.nav.market)
+  })
+
+  it.each([
+    ['en', en],
+    ['fr', fr],
+    ['pt', pt],
+    ['ja', ja],
+    ['zh', zh],
+  ])('el diccionario %s tiene las mismas claves que es y ningún texto vacío', (_locale, dictionary) => {
+    expect(keys(dictionary).sort()).toEqual(keys(es).sort())
+    expect(values(dictionary).every((text) => text.trim().length > 0)).toBe(true)
+  })
+})
