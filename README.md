@@ -34,11 +34,22 @@ La aplicación queda disponible en `http://localhost:5173`.
 | `npm run typecheck` | Ejecuta el chequeo estricto de tipos (`vue-tsc --noEmit`) |
 | `npm run build` | Verifica tipos y genera el build de producción en `dist/` |
 | `npm run preview` | Previsualiza el build de producción |
+| `npm run test` | Corre los unit tests una vez (Vitest + Vue Test Utils + jsdom) |
+| `npm run test:watch` | Unit tests en modo watch mientras se programa |
+| `npm run test:e2e:install` | Descarga Chromium para Playwright (solo la primera vez) |
+| `npm run test:e2e` | Hace el build, lo levanta en `http://localhost:4173` y corre los E2E en escritorio (1440px) y móvil (390px) |
+
+## Tests
+
+- **Unit:** archivos `*.spec.ts` al lado del código que prueban (`src/composables/`, `src/stores/`, `src/components/base/`). La configuración está en `vitest.config.ts` y el setup común en `src/test/setup.ts`.
+- **E2E:** flujos punta a punta en `e2e/*.spec.ts`. La configuración está en `playwright.config.ts`.
+- **CI:** cada PR a `main` corre typecheck, unit tests, build y E2E en GitHub Actions.
 
 ## Estructura del proyecto
 
 ```text
 public/cards/           # Imágenes estáticas de cartas
+e2e/                    # Tests punta a punta (Playwright)
 src/
 ├── components/
 │   ├── auth/           # Modal de Login / Registro (Google, Outlook, Email) y modo Invitado
@@ -56,6 +67,7 @@ src/
 ├── i18n/               # Diccionarios de traducción (es, en, fr, pt, ja, zh)
 ├── router/             # Rutas de la aplicación
 ├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, sesión, colección, checklists, radar, dashboard y toasts)
+├── test/               # Setup común de los unit tests (Pinia, localStorage y polyfills de jsdom)
 ├── types/              # Interfaces y tipos TypeScript compartidos
 ├── views/              # Pantallas de la aplicación
 ├── App.vue             # Shell con RouterView
