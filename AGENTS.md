@@ -65,9 +65,27 @@ npm run preview    # previsualiza el build de producción
 
 Todavía no hay scripts de linter, formateador ni suite de tests configurados. Los comandos los ejecuta el humano (ver *What NOT to Do*).
 
-## Testing
+## Testing, Automation & CI/CD
 
-N/A — todavía no hay test runner configurado; la verificación actual consiste en `npm run typecheck`, `npm run build` y prueba visual manual en el navegador. Se incorporará Vitest (y tickets `[TEST]` de Unit Tests vinculados a `[FE]` y `[BE]`) en etapas posteriores.
+La calidad y verificación continua se estructuran en 4 capas automatizables desde CI/CD (GitHub Actions):
+
+- **Unit Tests (`Vitest` + `@vue/test-utils` en FE; runner equivalente en BE):** cobertura de stores Pinia, composables, formatters, utilidades, servicios, DTOs y componentes reutilizables.
+- **Test Cases por Acceptance Criteria (AC):** cada ticket deriva sus casos de prueba directamente de sus líneas `Given / When / Then` (incluyendo estados borde: vacío, error, permisos/Guest, validaciones).
+- **Integration & E2E / Smoke Automation (`Playwright`):** flujos críticos punta a punta (navegación, búsqueda, Mi Colección, Radar, Comparador, Auth) ejecutables de forma automática contra preview/staging.
+- **Pipeline CI/CD (GitHub Actions):** todo PR hacia `main` debe ejecutar de forma automática `typecheck`, `build`, validación de rama/título PR y, una vez configurado el runner, la suite automática de tests (`npm run test`) como gate obligatorio antes del merge.
+
+*(Estado actual: `npm run typecheck` y `npm run build` activos en CI; la incorporación de Vitest, Playwright y tickets `[TEST]` vinculados se ejecuta al habilitar el setup de testing.)*
+
+## Orquestación de Agentes y Memoria Viva
+
+Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (independiente de si el desarrollador usa **Gemini** o **Claude**):
+
+- **Patrón Orchestrator + Especialistas:**
+  - **Orchestrator (`tier: reasoning`):** agente pensador principal. Planifica, valida contra ASDD (`ai-workflow/`), redacta órdenes precisas usando los runbooks probados, **supervisa el resultado del subagente, pide correcciones si algo no cumple y recién ahí aprueba y confirma al humano**.
+  - **Subagentes Especialistas (`tier: fast`):** ejecutan tareas acotadas o repetitivas bajo orden explícita del Orchestrator (`jira-ops`, `github-pr-ops`, `qa-browser`, `repo-implementer`).
+- **Portabilidad y detección dinámica (Gemini / Claude):** los tiers (`reasoning` / `fast`) son agnósticos de proveedor. Cada entorno selecciona automáticamente el mejor modelo pensador para `reasoning` y el subagente rápido disponible para `fast` (con fallback automático al agente principal si el entorno actual no dispone de subagentes o browser).
+- **Runbooks reutilizables (`docs/RUNBOOKS.md`):** antes de ejecutar tareas repetitivas (Jira, GitHub PRs, QA en `localhost`), consultar [`docs/RUNBOOKS.md`](docs/RUNBOOKS.md) para no re-descubrir flujos desde cero. Si una tarea es nueva o incierta, probar y verificar primero, y luego registrar el procedimiento validado en `docs/RUNBOOKS.md`.
+- **Memoria en tickets (`### Memory & Docs Update`):** incluir dentro de `## Notes & Obvs` de cada ticket nuevo qué documentación, runbook o regla debe actualizarse antes del merge.
 
 ## Code Conventions
 
@@ -94,11 +112,12 @@ N/A — todavía no hay test runner configurado; la verificación actual consist
 - **Flujo de revisión:** el PM/TL hace `git pull` de la rama, revisa y prueba localmente, aprueba o deja comentarios y ejecuta el merge.
 - **Descripción del PR:** completar la plantilla `.github/pull_request_template.md` (ticket, resumen, capturas ante cambios visuales y checklist).
 
-### Mantenimiento de `CHANGELOG.md` y `README.md`
+### Mantenimiento continuo de documentación y memoria
 
 - **`CHANGELOG.md`:** historial de versiones del proyecto. Entradas por fecha (`## AAAA-MM-DD`) con secciones `Added` / `Changed` / `Fixed` / `Removed`, citando el ticket `CVC-<N>` cuando corresponda.
 - **`README.md`:** estado actual del proyecto para humanos (qué es, stack, requisitos, instalación, cómo correrlo y estructura general), sin duplicar `AGENTS.md`.
-- **Verificación obligatoria:** en cada iteración, después de cada commit, el agente verifica que ambos archivos reflejen el estado actual del repositorio. Si no coinciden, los edita y propone el commit correspondiente (`docs(...)`) en la misma rama/PR.
+- **Documentos vivos (`docs/PROJECT_PLAN.md`, `docs/RUNBOOKS.md`, `AGENTS.md`):** mantenerlos siempre al día ante cada cambio de arquitectura, decisión de producto, convención UI/UX o aprendizaje operativo.
+- **Verificación obligatoria:** en cada iteración, después de cada commit o PR, el agente verifica que `CHANGELOG.md`, `README.md` y los documentos afectados reflejen el estado actual del repositorio. Si no coinciden, los edita en la misma rama/PR.
 
 ## What NOT to Do
 

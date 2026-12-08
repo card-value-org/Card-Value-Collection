@@ -3,6 +3,8 @@
 ## 2026-12-07
 
 ### Added
+- Documentación operativa `docs/RUNBOOKS.md` con procedimientos probados para Jira, GitHub PRs, QA en localhost y registro de aprendizajes continuos (`CVC-44`).
+- Reglas de orquestación agnóstica (**Orchestrator `tier: reasoning` + Subagentes `tier: fast`**), memoria viva en tickets (`### Memory & Docs Update`), actualización continua de documentación y normativa de **Testing, Automation & CI/CD** (Unit Tests, Test Cases por AC, E2E/Smoke y gates en GitHub Actions) en `AGENTS.md` y `docs/PROJECT_PLAN.md` (`CVC-44`).
 - Vista Comparador (`/comparar`): 3 selectores (Carta 1/2/3, el que no se usa queda en "Ninguna" y no se puede repetir carta) y una columna por carta con foto, set y grado, precio, Tendencia 1M, Pop y liquidez alineados con `tabular-nums`; cada carta lleva a su ficha. Con menos de 2 cartas se muestra una guía con `BaseEmptyState` (CVC-37).
 - Gráfico de evolución comparada: líneas superpuestas en % de variación desde el inicio del rango (1M / 6M / 1A / MÁX, reutiliza `buildPriceHistory`), leyenda con la variación de cada carta, tooltip con mouse o flechas del teclado y tabla oculta para lectores de pantalla (CVC-37).
 - La selección se guarda en la URL (`/comparar?ids=a,b,c`): se mantiene al recargar y se puede compartir; sin `ids` arranca con Messi, Yamal y Maradona. Composable `useCompareSelection` (CVC-37).
