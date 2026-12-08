@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { watch } from 'vue'
+import BaseToastContainer from '@/components/base/BaseToastContainer.vue'
 import AppTopNav from '@/components/layout/AppTopNav.vue'
 import MarketPulseTicker from '@/components/layout/MarketPulseTicker.vue'
 import MobileTabBar from '@/components/layout/MobileTabBar.vue'
@@ -32,4 +33,5 @@ watch(
   </div>
   <MobileTabBar />
   <UniversalSearchModal />
+  <BaseToastContainer />
 </template>

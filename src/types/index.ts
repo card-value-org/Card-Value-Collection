@@ -253,6 +253,14 @@ export interface ChecklistSet {
   cards: ChecklistCard[]
 }
 
+export type ToastType = 'success' | 'info' | 'warning' | 'error'
+
+export interface Toast {
+  id: number
+  type: ToastType
+  message: string
+}
+
 /** Rutas con punto hacia cada texto del diccionario, ej. 'nav.market'. */
 type LeafPaths<T> = {
   [K in keyof T & string]: T[K] extends string ? K : `${K}.${LeafPaths<T[K]>}`

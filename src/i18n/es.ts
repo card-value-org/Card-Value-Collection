@@ -66,6 +66,9 @@ export const es = {
     topMatches: 'Top 3 coincidencias detectadas',
     match: 'match',
   },
+  toast: {
+    close: 'Cerrar aviso',
+  },
   empty: {
     comingSoon: 'Esta sección estará disponible próximamente.',
     noResults: 'No encontramos cartas con esa búsqueda.',

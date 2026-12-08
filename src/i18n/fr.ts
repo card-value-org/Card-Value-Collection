@@ -67,6 +67,9 @@ export const fr: Messages = {
     topMatches: 'Top 3 des correspondances détectées',
     match: 'match',
   },
+  toast: {
+    close: 'Fermer l’avis',
+  },
   empty: {
     comingSoon: 'Cette section sera bientôt disponible.',
     noResults: 'Aucune carte ne correspond à cette recherche.',

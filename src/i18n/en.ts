@@ -67,6 +67,9 @@ export const en: Messages = {
     topMatches: 'Top 3 matches detected',
     match: 'match',
   },
+  toast: {
+    close: 'Close notice',
+  },
   empty: {
     comingSoon: 'This section will be available soon.',
     noResults: "We couldn't find cards matching that search.",
