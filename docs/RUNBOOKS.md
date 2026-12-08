@@ -42,7 +42,18 @@ Guía rápida de procedimientos ya probados y validados para que el **Orchestrat
 
 ---
 
-## 4. Decisiones y Aprendizajes Acumulados
+## 4. Guardián de Seguridad (`security-guardian`)
+
+- **Responsabilidad:** auditar dependencias (`npm audit` / Dependabot), sanitización de inputs y XSS, manejo de secretos (`.env`, nunca en git), Auth/RBAC (`Guest` vs `Registrado`), CORS, headers y rate limiting.
+- **Flujo:** ejecuta auditoría bajo orden del Orchestrator, reporta hallazgos concretos con severidad y remediación, y nunca modifica reglas ni silencia alertas sin aprobación.
+
+## 5. Confluence — Páginas Oficiales a Mantener
+
+Mantener sincronizadas automáticamente ante cambios de arquitectura, seguridad, roadmap o cierre de hitos:
+- **`Business & Engineering - Knowledge Base`:** `https://facundodlf.atlassian.net/wiki/spaces/CVC/pages/4128772/Business+Engineering+-+Knowledge+Base`
+- **`Plan Maestro · Fases, Bloques y Roadmap`:** `https://facundodlf.atlassian.net/wiki/spaces/CVC/pages/393217/Plan+Maestro+Fases+Bloques+y+Roadmap`
+
+## 6. Decisiones y Aprendizajes Acumulados
 
 - **Stacking de PRs:** evitar apilar ramas salvo necesidad; cuando ocurra, mergear la PR base primero y esperar que GitHub re-apunte la dependiente a `main` antes de correr CI y mergear.
 - **Documentación como gate:** toda PR debe mantener sincronizados `CHANGELOG.md`, `README.md` y los docs en `docs/` cuando corresponda.
