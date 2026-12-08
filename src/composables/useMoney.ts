@@ -16,6 +16,7 @@ const FORMATS: Record<Currency, { symbol: string; short: string; decimals: numbe
 
 // Los montos de la UI se muestran redondeados (como antes de CVC-41); `decimals` solo aplica a los inputs.
 const amountFormatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+const compactFormatter = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
 
 /** Conversión y formato de precios según la moneda elegida en la barra superior. */
 export function useMoney() {
@@ -52,5 +53,21 @@ export function useMoney() {
     return `${sign}${symbol.value}${formatAmountIn(Math.abs(usd))}`
   }
 
-  return { currency, symbol, shortSymbol, inputStep, fromUsd, toUsd, toInputValue, formatAmountIn, formatMoney }
+  /** Etiqueta corta de eje para un monto ya convertido a la moneda elegida, ej. 9500 → '$9.5K'. */
+  function formatCompactAmount(amount: number): string {
+    return `${shortSymbol.value}${compactFormatter.format(amount)}`
+  }
+
+  return {
+    currency,
+    symbol,
+    shortSymbol,
+    inputStep,
+    fromUsd,
+    toUsd,
+    toInputValue,
+    formatAmountIn,
+    formatMoney,
+    formatCompactAmount,
+  }
 }

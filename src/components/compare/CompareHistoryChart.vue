@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import BaseChartFrame from '@/components/base/BaseChartFrame.vue'
+import { niceScale, spreadIndexes, toTicks, valueToTop } from '@/composables/useChartScale'
 import { formatChange } from '@/composables/useFormatters'
 import type { CompareSlot } from '@/composables/useCompareSelection'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
-import { buildPriceHistory, formatDate } from '@/composables/usePriceHistory'
+import { buildPriceHistory, formatAxisDate, formatDate } from '@/composables/usePriceHistory'
 import { tooltipAnchor } from '@/composables/useTooltipAnchor'
 import type { ChartRange, MessageKey } from '@/types'
 
@@ -23,7 +25,6 @@ const ranges: { value: ChartRange; labelKey: MessageKey }[] = [
 // El color sigue a la posición de la carta (Carta 1/2/3), no a su orden en la lista.
 const STROKES = ['stroke-series-1', 'stroke-series-2', 'stroke-series-3']
 const DOTS = ['bg-series-1', 'bg-series-2', 'bg-series-3']
-const PADDING = 0.1
 
 const range = ref<ChartRange>('1m')
 const activeIndex = ref<number | null>(null)
@@ -40,12 +41,10 @@ watch(series, () => (activeIndex.value = null))
 
 const pointCount = computed(() => series.value[0]?.points.length ?? 0)
 
+// El dominio siempre incluye 0% para que la línea base del inicio del rango quede visible.
 const domain = computed(() => {
   const all = series.value.flatMap((item) => item.values)
-  const min = Math.min(0, ...all)
-  const max = Math.max(0, ...all)
-  const pad = (max - min || 1) * PADDING
-  return { min: min - pad, max: max + pad }
+  return niceScale(Math.min(0, ...all), Math.max(0, ...all))
 })
 
 function xPercent(index: number): number {
@@ -53,9 +52,20 @@ function xPercent(index: number): number {
 }
 
 function yPercent(value: number): number {
-  const { min, max } = domain.value
-  return 100 - ((value - min) / (max - min)) * 100
+  return valueToTop(value, domain.value)
 }
+
+const yTicks = computed(() =>
+  toTicks(domain.value.ticks, domain.value.ticks.map(yPercent), (value) => (value === 0 ? '0%' : formatChange(value, 0))),
+)
+const xTicks = computed(() => {
+  const points = series.value[0]?.points ?? []
+  const monthly = range.value === '1y' || range.value === 'max'
+  return spreadIndexes(points.length).map((index) => ({
+    label: formatAxisDate(points[index]?.date ?? '', locale.value, monthly),
+    percent: xPercent(index),
+  }))
+})
 
 const paths = computed(() =>
   series.value.map((item) => ({
@@ -86,13 +96,14 @@ const activeRows = computed(() =>
         slot: item.slot,
         name: item.card.name,
         value: item.values[activeIndex.value ?? 0] ?? 0,
+        price: item.points[activeIndex.value ?? 0]?.price ?? 0,
       })),
 )
 
 const activeLabel = computed(() =>
   activeRows.value.length === 0
     ? ''
-    : `${activeDate.value}: ${activeRows.value.map((row) => `${row.name} ${formatChange(row.value, 1)}`).join(', ')}`,
+    : `${activeDate.value}: ${activeRows.value.map((row) => `${row.name} ${formatChange(row.value, 1)} (${formatMoney(row.price)})`).join(', ')}`,
 )
 
 const tooltipStyle = computed(() => tooltipAnchor(activeIndex.value === null ? 50 : xPercent(activeIndex.value)))
@@ -115,7 +126,7 @@ function onFocus(): void {
 </script>
 
 <template>
-  <section aria-labelledby="compare-chart-title" class="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5">
+  <section aria-labelledby="compare-chart-title" class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5">
     <header class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 id="compare-chart-title" class="font-display text-lg font-bold text-ink-heading">{{ t('compare.chartTitle') }}</h2>
@@ -127,8 +138,8 @@ function onFocus(): void {
           :key="option.value"
           type="button"
           :aria-pressed="range === option.value"
-          class="min-w-[3rem] rounded-lg border px-3 py-1.5 text-xs font-bold tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          :class="range === option.value ? 'border-brand bg-brand text-canvas' : 'border-line bg-canvas text-ink-heading hover:bg-subtle'"
+          class="min-w-[2.75rem] rounded-full px-3 py-1.5 text-xs font-bold tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          :class="range === option.value ? 'bg-brand text-canvas' : 'text-ink-muted hover:bg-subtle hover:text-ink-heading'"
           @click="range = option.value"
         >
           {{ t(option.labelKey) }}
@@ -148,7 +159,7 @@ function onFocus(): void {
     </ul>
 
     <div
-      class="relative rounded-lg bg-canvas px-3 pb-3 pt-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      class="rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
       tabindex="0"
       role="group"
       :aria-label="t('compare.chartLabel')"
@@ -161,15 +172,15 @@ function onFocus(): void {
     >
       <p class="sr-only" aria-live="polite">{{ activeLabel }}</p>
 
-      <div class="relative h-48" @pointermove="onPointerMove" @pointerleave="activeIndex = null">
+      <BaseChartFrame :y-ticks="yTicks" :x-ticks="xTicks" class="h-56 md:h-64">
+      <div class="absolute inset-0 touch-pan-y" @pointermove="onPointerMove" @pointerleave="activeIndex = null">
         <svg class="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <line
             x1="0"
             x2="100"
             :y1="baselineY"
             :y2="baselineY"
-            class="stroke-line"
-            stroke-dasharray="3 3"
+            class="stroke-ink-muted"
             vector-effect="non-scaling-stroke"
           />
           <path
@@ -184,14 +195,6 @@ function onFocus(): void {
             :class="STROKES[path.slot]"
           />
         </svg>
-
-        <span
-          class="pointer-events-none absolute -translate-y-1/2 text-[10px] font-semibold tabular-nums text-ink-muted"
-          :style="{ top: `${baselineY}%`, left: '0' }"
-          aria-hidden="true"
-        >
-          0%
-        </span>
 
         <template v-if="activeIndex !== null">
           <span
@@ -208,24 +211,23 @@ function onFocus(): void {
             aria-hidden="true"
           />
           <div
-            class="pointer-events-none absolute top-1 z-10 whitespace-nowrap rounded-lg bg-ink-heading px-3 py-2 text-xs text-canvas"
+            class="pointer-events-none absolute top-1 z-10 whitespace-nowrap rounded-lg border border-brand bg-canvas px-3 py-2 text-xs shadow-lg"
             :style="tooltipStyle"
             aria-hidden="true"
           >
-            <p class="mb-1 opacity-80">{{ activeDate }}</p>
+            <p class="mb-1 text-ink-muted">{{ activeDate }}</p>
             <p v-for="row in activeRows" :key="row.slot" class="flex items-center gap-2">
               <span class="h-2 w-2 rounded-full" :class="DOTS[row.slot]" />
-              {{ row.name }}
-              <span class="ml-auto font-bold tabular-nums">{{ formatChange(row.value, 1) }}</span>
+              <span class="text-ink">{{ row.name }}</span>
+              <span class="ml-auto font-bold tabular-nums" :class="row.value >= 0 ? 'text-positive' : 'text-negative'">
+                {{ formatChange(row.value, 1) }}
+              </span>
+              <span class="tabular-nums text-ink-muted">({{ formatMoney(row.price) }})</span>
             </p>
           </div>
         </template>
       </div>
-
-      <div class="mt-2 flex justify-between text-xs tabular-nums text-ink-muted" aria-hidden="true">
-        <span>{{ axisDates.first }}</span>
-        <span>{{ axisDates.last }}</span>
-      </div>
+      </BaseChartFrame>
     </div>
 
     <!-- Vista de tabla para lectores de pantalla. -->

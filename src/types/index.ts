@@ -275,6 +275,12 @@ export interface ChecklistSet {
   cards: ChecklistCard[]
 }
 
+/** Marca de un eje de gráfico: `percent` desde arriba (eje Y) o desde la izquierda (eje X). */
+export interface ChartTick {
+  label: string
+  percent: number
+}
+
 export type ToastType = 'success' | 'info' | 'warning' | 'error'
 
 export interface Toast {

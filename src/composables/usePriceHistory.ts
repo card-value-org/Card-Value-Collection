@@ -81,3 +81,11 @@ export function formatDate(isoDate: string, locale: string): string {
     timeZone: 'UTC',
   }).format(new Date(`${isoDate}T00:00:00Z`))
 }
+
+/** Fecha corta para el eje X: '15 oct' en rangos de días/semanas, 'oct 26' en rangos de meses. */
+export function formatAxisDate(isoDate: string, locale: string, monthly: boolean): string {
+  return new Intl.DateTimeFormat(locale, {
+    ...(monthly ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' }),
+    timeZone: 'UTC',
+  }).format(new Date(`${isoDate}T00:00:00Z`))
+}
