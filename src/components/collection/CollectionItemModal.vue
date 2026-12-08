@@ -3,6 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import { X } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import BaseMoneyInput from '@/components/base/BaseMoneyInput.vue'
 import CollectionLotFields from '@/components/collection/CollectionLotFields.vue'
 import CollectionLotPreview from '@/components/collection/CollectionLotPreview.vue'
@@ -51,7 +52,8 @@ interface FormState {
 }
 
 const GRADE_VALUES = ['10', '9.5', '9', '8.5', '8', '7.5', '7', '6', '5', '4', '3', '2', '1']
-const GRADERS: Grader[] = ['PSA', 'BGS', 'Raw']
+const GRADER_OPTIONS = (['PSA', 'BGS', 'Raw'] as const).map((grader) => ({ value: grader, label: grader }))
+const GRADE_OPTIONS = GRADE_VALUES.map((value) => ({ value, label: value }))
 const SOURCES: { value: CollectionAddSource; label: MessageKey }[] = [
   { value: 'market', label: 'collection.sourceMarket' },
   { value: 'photos', label: 'collection.sourcePhotos' },
@@ -370,17 +372,16 @@ defineExpose({ openNew, openEdit })
         <CollectionPhotoImport v-if="source === 'photos'" ref="photoImport" />
 
         <template v-else-if="source === 'market'">
-          <label :class="labelClass">
-            {{ t('collection.cardField') }}
-            <select
+          <div :class="labelClass">
+            <span aria-hidden="true">{{ t('collection.cardField') }}</span>
+            <BaseDropdown
               v-model="form.cardId"
-              :class="[fieldClass, borderFor('cardId')]"
-              :aria-invalid="!!errors.cardId"
-              :aria-describedby="errorId('cardId')"
-            >
-              <option v-for="option in cardOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-            </select>
-          </label>
+              variant="field"
+              :label="t('collection.cardField')"
+              :options="cardOptions"
+              :invalid="!!errors.cardId"
+            />
+          </div>
           <p v-if="errors.cardId" :id="errorId('cardId')" class="-mt-3 text-xs font-bold text-negative">{{ t(errors.cardId) }}</p>
           <p v-if="selectedCard" class="-mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
             {{ t('collection.gradeFromCard') }}
@@ -440,18 +441,19 @@ defineExpose({ openNew, openEdit })
           </fieldset>
 
           <div v-if="isManualCard" class="grid grid-cols-2 gap-4">
-            <label :class="labelClass">
-              {{ t('collection.graderField') }}
-              <select v-model="form.grader" :class="[fieldClass, 'border-line']">
-                <option v-for="grader in GRADERS" :key="grader" :value="grader">{{ grader }}</option>
-              </select>
-            </label>
-            <label v-if="needsGradeValue" :class="labelClass">
-              {{ t('collection.gradeValueField') }}
-              <select v-model="form.gradeValue" :class="[fieldClass, 'border-line']">
-                <option v-for="value in GRADE_VALUES" :key="value" :value="value">{{ value }}</option>
-              </select>
-            </label>
+            <div :class="labelClass">
+              <span aria-hidden="true">{{ t('collection.graderField') }}</span>
+              <BaseDropdown v-model="form.grader" variant="field" :label="t('collection.graderField')" :options="GRADER_OPTIONS" />
+            </div>
+            <div v-if="needsGradeValue" :class="labelClass">
+              <span aria-hidden="true">{{ t('collection.gradeValueField') }}</span>
+              <BaseDropdown
+                v-model="form.gradeValue"
+                variant="field"
+                :label="t('collection.gradeValueField')"
+                :options="GRADE_OPTIONS"
+              />
+            </div>
           </div>
 
           <div class="flex flex-col gap-2">

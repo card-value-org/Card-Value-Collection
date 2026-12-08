@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { useRoute } from 'vue-router'
-import { ChevronDown, Moon, Search, Sun } from 'lucide-vue-next'
+import { Moon, Search, Sun } from 'lucide-vue-next'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import BrandLogo from '@/components/base/BrandLogo.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useSectionLink } from '@/composables/useSectionLink'
-import { CURRENCIES as currencies } from '@/data/exchangeRates'
+import { CURRENCIES } from '@/data/exchangeRates'
 import { navItems } from '@/data/navigation'
-import { LOCALES } from '@/i18n/locales'
+import { LOCALE_NAMES, LOCALES } from '@/i18n/locales'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
 import { useSearchStore } from '@/stores/useSearchStore'
 
@@ -17,7 +18,8 @@ const { linkTo, onSectionClick } = useSectionLink()
 const search = useSearchStore()
 const { theme, currency, locale } = storeToRefs(usePreferencesStore())
 
-const locales = LOCALES
+const currencyOptions = CURRENCIES.map((code) => ({ value: code, label: code }))
+const localeOptions = LOCALES.map((code) => ({ value: code, label: code.toUpperCase(), hint: LOCALE_NAMES[code] }))
 
 const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 
@@ -54,21 +56,8 @@ const control =
           <kbd class="hidden font-sans lg:inline" aria-hidden="true">⌘K</kbd>
         </button>
 
-        <label class="relative">
-          <span class="sr-only">{{ t('topNav.currency') }}</span>
-          <select v-model="currency" :class="control" class="appearance-none bg-canvas pl-2 pr-5 md:pl-2.5 md:pr-6">
-            <option v-for="code in currencies" :key="code" :value="code">{{ code }}</option>
-          </select>
-          <ChevronDown class="pointer-events-none absolute right-1 top-2 h-4 w-4 md:right-1.5 text-ink-muted" aria-hidden="true" />
-        </label>
-
-        <label class="relative">
-          <span class="sr-only">{{ t('topNav.language') }}</span>
-          <select v-model="locale" :class="control" class="appearance-none bg-canvas pl-2 pr-5 md:pl-2.5 md:pr-6">
-            <option v-for="code in locales" :key="code" :value="code">{{ code.toUpperCase() }}</option>
-          </select>
-          <ChevronDown class="pointer-events-none absolute right-1 top-2 h-4 w-4 md:right-1.5 text-ink-muted" aria-hidden="true" />
-        </label>
+        <BaseDropdown v-model="currency" :label="t('topNav.currency')" :options="currencyOptions" align-end />
+        <BaseDropdown v-model="locale" :label="t('topNav.language')" :options="localeOptions" align-end />
 
         <button
           type="button"

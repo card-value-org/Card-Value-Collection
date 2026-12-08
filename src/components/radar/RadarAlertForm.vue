@@ -6,6 +6,7 @@ import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
 import { useRadarStore } from '@/stores/useRadarStore'
 import { useToastStore } from '@/stores/useToastStore'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import BaseMoneyInput from '@/components/base/BaseMoneyInput.vue'
 
 // Con `fixedCardId` (Detalle de Carta) se oculta el selector y la alerta es para esa carta.
@@ -47,15 +48,10 @@ function submit(): void {
   <form class="flex flex-col gap-3 rounded-lg border border-line bg-canvas p-4" novalidate @submit.prevent="submit">
     <p class="text-sm font-bold text-ink-heading">{{ t('radar.newAlert') }}</p>
     <div class="flex flex-col gap-3" :class="!fixedCardId && 'md:flex-row md:items-end'">
-      <label v-if="!fixedCardId" class="flex min-w-0 flex-1 flex-col gap-1.5 text-xs font-semibold text-ink-muted">
-        {{ t('radar.cardField') }}
-        <select
-          v-model="cardId"
-          class="w-full truncate rounded-lg border border-line bg-canvas px-3 py-2 text-sm font-normal text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
-        >
-          <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>
-        </select>
-      </label>
+      <div v-if="!fixedCardId" class="flex min-w-0 flex-1 flex-col gap-1.5 text-xs font-semibold text-ink-muted">
+        <span aria-hidden="true">{{ t('radar.cardField') }}</span>
+        <BaseDropdown v-model="cardId" variant="field" :label="t('radar.cardField')" :options="options" />
+      </div>
       <label
         class="flex flex-col gap-1.5 text-xs font-semibold text-ink-muted"
         :class="fixedCardId ? 'min-w-0 flex-1' : 'md:w-36'"

@@ -226,6 +226,8 @@ export interface CollectionEntry {
 export interface SelectOption<T extends string> {
   value: T
   label: string
+  /** Texto secundario debajo de la opción (ej. progreso de una checklist). */
+  hint?: string
 }
 /** Alerta de compra: se activa cuando la última venta baja hasta `targetPrice` (USD) o menos. */
 export interface PriceAlert {

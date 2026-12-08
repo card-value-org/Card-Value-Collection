@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
 import { Trash2 } from 'lucide-vue-next'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import PhotoDropzone from '@/components/search/PhotoDropzone.vue'
 import { catalogCardLabel, isBlank, parseAmount } from '@/composables/useCollectionInputs'
 import { useI18n } from '@/composables/useI18n'
@@ -116,13 +117,12 @@ defineExpose({ collect, reset })
             {{ t('collection.photosRecognizing') }}
           </p>
           <template v-else>
-            <select
+            <BaseDropdown
               v-model="row.cardId"
-              :aria-label="`${t('collection.cardField')} ${index + 1}`"
-              :class="[fieldClass, 'border-line']"
-            >
-              <option v-for="option in cardOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-            </select>
+              variant="field"
+              :label="`${t('collection.cardField')} ${index + 1}`"
+              :options="cardOptions"
+            />
             <label class="flex flex-col gap-1 text-xs font-semibold text-ink-heading">
               {{ t('collection.costField') }}
               <BaseMoneyInput

@@ -2,7 +2,7 @@
 import { computed, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
-import BaseSelect from '@/components/base/BaseSelect.vue'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import ChecklistFilters from '@/components/checklists/ChecklistFilters.vue'
 import ChecklistProgress from '@/components/checklists/ChecklistProgress.vue'
 import ChecklistRow from '@/components/checklists/ChecklistRow.vue'
@@ -42,7 +42,7 @@ const setOptions = computed<SelectOption<string>[]>(() =>
           <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-crimson-text">{{ t('checklists.overline') }}</p>
           <h1 class="mt-2 font-display text-3xl font-bold text-ink-heading md:text-4xl">{{ t('checklists.title') }}</h1>
         </div>
-        <BaseSelect v-model="selectedSetId" :label="t('checklists.set')" :options="setOptions" class="md:max-w-md" />
+        <BaseDropdown v-model="selectedSetId" align-end :label="t('checklists.set')" :options="setOptions" class="md:max-w-md" />
       </header>
 
       <ChecklistProgress />

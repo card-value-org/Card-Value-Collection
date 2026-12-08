@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BaseSelect from '@/components/base/BaseSelect.vue'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import { formatGrade } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { cards } from '@/data/cards'
@@ -30,12 +30,11 @@ function optionsFor(slot: number): SelectOption<string>[] {
   <div role="group" :aria-label="t('compare.pickCards')" class="grid grid-cols-1 gap-3 md:grid-cols-3">
     <div v-for="(id, slot) in slotIds" :key="slot" class="flex min-w-0 items-center gap-2">
       <span class="h-3 w-3 shrink-0 rounded-full" :class="SWATCHES[slot]" aria-hidden="true" />
-      <BaseSelect
+      <BaseDropdown
         :model-value="id"
+        variant="field"
         :label="`${t('compare.card')} ${slot + 1}`"
         :options="optionsFor(slot)"
-        :active="id !== ''"
-        class="w-full"
         @update:model-value="emit('change', slot, $event)"
       />
     </div>
