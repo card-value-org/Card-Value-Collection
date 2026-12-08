@@ -12,7 +12,7 @@ Construir la aplicación web de referencia para coleccionistas de cartas de **F�
   1. **Estrella (#1):** Buscador Universal de carta específica (nombre, valores, ID/certificado o **foto/imagen con Top 3 coincidencias**).
   2. **Principal (#2):** Mercado, cotizaciones y estadísticas con filtros avanzados (`MERCADO`).
   3. **Core / Retención:** Ficha de carta (ventas multi-fuente, Pop Report), Mi Colección (cartas + sellado, ROI), Checklists oficiales (Panini/Topps), Radar/Watchlist y Comparador.
-- **Diferencial:** UI/UX limpia estilo galería europea (bordes rectos `2px`, corona de 3 puntas redondas), **Light Mode** (`#FFFFFF`, `#F6F3EC`, `#00004A`, `#8A0A0A`) y **Dark Mode Gold Edition** (`#0B0B0E`, `#C9A24D`), i18n (**ES** default / **EN** / **FR**), y múltiples formatos de salida.
+- **Diferencial:** UI/UX limpia estilo galería europea (bordes rectos `2px`, corona de 3 puntas redondas), **Light Mode** (`#FFFFFF`, `#F6F3EC`, `#00004A`, `#8A0A0A`) y **Dark Mode Gold Edition** (`#0B0B0E`, `#C9A24D`), i18n (**ES** default / **EN** / **FR** / **PT** / **JA** / **ZH**), 6 monedas (`USD/EUR/ARS/BRL/JPY/CNY`), y múltiples formatos de salida.
 - **Regla sobre gradeo:** las páginas de empresas de gradeo (PSA, BGS, CGC) se utilizan **únicamente como fuente de información**; **NO** vamos a construir una aplicación de gradeo.
 - **Diseño maestro (Figma):** `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (`01 · Design System`, `02 · Desktop App (1440px)`, `03 · Mobile App (390px)`).
 
