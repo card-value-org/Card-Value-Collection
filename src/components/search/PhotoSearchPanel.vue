@@ -11,8 +11,9 @@ const { photos, invalid, isScanning, matches, setPhoto } = usePhotoSearch()
 </script>
 
 <template>
-  <div class="grid gap-6 md:grid-cols-[230px_minmax(0,1fr)]">
-    <div class="flex flex-col gap-4">
+  <!-- Móvil: frente y dorso lado a lado y más bajos, para no tener que desplazarse; desde md, columna a la izquierda. -->
+  <div class="grid min-w-0 gap-5 md:grid-cols-[230px_minmax(0,1fr)] md:gap-6">
+    <div class="grid min-w-0 grid-cols-2 gap-3 md:flex md:flex-col md:gap-4">
       <PhotoDropzone
         input-id="photo-front"
         :label="t('search.front')"
@@ -31,7 +32,7 @@ const { photos, invalid, isScanning, matches, setPhoto } = usePhotoSearch()
       />
     </div>
 
-    <section aria-labelledby="photo-results-title">
+    <section aria-labelledby="photo-results-title" class="min-w-0">
       <h3 id="photo-results-title" class="text-xs font-bold uppercase tracking-[0.2em] text-positive">
         {{ t('search.topMatches') }}
       </h3>
