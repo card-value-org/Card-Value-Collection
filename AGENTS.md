@@ -47,7 +47,7 @@ Vigente desde 2026-12-08. **Figma es la fuente de verdad visual; el código la s
 
 ## Comandos (Node `22.22.2`)
 
-`npm install` · `npm run dev` (`localhost:5173`) · `npm run typecheck` · `npm run build` · `npm run preview`. No hay linter ni tests configurados todavía. **Los comandos los ejecuta el humano** (ver *What NOT to Do*). CI valida `typecheck`, `build`, título de PR y nombre de rama; estrategia de tests en la referencia.
+`npm install` · `npm run dev` (`localhost:5173`) · `npm run typecheck` · `npm run test` (unit, Vitest) · `npm run test:e2e` (Playwright; la primera vez `npm run test:e2e:install`) · `npm run build` · `npm run preview`. Sin linter ni formateador todavía. **Los comandos los ejecuta el humano** (ver *What NOT to Do*). CI valida `typecheck`, `test`, `build`, `E2E`, título de PR y nombre de rama. Toda funcionalidad nueva suma sus tests en el mismo PR (detalle en la referencia).
 
 ## Convenciones de código
 
@@ -60,7 +60,7 @@ Vigente desde 2026-12-08. **Figma es la fuente de verdad visual; el código la s
 ## Commits y PR
 
 - En **inglés**: `<type>(<scope>): <english lowercase description> CVC-<N>` (ej. `feat(cards): add category filter CVC-5`). Types: `feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert`.
-- Rama: `<feat|fix|docs|chore|refactor|style>/CVC-<N>-<slug-kebab>` desde `main`. PR con el mismo formato en el título, plantilla `.github/pull_request_template.md`, solo **Squash and merge**.
+- Rama: `<feat|fix|docs|chore|refactor|style|test>/CVC-<N>-<slug-kebab>` desde `main`. PR con el mismo formato en el título, plantilla `.github/pull_request_template.md`, solo **Squash and merge**.
 - `main` protegida (`Protect main`: PR + 1 aprobación, conversaciones resueltas, sin force-push). Owners con bypass para mantenimiento. El PM/TL hace `git pull` de la rama, revisa y mergea.
 - **Docs vivos:** tras cada commit/PR verificar y actualizar `CHANGELOG.md` (por fecha, `Added/Changed/Fixed/Removed`, con `CVC-<N>`), `README.md`, `docs/PROJECT_PLAN.md`, `docs/RUNBOOKS.md`, `docs/AGENT_REFERENCE.md` y las 2 páginas de Confluence (`Business & Engineering - Knowledge Base`, `Plan Maestro · Fases, Bloques y Roadmap`).
 

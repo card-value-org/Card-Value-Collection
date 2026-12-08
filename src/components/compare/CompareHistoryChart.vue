@@ -230,25 +230,27 @@ function onFocus(): void {
       </BaseChartFrame>
     </div>
 
-    <!-- Vista de tabla para lectores de pantalla. -->
-    <table class="sr-only">
-      <caption>{{ t('compare.chartTitle') }}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{{ t('compare.card') }}</th>
-          <th scope="col">{{ axisDates.first }}</th>
-          <th scope="col">{{ axisDates.last }}</th>
-          <th scope="col">{{ t('compare.change') }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item in series" :key="item.slot">
-          <th scope="row">{{ item.card.name }}</th>
-          <td>{{ formatMoney(item.points[0]?.price ?? 0) }}</td>
-          <td>{{ formatMoney(item.points[item.points.length - 1]?.price ?? 0) }}</td>
-          <td>{{ formatChange(item.change, 1) }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <!-- Vista de tabla para lectores de pantalla. El div la oculta: una <table> ignora el ancho de 1px de sr-only y desbordaba en móvil. -->
+    <div class="sr-only">
+      <table>
+        <caption>{{ t('compare.chartTitle') }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ t('compare.card') }}</th>
+            <th scope="col">{{ axisDates.first }}</th>
+            <th scope="col">{{ axisDates.last }}</th>
+            <th scope="col">{{ t('compare.change') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="item in series" :key="item.slot">
+            <th scope="row">{{ item.card.name }}</th>
+            <td>{{ formatMoney(item.points[0]?.price ?? 0) }}</td>
+            <td>{{ formatMoney(item.points[item.points.length - 1]?.price ?? 0) }}</td>
+            <td>{{ formatChange(item.change, 1) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </template>
