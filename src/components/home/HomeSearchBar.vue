@@ -22,7 +22,7 @@ function search() {
   <div class="pb-7">
     <form
       role="search"
-      class="flex flex-col gap-2 rounded-sm border-2 border-brand bg-surface p-2 focus-within:ring-2 focus-within:ring-brand/30 sm:flex-row sm:items-center"
+      class="flex flex-col gap-2 rounded-lg border-2 border-brand bg-surface p-2 focus-within:ring-2 focus-within:ring-brand/30 sm:flex-row sm:items-center"
       @submit.prevent="search"
     >
       <label class="min-w-0 flex-1">

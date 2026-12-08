@@ -17,7 +17,7 @@ const { formatMoney } = useMoney()
 <template>
   <RouterLink
     :to="{ name: 'card-detail', params: { id: card.id } }"
-    class="flex items-center justify-between gap-4 rounded-sm border border-line bg-canvas px-4 py-3 transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+    class="flex items-center justify-between gap-4 rounded-lg border border-line bg-canvas px-4 py-3 transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
     @click="emit('select')"
   >
     <span class="min-w-0">

@@ -55,7 +55,7 @@ const borderClass = computed(() => {
 
     <label
       :for="inputId"
-      class="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border-2 bg-surface p-4 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
+      class="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 bg-surface p-4 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
       :class="[borderClass, compact ? 'min-h-28' : 'min-h-72']"
       @dragenter.prevent="dragDepth++"
       @dragover.prevent
@@ -96,7 +96,7 @@ const borderClass = computed(() => {
         </span>
         <span class="block h-0.5 w-3/4 bg-gold" aria-hidden="true" />
         <span
-          class="rounded-sm border border-line bg-canvas px-3 py-2 text-xs font-bold uppercase tracking-wider text-ink-heading"
+          class="rounded-lg border border-line bg-canvas px-3 py-2 text-xs font-bold uppercase tracking-wider text-ink-heading"
           aria-hidden="true"
         >
           + {{ t('search.changePhoto') }}

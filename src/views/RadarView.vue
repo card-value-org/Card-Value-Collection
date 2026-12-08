@@ -33,7 +33,7 @@ const auctions = computed(() =>
       </header>
 
       <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        <section aria-labelledby="radar-alerts-title" class="flex flex-col gap-3 rounded-sm bg-surface p-4 md:p-5">
+        <section aria-labelledby="radar-alerts-title" class="flex flex-col gap-3 rounded-lg bg-surface p-4 md:p-5">
           <h2 id="radar-alerts-title" class="text-lg font-bold text-ink-heading">{{ t('radar.alertsTitle') }}</h2>
           <RadarAlertForm />
           <ul v-if="entries.length > 0" class="flex flex-col gap-2">
@@ -46,7 +46,7 @@ const auctions = computed(() =>
 
         <section
           aria-labelledby="radar-auctions-title"
-          class="flex flex-col gap-3 rounded-sm border border-line bg-canvas p-4 md:p-5"
+          class="flex flex-col gap-3 rounded-lg border border-line bg-canvas p-4 md:p-5"
         >
           <h2 id="radar-auctions-title" class="text-lg font-bold text-ink-heading">{{ t('radar.auctionsTitle') }}</h2>
           <ul class="flex flex-col gap-2">

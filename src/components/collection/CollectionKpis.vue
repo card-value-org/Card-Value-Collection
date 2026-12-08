@@ -58,7 +58,7 @@ const kpis = computed(() => {
 <template>
   <section :aria-label="t('collection.summary')">
     <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <div v-for="kpi in kpis" :key="kpi.label" class="flex flex-col gap-1 rounded-sm border border-line bg-surface p-5">
+      <div v-for="kpi in kpis" :key="kpi.label" class="flex flex-col gap-1 rounded-lg border border-line bg-surface p-5">
         <dt class="text-xs text-ink-muted">{{ kpi.label }}</dt>
         <dd class="font-display text-2xl font-bold tabular-nums" :class="kpi.valueTone">{{ kpi.value }}</dd>
         <dd class="truncate text-xs font-semibold tabular-nums" :class="kpi.detailTone">{{ kpi.detail }}</dd>

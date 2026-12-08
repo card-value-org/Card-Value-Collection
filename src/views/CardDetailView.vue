@@ -60,14 +60,14 @@ function addToCollection(): void {
     <div class="flex w-full max-w-6xl flex-col gap-6">
       <RouterLink
         :to="{ name: 'market' }"
-        class="inline-flex w-fit items-center gap-2 rounded-sm border border-line bg-surface px-3 py-1.5 text-xs font-bold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        class="inline-flex w-fit items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-bold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
         {{ t('cardDetail.backToMarket') }}
       </RouterLink>
 
       <div v-if="card" class="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <aside class="flex flex-col gap-4 self-start rounded-sm border border-line bg-subtle p-6">
+        <aside class="flex flex-col gap-4 self-start rounded-lg border border-line bg-subtle p-6">
           <CardImageViewer :key="card.id" :card="card" />
           <div class="flex flex-col gap-2">
             <BaseButton variant="primary" size="sm" block @click="addToCollection">
@@ -104,7 +104,7 @@ function addToCollection(): void {
           </header>
 
           <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div v-for="kpi in kpis" :key="kpi.label" class="rounded-sm border border-line bg-surface p-4">
+            <div v-for="kpi in kpis" :key="kpi.label" class="rounded-lg border border-line bg-surface p-4">
               <dt class="text-xs text-ink-muted">{{ kpi.label }}</dt>
               <dd class="mt-1 text-xl font-bold tabular-nums" :class="kpi.tone">{{ kpi.value }}</dd>
             </div>
@@ -121,7 +121,7 @@ function addToCollection(): void {
         <template #cta>
           <RouterLink
             :to="{ name: 'market' }"
-            class="rounded-sm border border-brand px-3 py-1.5 text-sm font-bold text-brand transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            class="rounded-lg border border-brand px-3 py-1.5 text-sm font-bold text-brand transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {{ t('cardDetail.backToMarket') }}
           </RouterLink>

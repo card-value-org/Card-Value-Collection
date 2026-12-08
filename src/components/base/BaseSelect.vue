@@ -9,7 +9,7 @@ const model = defineModel<T>({ required: true })
 
 <template>
   <label
-    class="relative inline-flex max-w-full items-center gap-1 rounded-sm border px-3 py-2 text-xs font-bold tracking-wide transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
+    class="relative inline-flex max-w-full items-center gap-1 rounded-lg border px-3 py-2 text-xs font-bold tracking-wide transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
     :class="active ? 'border-brand bg-brand text-canvas' : 'border-line bg-canvas text-ink-heading hover:bg-subtle'"
   >
     <span class="shrink-0">{{ label }}:</span>

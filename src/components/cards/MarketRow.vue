@@ -32,7 +32,7 @@ const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
       <img
         :src="card.image"
         :alt="`${cardTitle(card)}, ${card.set}`"
-        class="h-16 w-12 shrink-0 rounded-sm object-cover"
+        class="h-16 w-12 shrink-0 rounded-lg object-cover"
         loading="lazy"
         width="48"
         height="64"

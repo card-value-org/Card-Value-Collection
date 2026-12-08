@@ -54,7 +54,7 @@ const resultLabel = computed(() =>
 <template>
   <section
     :aria-label="t('market.filters')"
-    class="flex flex-col gap-4 rounded-sm border border-line bg-surface p-4 lg:flex-row lg:items-center lg:justify-between"
+    class="flex flex-col gap-4 rounded-lg border border-line bg-surface p-4 lg:flex-row lg:items-center lg:justify-between"
   >
     <div class="flex flex-wrap gap-2">
       <BaseSelect

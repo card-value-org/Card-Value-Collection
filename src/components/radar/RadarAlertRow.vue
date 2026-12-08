@@ -19,7 +19,7 @@ const title = computed(() => {
 </script>
 
 <template>
-  <article class="flex flex-col gap-3 rounded-sm bg-canvas px-4 py-3 md:flex-row md:items-center md:justify-between">
+  <article class="flex flex-col gap-3 rounded-lg bg-canvas px-4 py-3 md:flex-row md:items-center md:justify-between">
     <p class="min-w-0 text-sm text-ink">
       <RouterLink
         :to="{ name: 'card-detail', params: { id: entry.card.id } }"
@@ -38,7 +38,7 @@ const title = computed(() => {
       <BaseBadge v-else tone="neutral">{{ t('radar.current') }}: {{ formatMoney(entry.card.lastSold) }}</BaseBadge>
       <button
         type="button"
-        class="rounded-sm p-2.5 text-ink-muted md:p-1.5 transition-colors hover:bg-subtle hover:text-brand-crimson-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+        class="rounded-lg p-2.5 text-ink-muted md:p-1.5 transition-colors hover:bg-subtle hover:text-brand-crimson-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
         :aria-label="`${t('radar.removeAlert')}: ${title}`"
         @click="$emit('remove', entry.alert.id)"
       >

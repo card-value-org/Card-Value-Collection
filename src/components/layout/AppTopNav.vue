@@ -26,7 +26,7 @@ function toggleTheme() {
 }
 
 const control =
-  'h-8 rounded-sm border border-line text-xs font-semibold uppercase tracking-wider text-ink-heading transition-colors hover:bg-subtle dark:border-brand'
+  'h-8 rounded-lg border border-line text-xs font-semibold uppercase tracking-wider text-ink-heading transition-colors hover:bg-subtle dark:border-brand'
 </script>
 
 <template>
@@ -72,7 +72,7 @@ const control =
 
         <button
           type="button"
-          class="inline-flex h-8 items-center gap-1.5 rounded-sm border border-ticker-accent bg-ticker px-2.5 text-xs font-semibold uppercase tracking-wider text-ticker-accent"
+          class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-ticker-accent bg-ticker px-2.5 text-xs font-semibold uppercase tracking-wider text-ticker-accent"
           :aria-label="theme === 'dark' ? t('theme.toLight') : t('theme.toDark')"
           @click="toggleTheme"
         >

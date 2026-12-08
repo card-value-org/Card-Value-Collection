@@ -23,7 +23,7 @@ const roi = computed(() => {
 })
 
 const actionClass =
-  'inline-flex w-fit items-center gap-2 rounded-sm border border-line px-3 py-2.5 text-xs font-bold text-ink-heading transition-colors hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:py-1.5'
+  'inline-flex w-fit items-center gap-2 rounded-lg border border-line px-3 py-2.5 text-xs font-bold text-ink-heading transition-colors hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:py-1.5'
 </script>
 
 <template>
@@ -42,7 +42,7 @@ const actionClass =
       <img
         :src="entry.image"
         :alt="`${title}, ${entry.set}`"
-        class="h-16 w-12 shrink-0 rounded-sm object-cover"
+        class="h-16 w-12 shrink-0 rounded-lg object-cover"
         loading="lazy"
         width="48"
         height="64"

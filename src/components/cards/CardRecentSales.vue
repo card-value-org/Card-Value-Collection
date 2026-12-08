@@ -20,7 +20,7 @@ const sales = computed(() =>
 </script>
 
 <template>
-  <section class="flex flex-col gap-3 rounded-sm border border-line bg-surface p-5">
+  <section class="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5">
     <h2 class="font-display text-lg font-bold text-ink-heading">{{ t('cardDetail.recentSales') }}</h2>
     <template v-if="sales.length > 0">
       <ul class="flex flex-col md:hidden">

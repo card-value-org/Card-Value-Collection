@@ -27,7 +27,7 @@ const sizes: Record<ButtonSize, string> = {
 }
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center rounded-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+  'inline-flex items-center justify-center rounded-lg font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
   variants[props.variant],
   sizes[props.size],
   props.block ? 'w-full' : '',

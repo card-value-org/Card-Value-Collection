@@ -38,7 +38,7 @@ defineExpose({ open })
   <dialog
     ref="dialog"
     :aria-labelledby="titleId"
-    class="m-auto w-[min(28rem,calc(100%-2rem))] rounded-sm border-2 bg-canvas p-0 text-ink backdrop:bg-ink-heading/60"
+    class="m-auto w-[min(28rem,calc(100%-2rem))] rounded-2xl border-2 bg-canvas p-0 text-ink backdrop:bg-ink-heading/60"
     :class="danger ? 'border-negative' : 'border-brand'"
   >
     <div class="flex max-h-[90dvh] flex-col gap-4 overflow-y-auto p-6">

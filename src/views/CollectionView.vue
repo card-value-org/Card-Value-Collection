@@ -103,7 +103,7 @@ const deleteMessage = computed(() => {
 
           <div
             v-if="visibleEntries.length > 0"
-            class="flex flex-wrap items-center gap-3 rounded-sm border border-line bg-surface px-4 py-3"
+            class="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3"
           >
             <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink-heading">
               <input
@@ -131,7 +131,7 @@ const deleteMessage = computed(() => {
             </template>
           </div>
 
-          <ul v-if="visibleEntries.length > 0" class="rounded-sm border border-line bg-surface">
+          <ul v-if="visibleEntries.length > 0" class="rounded-lg border border-line bg-surface">
             <li v-for="entry in visibleEntries" :key="entry.item.id" class="border-b border-line last:border-b-0">
               <CollectionItemRow
                 :entry="entry"
@@ -142,7 +142,7 @@ const deleteMessage = computed(() => {
               />
             </li>
           </ul>
-          <p v-else class="rounded-sm border border-line bg-surface p-6 text-center text-sm text-ink-muted">
+          <p v-else class="rounded-lg border border-line bg-surface p-6 text-center text-sm text-ink-muted">
             {{ t('collection.emptyTab') }}
           </p>
         </section>

@@ -18,11 +18,11 @@ const subtitle = computed(() =>
 </script>
 
 <template>
-  <article class="flex flex-col gap-4 rounded-sm border border-t-4 border-line bg-surface p-5" :class="BORDERS[slot]">
+  <article class="flex flex-col gap-4 rounded-lg border border-t-4 border-line bg-surface p-5" :class="BORDERS[slot]">
     <img
       :src="card.image"
       :alt="`${title}, ${subtitle}`"
-      class="h-28 w-20 rounded-sm object-cover"
+      class="h-28 w-20 rounded-lg object-cover"
       loading="lazy"
       width="80"
       height="112"

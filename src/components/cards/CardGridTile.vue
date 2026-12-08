@@ -17,7 +17,7 @@ const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
 
 <template>
   <article
-    class="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-sm border-2 border-line bg-surface transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand hover:border-brand"
+    class="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border-2 border-line bg-surface transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand hover:border-brand"
   >
     <div class="flex aspect-[3/4] items-center justify-center bg-subtle p-6">
       <img

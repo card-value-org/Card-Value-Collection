@@ -3,6 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import { X } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
+import BaseMoneyInput from '@/components/base/BaseMoneyInput.vue'
 import CollectionLotFields from '@/components/collection/CollectionLotFields.vue'
 import CollectionLotPreview from '@/components/collection/CollectionLotPreview.vue'
 import CollectionPhotoImport from '@/components/collection/CollectionPhotoImport.vue'
@@ -58,7 +59,7 @@ const SOURCES: { value: CollectionAddSource; label: MessageKey }[] = [
 ]
 
 const { t } = useI18n()
-const { currency, inputStep, toUsd, toInputValue } = useMoney()
+const { toUsd, toInputValue } = useMoney()
 const collection = useCollectionStore()
 const toast = useToastStore()
 
@@ -303,10 +304,10 @@ function errorId(field: Field): string | undefined {
 }
 
 const fieldClass =
-  'w-full rounded-sm border bg-canvas px-3 py-2.5 text-sm font-normal text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30'
+  'w-full rounded-lg border bg-canvas px-3 py-2.5 text-sm font-normal text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30'
 const labelClass = 'flex flex-col gap-2 text-sm font-semibold text-ink-heading'
 const segmentBase =
-  'flex-1 rounded-sm border px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+  'flex-1 rounded-lg border px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
 
 function borderFor(field: Field): string {
   return errors.value[field] ? 'border-negative' : 'border-line'
@@ -323,7 +324,7 @@ defineExpose({ openNew, openEdit })
   <dialog
     ref="dialog"
     aria-labelledby="item-modal-title"
-    class="m-auto w-[min(36rem,calc(100%-2rem))] rounded-sm border-2 border-brand bg-canvas p-0 text-ink backdrop:bg-ink-heading/60"
+    class="m-auto w-[min(36rem,calc(100%-2rem))] rounded-2xl border-2 border-brand bg-canvas p-0 text-ink backdrop:bg-ink-heading/60"
   >
     <form class="flex max-h-[90vh] max-h-[90dvh] flex-col gap-5 overflow-y-auto p-6" novalidate @submit.prevent="submit">
       <header class="flex items-start justify-between gap-4">
@@ -332,7 +333,7 @@ defineExpose({ openNew, openEdit })
         </h2>
         <button
           type="button"
-          class="-m-1 rounded-sm p-2 text-ink-muted hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+          class="-m-1 rounded-lg p-2 text-ink-muted hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
           :aria-label="t('actions.cancel')"
           @click="close"
         >
@@ -455,13 +456,9 @@ defineExpose({ openNew, openEdit })
 
           <div class="flex flex-col gap-2">
             <label :class="labelClass">
-              {{ t('collection.currentValueField') }} ({{ currency }})
-              <input
+              {{ t('collection.currentValueField') }}
+              <BaseMoneyInput
                 v-model="form.currentValue"
-                type="number"
-                min="0"
-                :step="inputStep"
-                inputmode="decimal"
                 :class="[fieldClass, borderFor('currentValue'), 'tabular-nums']"
                 :aria-invalid="!!errors.currentValue"
                 :aria-describedby="errorId('currentValue') ?? 'item-current-value-hint'"
@@ -476,13 +473,9 @@ defineExpose({ openNew, openEdit })
 
         <div v-if="source !== 'photos' && !lot.enabled" class="flex flex-col gap-2">
           <label :class="labelClass">
-            {{ t('collection.costField') }} ({{ currency }})
-            <input
+            {{ t('collection.costField') }}
+            <BaseMoneyInput
               v-model="form.cost"
-              type="number"
-              min="0"
-              :step="inputStep"
-              inputmode="decimal"
               :class="[fieldClass, borderFor('cost'), 'tabular-nums']"
               :aria-invalid="!!errors.cost"
               :aria-describedby="errorId('cost')"
@@ -508,7 +501,7 @@ defineExpose({ openNew, openEdit })
           <!-- BaseButton siempre es type="button"; el envío del formulario necesita un submit nativo. -->
           <button
             type="submit"
-            class="inline-flex items-center justify-center rounded-sm border border-transparent bg-brand px-3 py-1.5 text-sm font-bold text-canvas transition-colors hover:bg-brand/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            class="inline-flex items-center justify-center rounded-lg border border-transparent bg-brand px-3 py-1.5 text-sm font-bold text-canvas transition-colors hover:bg-brand/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {{ source === 'photos' ? t('collection.saveAll') : lot.enabled ? t('collection.lotReview') : t('actions.save') }}
           </button>

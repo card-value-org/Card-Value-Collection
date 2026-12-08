@@ -50,12 +50,12 @@ const setOptions = computed<SelectOption<string>[]>(() =>
 
       <section aria-labelledby="checklist-cards-title">
         <h2 id="checklist-cards-title" class="sr-only">{{ t('checklists.cards') }}</h2>
-        <ul v-if="visibleCards.length > 0" class="rounded-sm border border-line bg-surface">
+        <ul v-if="visibleCards.length > 0" class="rounded-lg border border-line bg-surface">
           <li v-for="card in visibleCards" :key="card.id" class="border-b border-line last:border-b-0">
             <ChecklistRow :card="card" :owned="checklist.isOwned(card.id)" @toggle="checklist.toggleOwned" />
           </li>
         </ul>
-        <p v-else class="rounded-sm border border-line bg-surface p-6 text-center text-sm text-ink-muted">
+        <p v-else class="rounded-lg border border-line bg-surface p-6 text-center text-sm text-ink-muted">
           {{ t('checklists.emptyFilter') }}
         </p>
       </section>

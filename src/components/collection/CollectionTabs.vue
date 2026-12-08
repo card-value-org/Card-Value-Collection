@@ -22,7 +22,7 @@ const tabs: { value: CollectionTab; labelKey: MessageKey }[] = [
       :key="option.value"
       type="button"
       :aria-pressed="tab === option.value"
-      class="inline-flex items-center gap-2 rounded-sm border px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      class="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       :class="tab === option.value ? 'border-brand bg-brand text-canvas' : 'border-line bg-canvas text-ink-heading hover:bg-subtle'"
       @click="tab = option.value"
     >

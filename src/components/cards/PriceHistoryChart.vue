@@ -81,7 +81,7 @@ function jumpTo(index: number): void {
 </script>
 
 <template>
-  <section class="flex flex-col gap-4 rounded-sm border border-line bg-surface p-5">
+  <section class="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5">
     <header class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 class="font-display text-lg font-bold text-ink-heading">{{ t('cardDetail.chartTitle') }}</h2>
@@ -98,7 +98,7 @@ function jumpTo(index: number): void {
           :key="option.value"
           type="button"
           :aria-pressed="range === option.value"
-          class="min-w-[3rem] rounded-sm border px-3 py-1.5 text-xs font-bold tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          class="min-w-[3rem] rounded-lg border px-3 py-1.5 text-xs font-bold tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           :class="range === option.value ? 'border-brand bg-brand text-canvas' : 'border-line bg-canvas text-ink-heading hover:bg-subtle'"
           @click="range = option.value"
         >
@@ -108,7 +108,7 @@ function jumpTo(index: number): void {
     </header>
 
     <div
-      class="relative rounded-sm bg-subtle px-3 pb-3 pt-14 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      class="relative rounded-lg bg-subtle px-3 pb-3 pt-14 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       tabindex="0"
       role="group"
       :aria-label="t('cardDetail.chartLabel')"
@@ -122,7 +122,7 @@ function jumpTo(index: number): void {
     >
       <p
         v-if="activePoint"
-        class="pointer-events-none absolute top-2 z-10 whitespace-nowrap rounded-sm bg-ink-heading px-3 py-1.5 text-xs text-canvas"
+        class="pointer-events-none absolute top-2 z-10 whitespace-nowrap rounded-lg bg-ink-heading px-3 py-1.5 text-xs text-canvas"
         :style="tooltipStyle"
         aria-hidden="true"
       >

@@ -65,7 +65,7 @@ function onDialogClick(event: MouseEvent) {
   <dialog
     ref="dialog"
     aria-labelledby="search-title"
-    class="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-sm border border-brand bg-canvas p-0 text-ink backdrop:bg-overlay/60"
+    class="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl border border-brand bg-canvas p-0 text-ink backdrop:bg-overlay/60"
     @close="onClose"
     @mousedown="onDialogMousedown"
     @click="onDialogClick"
@@ -94,7 +94,7 @@ function onDialogClick(event: MouseEvent) {
           :key="item.id"
           type="button"
           :aria-pressed="mode === item.id"
-          class="rounded-sm border px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors"
+          class="rounded-lg border px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors"
           :class="
             mode === item.id
               ? 'border-brand bg-brand text-canvas'
@@ -122,7 +122,7 @@ function onDialogClick(event: MouseEvent) {
             autocomplete="off"
             autofocus
             :placeholder="mode === 'cert' ? t('search.certPlaceholder') : t('search.textPlaceholder')"
-            class="w-full rounded-sm border-2 border-brand bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-brand/30"
+            class="w-full rounded-lg border-2 border-brand bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-brand/30"
           />
         </label>
 
