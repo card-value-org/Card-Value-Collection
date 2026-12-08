@@ -1,5 +1,5 @@
 ---
-asdd_profile: fe
+asdd_profile: mixed
 base_branch: main
 ticketing:
   system: jira
@@ -14,7 +14,7 @@ Reglas base para agentes de IA en **Card Value Collection**; aplican siempre, si
 
 ## Proyecto
 
-SPA **Vue 3 + Vite + TypeScript + Tailwind v3** (`lucide-vue-next`) para coleccionistas de cartas de **Fútbol**. Hoy es **frontend-only** con datos mock; backend y DB vienen en fases posteriores (entonces `asdd_profile` pasa a `mixed`). Proyecto de aprendizaje: el dev es Junior desde nivel 0 y trabaja 100% asistido por IA → explicar el *por qué* de cada cambio de forma simple. Antes de proponer trabajo, leer [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md).
+SPA **Vue 3 + Vite + TypeScript + Tailwind v3** (`lucide-vue-next`) para coleccionistas de cartas de **Fútbol**. **Fase 2 habilitada (backend):** monorepo con el FE en la raíz, el backend en `server/` (Node 22 + TypeScript estricto + **Fastify** + Zod, PostgreSQL en Supabase) y contratos compartidos en `shared/`; `asdd_profile` es `mixed` y los tickets BE/DB usan `ai-workflow/templates/ticket.be.md`. Decisiones de arquitectura en [`docs/AGENT_REFERENCE.md`](docs/AGENT_REFERENCE.md) §9. Proyecto de aprendizaje: el dev es Junior desde nivel 0 y trabaja 100% asistido por IA → explicar el *por qué* de cada cambio de forma simple. Antes de proponer trabajo, leer [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md).
 
 ## Comportamiento del agente
 
@@ -29,7 +29,7 @@ SPA **Vue 3 + Vite + TypeScript + Tailwind v3** (`lucide-vue-next`) para colecci
 - **Alias `@/` → `src/`:** usarlo siempre; nunca imports con `../`.
 - `components/base/` (`Base*`, sin lógica de negocio) · `layout/` · `search/` · `cards/` · `<vista>/` (si se reutiliza, mover a `cards/` o `base/`) · `data/` (mocks, sin lógica) · `types/index.ts` · `composables/use*.ts` · `stores/` (Pinia) · `router/` · `views/` · `public/cards/`. Árbol completo en la referencia.
 - **Grader:** `PSA`, `BGS` o `Raw` (sin gradear). **Grade:** nota del grader (`PSA 10`); no existe en `Raw`. **Pop:** copias certificadas con ese grado (`null` en `Raw`). **Last Sold:** último precio público (USD). **1M % Change:** variación a 30 días.
-- **Gradeo:** no se construye una app de gradeo; las webs de gradeo son solo fuente de información.
+- **Gradeo:** no hacemos gradeos oficiales ni somos un grader; las webs de gradeo son fuente de información. Las estimaciones de grade/pre-gradeo con IA (digitales, sin revisar la carta física) son **orientativas** y siempre se muestran con aviso.
 
 ## Tooling
 
@@ -74,4 +74,4 @@ Vigente desde 2026-12-08. **Figma es la fuente de verdad visual; el código la s
 - No silenciar errores de tipos (`// @ts-ignore`, `as any`).
 - No codificar cambios visuales sin diseño aprobado en Figma ni crear/asignar tickets FE sin links `node-id`.
 - No salir del alcance del ticket: lo extra se propone como ticket separado.
-- No diseñar ni implementar backend, DB o hosting hasta que el PM/TL cierre la fase Frontend.
+- No guardar secretos ni claves de API en el repo: solo variables de entorno (`.env.example` lista los nombres, sin valores).
