@@ -98,6 +98,8 @@ export const pt: Messages = {
     front: 'Frente',
     back: 'Verso',
     noBack: 'Verso não disponível',
+    zoom: 'Ampliar foto',
+    closeZoom: 'Fechar foto ampliada',
     lastSold: 'Última venda',
     change1m: 'Tendência 1M',
     pop: 'Pop',

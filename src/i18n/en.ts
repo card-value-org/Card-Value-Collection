@@ -98,6 +98,8 @@ export const en: Messages = {
     front: 'Front',
     back: 'Back',
     noBack: 'Back not available',
+    zoom: 'Enlarge photo',
+    closeZoom: 'Close enlarged photo',
     lastSold: 'Last sold',
     change1m: '1M trend',
     pop: 'Pop',

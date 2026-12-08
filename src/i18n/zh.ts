@@ -98,6 +98,8 @@ export const zh: Messages = {
     front: '正面',
     back: '背面',
     noBack: '暂无背面图片',
+    zoom: '放大照片',
+    closeZoom: '关闭放大照片',
     lastSold: '最近成交',
     change1m: '1M 走势',
     pop: 'Pop',

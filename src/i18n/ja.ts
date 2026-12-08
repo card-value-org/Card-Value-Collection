@@ -98,6 +98,8 @@ export const ja: Messages = {
     front: '表面',
     back: '裏面',
     noBack: '裏面の画像はありません',
+    zoom: '写真を拡大',
+    closeZoom: '拡大写真を閉じる',
     lastSold: '直近の落札価格',
     change1m: '1Mの推移',
     pop: 'Pop',

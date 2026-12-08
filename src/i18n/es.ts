@@ -97,6 +97,8 @@ export const es = {
     front: 'Frente',
     back: 'Dorso',
     noBack: 'Dorso no disponible',
+    zoom: 'Ampliar foto',
+    closeZoom: 'Cerrar foto ampliada',
     lastSold: 'Última venta',
     change1m: 'Tendencia 1M',
     pop: 'Pop',

@@ -98,6 +98,8 @@ export const fr: Messages = {
     front: 'Recto',
     back: 'Verso',
     noBack: 'Verso non disponible',
+    zoom: 'Agrandir la photo',
+    closeZoom: 'Fermer la photo agrandie',
     lastSold: 'Dernière vente',
     change1m: 'Tendance 1M',
     pop: 'Pop',

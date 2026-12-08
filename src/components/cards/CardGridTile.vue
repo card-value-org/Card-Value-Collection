@@ -7,7 +7,8 @@ import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import type { BadgeTone, Grader, TradingCard } from '@/types'
 
-// Tarjeta compacta estilo marketplace: foto grande, título en 2 líneas, precio y 2 datos clave.
+// Tarjeta compacta estilo marketplace: preview recortado de la foto (~70% central), título en 2 líneas, precio y 2 datos clave.
+// La foto completa y ampliada se ve en la ficha.
 // Toda la tarjeta es clickeable (el link se estira con ::after) y lleva a la ficha.
 const props = defineProps<{ card: TradingCard }>()
 const { t } = useI18n()
@@ -22,20 +23,20 @@ const title = computed(() => [props.card.set, cardTitle(props.card), props.card.
   <article
     class="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand hover:border-brand hover:shadow-lg"
   >
-    <div class="relative flex aspect-[4/5] items-center justify-center bg-subtle p-3">
+    <div class="relative aspect-[15/14] overflow-hidden bg-subtle">
       <img
         :src="card.image"
         :alt="`${cardTitle(card)}, ${card.set}`"
-        class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+        class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
         loading="lazy"
       />
-      <BaseBadge :tone="card.isSealed ? 'neutral' : gradeTones[card.grade.grader]" class="absolute left-2 top-2 shadow-sm">
+      <BaseBadge :tone="card.isSealed ? 'neutral' : gradeTones[card.grade.grader]" class="absolute left-1.5 top-1.5 px-2 py-1 text-[10px] shadow-sm">
         {{ card.isSealed ? t('market.sealed') : formatGrade(card.grade) }}
       </BaseBadge>
     </div>
 
-    <div class="flex flex-1 flex-col gap-1.5 p-3">
-      <h2 class="line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-ink-heading">
+    <div class="flex flex-1 flex-col gap-1 p-2.5">
+      <h2 class="line-clamp-2 min-h-[2rem] text-xs leading-4 text-ink-heading">
         <RouterLink
           :to="{ name: 'card-detail', params: { id: card.id } }"
           class="after:absolute after:inset-0 focus-visible:outline-none"
@@ -44,16 +45,16 @@ const title = computed(() => [props.card.set, cardTitle(props.card), props.card.
           {{ title }}
         </RouterLink>
       </h2>
-      <p class="text-lg font-bold tabular-nums text-ink-heading">{{ formatMoney(card.lastSold) }}</p>
-      <p class="mt-auto flex items-center justify-between gap-2 text-xs text-ink-muted">
+      <p class="text-base font-bold tabular-nums text-ink-heading">{{ formatMoney(card.lastSold) }}</p>
+      <p class="mt-auto flex items-center justify-between gap-2 text-[11px] text-ink-muted">
         <span class="inline-flex items-center gap-1 font-semibold tabular-nums" :class="isUp ? 'text-positive' : 'text-negative'">
-          <TrendingUp v-if="isUp" class="h-3.5 w-3.5" aria-hidden="true" />
-          <TrendingDown v-else class="h-3.5 w-3.5" aria-hidden="true" />
+          <TrendingUp v-if="isUp" class="h-3 w-3" aria-hidden="true" />
+          <TrendingDown v-else class="h-3 w-3" aria-hidden="true" />
           <span class="sr-only">{{ t('market.trend') }}:</span>
           {{ formatChange(card.monthlyChange, 1) }}
         </span>
         <span class="inline-flex items-center gap-1 tabular-nums">
-          <Activity class="h-3.5 w-3.5" aria-hidden="true" />
+          <Activity class="h-3 w-3" aria-hidden="true" />
           <span class="sr-only">{{ t('market.liquidity') }}:</span>
           {{ card.liquidity.salesPerMonth }}{{ t('market.perMonth') }}
         </span>
