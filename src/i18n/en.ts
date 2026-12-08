@@ -122,6 +122,10 @@ export const en: Messages = {
     thisCard: 'This card',
     addToCollection: 'Add to My Collection',
     followRadar: 'Follow on Radar',
+    boxChecklist: 'Box checklist',
+    boxChecklistHint: 'Cards you can pull from this box',
+    boxCards: 'Cards in set',
+    viewChecklist: 'View full checklist',
   },
   market: {
     overline: 'Soccer catalog · Multi-source market',

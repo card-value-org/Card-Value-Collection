@@ -122,6 +122,10 @@ export const zh: Messages = {
     thisCard: '这张卡',
     addToCollection: '添加到我的收藏',
     followRadar: '在雷达中关注',
+    boxChecklist: '卡盒清单',
+    boxChecklistHint: '这盒可能开出的卡片',
+    boxCards: '系列卡片数',
+    viewChecklist: '查看完整清单',
   },
   market: {
     overline: '足球目录 · 多来源市场',

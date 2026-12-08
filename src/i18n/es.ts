@@ -121,6 +121,10 @@ export const es = {
     thisCard: 'Esta carta',
     addToCollection: 'Agregar a Mi Colección',
     followRadar: 'Seguir en Radar',
+    boxChecklist: 'Checklist de la caja',
+    boxChecklistHint: 'Cartas que pueden salir en esta caja',
+    boxCards: 'Cartas del set',
+    viewChecklist: 'Ver checklist completa',
   },
   market: {
     overline: 'Catálogo de fútbol · Mercado multi-fuente',

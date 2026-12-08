@@ -98,6 +98,8 @@ export interface TradingCard {
   /** Comparativa por grado; los productos sellados no la tienen. */
   gradeReport?: GradeReportEntry[]
   isSealed: boolean
+  /** Solo producto sellado: id del `ChecklistSet` con las cartas que puede traer la caja. */
+  checklistSetId?: string
 }
 
 export type BadgeTone = 'neutral' | 'psa' | 'bgs' | 'positive' | 'plain'

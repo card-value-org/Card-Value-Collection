@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useRoute, useRouter } from 'vue-router'
 import BaseSelect from '@/components/base/BaseSelect.vue'
 import ChecklistFilters from '@/components/checklists/ChecklistFilters.vue'
 import ChecklistProgress from '@/components/checklists/ChecklistProgress.vue'
@@ -13,6 +14,20 @@ import type { SelectOption } from '@/types'
 const { t } = useI18n()
 const checklist = useChecklistStore()
 const { selectedSetId, visibleCards } = storeToRefs(checklist)
+const route = useRoute()
+const router = useRouter()
+
+// `?set=<id>` (ej. desde la ficha de una caja sellada) abre ese set; al cambiar el selector, la URL lo acompaña.
+watch(
+  () => route.query.set,
+  (setId) => {
+    if (typeof setId === 'string' && checklistSets.some((set) => set.id === setId)) selectedSetId.value = setId
+  },
+  { immediate: true },
+)
+watch(selectedSetId, (setId) => {
+  if (route.query.set !== undefined && route.query.set !== setId) router.replace({ query: { ...route.query, set: setId } })
+})
 
 const setOptions = computed<SelectOption<string>[]>(() =>
   checklistSets.map((set) => ({ value: set.id, label: `${set.brand} · ${set.name}` })),

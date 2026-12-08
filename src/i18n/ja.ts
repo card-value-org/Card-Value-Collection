@@ -122,6 +122,10 @@ export const ja: Messages = {
     thisCard: 'このカード',
     addToCollection: 'マイコレクションに追加',
     followRadar: 'レーダーでフォロー',
+    boxChecklist: 'ボックスのチェックリスト',
+    boxChecklistHint: 'このボックスから出る可能性のあるカード',
+    boxCards: 'セットのカード',
+    viewChecklist: 'チェックリストをすべて見る',
   },
   market: {
     overline: 'サッカーカタログ · マルチソースマーケット',

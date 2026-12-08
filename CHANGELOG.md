@@ -11,6 +11,7 @@
 - **"¿Fue un lote?"** al agregar (cartas del catálogo), al editar (ítems de la colección) y en "Editar (N)": el precio total se reparte en proporción al valor actual de cada carta, se muestra el costo nuevo de cada una antes de confirmar y se pisa automáticamente; los ítems llevan el badge "Lote" (`lotId`, `splitLot`) (CVC-41).
 - Selección masiva con checkbox por fila y "Seleccionar todo", acciones **Editar (N)** (mismo precio y/o fecha para todas, campos vacíos no cambian) y **Eliminar (N)**, ambas con confirmación; botón "Eliminar" en cada fila con modal de confirmación (`BaseConfirmDialog`) (CVC-41).
 - Detalle de Carta: "+ Agregar a Mi Colección" abre el formulario con la carta precargada y "Seguir en Radar" abre un mini-formulario con el precio objetivo; ambos confirman con un toast (CVC-41).
+- Ficha de caja sellada: sección **Checklist de la caja** (cantidad de cartas, paralelas/autos, cuántas tenés y vista previa) con acceso a la checklist completa en `/checklists?set=<id>`. La Hobby Box 2023-24 se vincula a la nueva checklist mock Topps Chrome UEFA 2023-24 (`checklistSetId`) (CVC-41).
 
 ### Changed
 - Mercado: toda la fila (y la tarjeta de la galería) es clickeable hacia la ficha; las cajas selladas ya no muestran "#" sin número (formateador `cardTitle`) (CVC-41).

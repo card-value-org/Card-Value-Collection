@@ -122,6 +122,10 @@ export const fr: Messages = {
     thisCard: 'Cette carte',
     addToCollection: 'Ajouter à Ma Collection',
     followRadar: 'Suivre dans Radar',
+    boxChecklist: 'Checklist de la boîte',
+    boxChecklistHint: 'Cartes qu’on peut trouver dans cette boîte',
+    boxCards: 'Cartes du set',
+    viewChecklist: 'Voir la checklist complète',
   },
   market: {
     overline: 'Catalogue football · Marché multi-source',
