@@ -41,20 +41,20 @@ La aplicación queda disponible en `http://localhost:5173`.
 public/cards/           # Imágenes estáticas de cartas
 src/
 ├── components/
-│   ├── base/           # Componentes UI genéricos reutilizables
+│   ├── base/           # Componentes UI genéricos reutilizables (dropdown, monto, marco de gráficos, carrusel)
 │   ├── cards/          # Componentes del catálogo y guía de precios
 │   ├── checklists/     # Progreso, filtros y filas de Sets & Checklists
-│   ├── collection/     # KPIs, tabs, listado, formularios (fotos, lotes, masivo) de Mi Colección
-│   ├── compare/        # Selectores, columnas y gráfico del Comparador
+│   ├── collection/     # Resumen, tabs, galería/lista y formularios (fotos, lotes, masivo) de Mi Colección
+│   ├── compare/        # Buscador de piezas, columnas y gráficos del Comparador
 │   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
-│   ├── layout/         # Estructura general (nav superior, barra inferior móvil y ticker)
-│   ├── radar/          # Alertas de precio objetivo y subastas activas del Radar
+│   ├── layout/         # Estructura general (nav de 2 niveles, menú lateral, preferencias, barra inferior móvil y ticker)
+│   ├── radar/          # Dashboard del Radar: widgets de alertas, subastas, watchlist y colección
 │   └── search/         # Buscador Universal (modal global, Ctrl+K: texto, certificado y foto)
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr, pt, ja, zh)
 ├── router/             # Rutas de la aplicación
-├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, colección, checklists, radar y toasts)
+├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, colección, checklists, radar, dashboard y toasts)
 ├── types/              # Interfaces y tipos TypeScript compartidos
 ├── views/              # Pantallas de la aplicación
 ├── App.vue             # Shell con RouterView

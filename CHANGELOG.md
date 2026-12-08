@@ -23,6 +23,8 @@
 - Mi Colección: vista galería (por defecto) con el mismo formato que Mercado, casilla de selección, costo, ROI y acciones de editar/borrar; botón Galería/Tabla que se recuerda aparte del Mercado (`collectionLayout`) (CVC-42).
 - Checklists: selector "Colección oficial a consultar" que muestra la cantidad de cromos y el % completado de cada set (`progressFor`) (CVC-42).
 - Checklists: cada cromo lleva a su ficha con "Ver en Mercado" si está en el catálogo (`marketSet` en el set + `marketCardId`) o abre el Buscador Universal con el jugador ("Buscar en Mercado") (CVC-42).
+- Radar → **Dashboard** ("RADAR · DASHBOARD"): botón "+ Agregar widget" y tarjeta punteada con un catálogo de 4 widgets (Alertas de Precio Objetivo, Subastas Activas, **Mi Watchlist · Variación 7d** y **Resumen de Mi Colección**); cada widget se quita con "×" y la elección se guarda en localStorage (`useDashboardStore`, `changeOverDays`) (CVC-42).
+- Comparador 50/50: panel "Piezas a comparar" con filtro Todas / Mi Colección / Guía de Mercado, buscador que suma la carta al primer lugar libre y las **3 cartas lado a lado** en columnas compactas (entran a 390px) con "×" y badge "En colección" / "Mercado"; a la derecha, carrusel de gráficos (evolución %, último precio y liquidez 30d) (CVC-42).
 
 ### Changed
 - Mercado: toda la fila (y la tarjeta de la galería) es clickeable hacia la ficha; las cajas selladas ya no muestran "#" sin número (formateador `cardTitle`) (CVC-41).
@@ -36,6 +38,7 @@
 
 ### Removed
 - `BaseSelect` (select nativo), reemplazado por `BaseDropdown` (CVC-42).
+- `CompareSelectors` (3 desplegables del Comparador), reemplazado por el buscador de `ComparePicker` (CVC-42).
 
 ## 2026-12-07
 

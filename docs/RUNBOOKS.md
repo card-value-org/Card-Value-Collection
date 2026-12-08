@@ -57,4 +57,6 @@ Mantener sincronizadas automáticamente ante cambios de arquitectura, seguridad,
 
 - **Stacking de PRs:** evitar apilar ramas salvo necesidad; cuando ocurra, mergear la PR base primero y esperar que GitHub re-apunte la dependiente a `main` antes de correr CI y mergear.
 - **Documentación como gate:** toda PR debe mantener sincronizados `CHANGELOG.md`, `README.md` y los docs en `docs/` cuando corresponda.
+- **Claves i18n en 6 idiomas:** `es.ts` define el tipo `Messages` y los otros 5 diccionarios lo cumplen; agregar cada clave nueva en los 6 a la vez (script que inserta después de una clave conocida), o `npm run typecheck` falla.
+- **Paneles reutilizables:** antes de crear un carrusel, marco de gráfico o desplegable nuevo, usar `BasePanelCarousel`, `BaseChartFrame` + `useChartScale` y `BaseDropdown`.
 - **Separación de responsabilidades en agentes:** el subagente ejecuta la orden exacta y reporta hechos observables; el Orchestrator verifica y recién ahí confirma al usuario.
