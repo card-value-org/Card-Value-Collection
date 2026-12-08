@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
+import { cards as marketCards } from '@/data/cards'
 import { checklistSets, demoOwnedCardIds } from '@/data/checklists'
 import type { ChecklistCard, ChecklistFilter, ChecklistSet } from '@/types'
 
@@ -66,11 +67,20 @@ export const useChecklistStore = defineStore('checklist', () => {
     return { all: count('all'), owned: count('owned'), missing: count('missing'), special: count('special') }
   })
 
-  const progress = computed(() => {
-    const total = selectedSet.value.cards.length
-    const owned = filterCounts.value.owned
+  function progressFor(set: ChecklistSet): { owned: number; total: number; percent: number } {
+    const total = set.cards.length
+    const owned = set.cards.filter((card) => isOwned(card.id)).length
     return { owned, total, percent: total === 0 ? 0 : (owned / total) * 100 }
-  })
+  }
+
+  const progress = computed(() => progressFor(selectedSet.value))
+
+  // Ficha de Mercado del cromo (mismo set, número y jugador); undefined si todavía no está en el catálogo.
+  function marketCardId(card: ChecklistCard): string | undefined {
+    const marketSet = selectedSet.value.marketSet
+    if (!marketSet) return undefined
+    return marketCards.find((item) => item.set === marketSet && item.number === card.number && item.name === card.player)?.id
+  }
 
   function toggleOwned(cardId: string): void {
     ownedIds.value = isOwned(cardId)
@@ -78,5 +88,5 @@ export const useChecklistStore = defineStore('checklist', () => {
       : [...ownedIds.value, cardId]
   }
 
-  return { selectedSetId, filter, selectedSet, visibleCards, filterCounts, progress, isOwned, toggleOwned }
+  return { selectedSetId, filter, selectedSet, visibleCards, filterCounts, progress, progressFor, isOwned, toggleOwned, marketCardId }
 })

@@ -2,7 +2,7 @@
 import { computed, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
-import BaseSelect from '@/components/base/BaseSelect.vue'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import ChecklistFilters from '@/components/checklists/ChecklistFilters.vue'
 import ChecklistProgress from '@/components/checklists/ChecklistProgress.vue'
 import ChecklistRow from '@/components/checklists/ChecklistRow.vue'
@@ -29,8 +29,16 @@ watch(selectedSetId, (setId) => {
   if (route.query.set !== undefined && route.query.set !== setId) router.replace({ query: { ...route.query, set: setId } })
 })
 
+// Cada opción muestra el tamaño del set y cuánto llevás completado, para elegir sin tener que abrirlo.
 const setOptions = computed<SelectOption<string>[]>(() =>
-  checklistSets.map((set) => ({ value: set.id, label: `${set.brand} · ${set.name}` })),
+  checklistSets.map((set) => {
+    const { total, percent } = checklist.progressFor(set)
+    return {
+      value: set.id,
+      label: `${set.brand} · ${set.name}`,
+      hint: `${total} ${t('checklists.stickers')} · ${percent.toFixed(0)}% ${t('checklists.completed')}`,
+    }
+  }),
 )
 </script>
 
@@ -42,7 +50,10 @@ const setOptions = computed<SelectOption<string>[]>(() =>
           <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-crimson-text">{{ t('checklists.overline') }}</p>
           <h1 class="mt-2 font-display text-3xl font-bold text-ink-heading md:text-4xl">{{ t('checklists.title') }}</h1>
         </div>
-        <BaseSelect v-model="selectedSetId" :label="t('checklists.set')" :options="setOptions" class="md:max-w-md" />
+        <div class="flex w-full flex-col gap-1.5 md:w-80">
+          <span class="text-xs font-bold uppercase tracking-wider text-ink-muted" aria-hidden="true">{{ t('checklists.set') }}</span>
+          <BaseDropdown v-model="selectedSetId" variant="field" align-end :label="t('checklists.set')" :options="setOptions" />
+        </div>
       </header>
 
       <ChecklistProgress />
@@ -50,12 +61,17 @@ const setOptions = computed<SelectOption<string>[]>(() =>
 
       <section aria-labelledby="checklist-cards-title">
         <h2 id="checklist-cards-title" class="sr-only">{{ t('checklists.cards') }}</h2>
-        <ul v-if="visibleCards.length > 0" class="rounded-sm border border-line bg-surface">
+        <ul v-if="visibleCards.length > 0" class="rounded-2xl border border-line bg-surface">
           <li v-for="card in visibleCards" :key="card.id" class="border-b border-line last:border-b-0">
-            <ChecklistRow :card="card" :owned="checklist.isOwned(card.id)" @toggle="checklist.toggleOwned" />
+            <ChecklistRow
+              :card="card"
+              :owned="checklist.isOwned(card.id)"
+              :market-card-id="checklist.marketCardId(card)"
+              @toggle="checklist.toggleOwned"
+            />
           </li>
         </ul>
-        <p v-else class="rounded-sm border border-line bg-surface p-6 text-center text-sm text-ink-muted">
+        <p v-else class="rounded-lg border border-line bg-surface p-6 text-center text-sm text-ink-muted">
           {{ t('checklists.emptyFilter') }}
         </p>
       </section>

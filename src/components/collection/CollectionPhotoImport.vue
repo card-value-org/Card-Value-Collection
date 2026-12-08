@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
 import { Trash2 } from 'lucide-vue-next'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import PhotoDropzone from '@/components/search/PhotoDropzone.vue'
 import { catalogCardLabel, isBlank, parseAmount } from '@/composables/useCollectionInputs'
 import { useI18n } from '@/composables/useI18n'
@@ -9,6 +10,7 @@ import { isAcceptedImage } from '@/composables/usePhotoSearch'
 import { cards } from '@/data/cards'
 import { collectionPhotoRecognition } from '@/data/photoMatches'
 import type { CollectionItemDraft, MessageKey, UploadedPhoto } from '@/types'
+import BaseMoneyInput from '@/components/base/BaseMoneyInput.vue'
 
 // Carga por fotos (IA simulada): 1 ítem por foto, reconocido tras un "escaneo"; la lista queda editable antes de guardar.
 interface PhotoRow {
@@ -23,7 +25,7 @@ interface PhotoRow {
 const SCAN_DURATION_MS = 1200
 
 const { t } = useI18n()
-const { currency, inputStep, toUsd } = useMoney()
+const { toUsd } = useMoney()
 
 const rows = ref<PhotoRow[]>([])
 const invalidFile = ref(false)
@@ -85,7 +87,7 @@ function collect(addedAt: string): CollectionItemDraft[] | null {
 onBeforeUnmount(reset)
 
 const fieldClass =
-  'w-full rounded-sm border bg-canvas px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30'
+  'w-full rounded-lg border bg-canvas px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30'
 
 defineExpose({ collect, reset })
 </script>
@@ -107,29 +109,24 @@ defineExpose({ collect, reset })
       <li
         v-for="(row, index) in rows"
         :key="row.key"
-        class="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-start gap-3 rounded-sm border border-line bg-surface p-3"
+        class="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-start gap-3 rounded-lg border border-line bg-surface p-3"
       >
-        <img :src="row.photo.url" :alt="`${t('search.previewAlt')}: ${row.photo.name}`" class="h-16 w-12 rounded-sm object-cover" />
+        <img :src="row.photo.url" :alt="`${t('search.previewAlt')}: ${row.photo.name}`" class="h-16 w-12 rounded-lg object-cover" />
         <div class="flex min-w-0 flex-col gap-2">
           <p v-if="row.scanning" class="animate-pulse text-sm font-semibold text-ink-muted motion-reduce:animate-none" role="status">
             {{ t('collection.photosRecognizing') }}
           </p>
           <template v-else>
-            <select
+            <BaseDropdown
               v-model="row.cardId"
-              :aria-label="`${t('collection.cardField')} ${index + 1}`"
-              :class="[fieldClass, 'border-line']"
-            >
-              <option v-for="option in cardOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-            </select>
+              variant="field"
+              :label="`${t('collection.cardField')} ${index + 1}`"
+              :options="cardOptions"
+            />
             <label class="flex flex-col gap-1 text-xs font-semibold text-ink-heading">
-              {{ t('collection.costField') }} ({{ currency }})
-              <input
+              {{ t('collection.costField') }}
+              <BaseMoneyInput
                 v-model="row.cost"
-                type="number"
-                min="0"
-                :step="inputStep"
-                inputmode="decimal"
                 :class="[fieldClass, row.error ? 'border-negative' : 'border-line', 'tabular-nums']"
                 :aria-invalid="!!row.error"
                 :aria-describedby="row.error ? `photo-row-${row.key}-error` : undefined"
@@ -140,7 +137,7 @@ defineExpose({ collect, reset })
         </div>
         <button
           type="button"
-          class="rounded-sm p-2 text-ink-muted hover:bg-subtle hover:text-negative focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+          class="rounded-lg p-2 text-ink-muted hover:bg-subtle hover:text-negative focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
           :aria-label="`${t('collection.photosRemove')}: ${row.photo.name}`"
           @click="removeRow(row.key)"
         >

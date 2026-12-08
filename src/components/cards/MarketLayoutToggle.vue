@@ -8,8 +8,8 @@ const model = defineModel<MarketLayout>({ required: true })
 const { t } = useI18n()
 
 const options = computed(() => [
-  { value: 'list' as const, label: t('market.layoutList'), icon: List },
   { value: 'grid' as const, label: t('market.layoutGrid'), icon: LayoutGrid },
+  { value: 'list' as const, label: t('market.layoutList'), icon: List },
 ])
 </script>
 
@@ -20,7 +20,9 @@ const options = computed(() => [
       :key="option.value"
       type="button"
       :aria-pressed="model === option.value"
-      class="inline-flex items-center gap-2 rounded-sm border px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      :aria-label="option.label"
+      :title="option.label"
+      class="inline-flex items-center justify-center rounded-lg border p-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       :class="
         model === option.value
           ? 'border-brand bg-brand text-canvas'
@@ -28,8 +30,7 @@ const options = computed(() => [
       "
       @click="model = option.value"
     >
-      <component :is="option.icon" class="h-3.5 w-3.5" aria-hidden="true" />
-      {{ option.label }}
+      <component :is="option.icon" class="h-4 w-4" aria-hidden="true" />
     </button>
   </div>
 </template>

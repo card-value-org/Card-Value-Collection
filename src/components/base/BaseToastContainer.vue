@@ -34,14 +34,14 @@ const STYLES: Record<ToastType, { icon: Component; accent: string }> = {
       <div
         v-for="toast in toasts"
         :key="toast.id"
-        class="pointer-events-auto flex items-start gap-3 rounded-sm border border-l-4 border-line bg-canvas px-4 py-3 shadow-lg"
+        class="pointer-events-auto flex items-start gap-3 rounded-lg border border-l-4 border-line bg-canvas px-4 py-3 shadow-lg"
         :class="STYLES[toast.type].accent"
       >
         <component :is="STYLES[toast.type].icon" class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
         <p class="min-w-0 flex-1 text-sm font-semibold text-ink-heading">{{ toast.message }}</p>
         <button
           type="button"
-          class="-m-1 rounded-sm p-1 text-ink-muted transition-colors hover:text-ink-heading focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+          class="-m-1 rounded-lg p-1 text-ink-muted transition-colors hover:text-ink-heading focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
           :aria-label="t('toast.close')"
           @click="toastStore.dismiss(toast.id)"
         >

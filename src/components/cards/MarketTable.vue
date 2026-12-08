@@ -19,7 +19,7 @@ const { t } = useI18n()
       <span class="text-right">{{ t('market.trend') }}</span>
       <span class="text-right">{{ t('market.lastSold') }}</span>
     </div>
-    <ul class="rounded-sm border border-line md:rounded-t-none md:border-t-0">
+    <ul class="rounded-lg border border-line md:rounded-t-none md:border-t-0">
       <li v-for="card in cards" :key="card.id" class="border-b border-line last:border-b-0">
         <MarketRow :card="card" />
       </li>

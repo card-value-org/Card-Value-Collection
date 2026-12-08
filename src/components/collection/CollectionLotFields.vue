@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import { useI18n } from '@/composables/useI18n'
-import { useMoney } from '@/composables/useMoney'
 import type { CheckOption, MessageKey } from '@/types'
+import BaseMoneyInput from '@/components/base/BaseMoneyInput.vue'
 
 // "¿Fue un lote?": marca con qué otras cartas vino la compra y el precio total del lote.
 // En "Editar (N)" no hay `options`: las cartas del lote son las seleccionadas en la lista.
@@ -16,7 +16,6 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const { currency, inputStep } = useMoney()
 const id = useId()
 const query = ref('')
 
@@ -27,11 +26,11 @@ const filtered = computed(() => {
 })
 
 const fieldClass =
-  'w-full rounded-sm border bg-canvas px-3 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30'
+  'w-full rounded-lg border bg-canvas px-3 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30'
 </script>
 
 <template>
-  <section class="flex flex-col gap-3 rounded-sm border border-line bg-surface p-4">
+  <section class="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
     <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink-heading">
       <input v-model="enabled" type="checkbox" class="h-4 w-4 accent-brand" />
       {{ t('collection.wasLot') }}
@@ -51,7 +50,7 @@ const fieldClass =
           :class="[fieldClass, 'border-line']"
         />
         <ul
-          class="max-h-44 overflow-y-auto rounded-sm border bg-canvas"
+          class="max-h-44 overflow-y-auto rounded-lg border bg-canvas"
           :class="selectionError ? 'border-negative' : 'border-line'"
           :aria-describedby="selectionError ? `${id}-selection-error` : undefined"
         >
@@ -69,13 +68,9 @@ const fieldClass =
       </fieldset>
 
       <label class="flex flex-col gap-2 text-sm font-semibold text-ink-heading">
-        {{ t('collection.lotTotal') }} ({{ currency }})
-        <input
+        {{ t('collection.lotTotal') }}
+        <BaseMoneyInput
           v-model="total"
-          type="number"
-          min="0"
-          :step="inputStep"
-          inputmode="decimal"
           :class="[fieldClass, totalError ? 'border-negative' : 'border-line', 'tabular-nums']"
           :aria-invalid="!!totalError"
           :aria-describedby="totalError ? `${id}-total-error` : undefined"

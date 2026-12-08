@@ -8,7 +8,7 @@ const { t } = useI18n()
 <template>
   <RouterLink
     to="/"
-    class="inline-flex shrink-0 items-center gap-2.5 text-brand"
+    class="inline-flex shrink-0 items-center gap-2.5 text-brand hover:no-underline"
     :aria-label="`Card Value, ${t('nav.home')}`"
   >
     <span class="block h-6 w-7 shrink-0">

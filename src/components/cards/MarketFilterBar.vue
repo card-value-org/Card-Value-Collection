@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import BaseSelect from '@/components/base/BaseSelect.vue'
+import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import { categories } from '@/data/categories'
@@ -54,28 +54,28 @@ const resultLabel = computed(() =>
 <template>
   <section
     :aria-label="t('market.filters')"
-    class="flex flex-col gap-4 rounded-sm border border-line bg-surface p-4 lg:flex-row lg:items-center lg:justify-between"
+    class="flex flex-col gap-4 rounded-lg border border-line bg-surface p-4 lg:flex-row lg:items-center lg:justify-between"
   >
     <div class="flex flex-wrap gap-2">
-      <BaseSelect
+      <BaseDropdown
         v-model="filters.competition"
         :label="t('market.competition')"
         :options="competitionOptions"
         :active="filters.competition !== 'all'"
       />
-      <BaseSelect
+      <BaseDropdown
         v-model="filters.grader"
         :label="t('market.grader')"
         :options="graderOptions"
         :active="filters.grader !== 'all'"
       />
-      <BaseSelect
+      <BaseDropdown
         v-model="filters.format"
         :label="t('market.format')"
         :options="formatOptions"
         :active="filters.format !== 'all'"
       />
-      <BaseSelect
+      <BaseDropdown
         v-model="filters.range"
         :label="t('market.range')"
         :options="rangeOptions"
@@ -85,7 +85,7 @@ const resultLabel = computed(() =>
 
     <div class="flex flex-wrap items-center gap-3 text-sm text-ink-muted">
       <p aria-live="polite" class="tabular-nums">{{ results.length }} {{ resultLabel }}</p>
-      <BaseSelect v-model="sort" :label="t('market.sort')" :options="sortOptions" />
+      <BaseDropdown v-model="sort" :label="t('market.sort')" :options="sortOptions" align-end />
     </div>
   </section>
 </template>

@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { ArrowLeft, Plus, Radar } from 'lucide-vue-next'
 import BaseButton from '@/components/base/BaseButton.vue'
+import BasePanelCarousel from '@/components/base/BasePanelCarousel.vue'
 import BaseEmptyState from '@/components/base/BaseEmptyState.vue'
 import CardBoxChecklist from '@/components/cards/CardBoxChecklist.vue'
 import CardGradeReport from '@/components/cards/CardGradeReport.vue'
@@ -14,6 +15,7 @@ import { formatChange, formatGrade, formatPopulation } from '@/composables/useFo
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
+import type { CarouselPanel } from '@/types'
 
 const props = defineProps<{ id: string }>()
 const { t } = useI18n()
@@ -44,6 +46,17 @@ const kpis = computed(() => {
   ]
 })
 
+// Solo entran al carrusel los paneles con datos para esta carta.
+const panels = computed<CarouselPanel[]>(() => {
+  if (!card.value) return []
+  return [
+    { id: 'chart', title: t('cardDetail.chartTitle') },
+    { id: 'sales', title: t('cardDetail.recentSales') },
+    ...(card.value.gradeReport?.length ? [{ id: 'grades', title: t('cardDetail.gradeReport') }] : []),
+    ...(card.value.checklistSetId ? [{ id: 'checklist', title: t('cardDetail.boxChecklist') }] : []),
+  ]
+})
+
 const itemModal = ref<InstanceType<typeof CollectionItemModal> | null>(null)
 const showRadarForm = ref(false)
 
@@ -60,14 +73,14 @@ function addToCollection(): void {
     <div class="flex w-full max-w-6xl flex-col gap-6">
       <RouterLink
         :to="{ name: 'market' }"
-        class="inline-flex w-fit items-center gap-2 rounded-sm border border-line bg-surface px-3 py-1.5 text-xs font-bold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        class="inline-flex w-fit items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-bold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
         {{ t('cardDetail.backToMarket') }}
       </RouterLink>
 
       <div v-if="card" class="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <aside class="flex flex-col gap-4 self-start rounded-sm border border-line bg-subtle p-6">
+        <aside class="flex flex-col gap-4 self-start rounded-2xl border border-line bg-subtle p-6">
           <CardImageViewer :key="card.id" :card="card" />
           <div class="flex flex-col gap-2">
             <BaseButton variant="primary" size="sm" block @click="addToCollection">
@@ -104,16 +117,22 @@ function addToCollection(): void {
           </header>
 
           <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div v-for="kpi in kpis" :key="kpi.label" class="rounded-sm border border-line bg-surface p-4">
+            <div v-for="kpi in kpis" :key="kpi.label" class="rounded-lg border border-line bg-surface p-4">
               <dt class="text-xs text-ink-muted">{{ kpi.label }}</dt>
               <dd class="mt-1 text-xl font-bold tabular-nums" :class="kpi.tone">{{ kpi.value }}</dd>
             </div>
           </dl>
 
-          <CardBoxChecklist v-if="card.checklistSetId" :set-id="card.checklistSetId" />
-          <PriceHistoryChart :key="card.id" :card="card" />
-          <CardRecentSales :card="card" />
-          <CardGradeReport v-if="card.gradeReport?.length" :entries="card.gradeReport" :current-grade="card.grade" />
+          <BasePanelCarousel :panels="panels" :label="t('cardDetail.panels')">
+            <template #chart><PriceHistoryChart :key="card.id" :card="card" /></template>
+            <template #sales><CardRecentSales :card="card" /></template>
+            <template #grades>
+              <CardGradeReport v-if="card.gradeReport?.length" :entries="card.gradeReport" :current-grade="card.grade" />
+            </template>
+            <template #checklist>
+              <CardBoxChecklist v-if="card.checklistSetId" :set-id="card.checklistSetId" />
+            </template>
+          </BasePanelCarousel>
         </article>
       </div>
 
@@ -121,7 +140,7 @@ function addToCollection(): void {
         <template #cta>
           <RouterLink
             :to="{ name: 'market' }"
-            class="rounded-sm border border-brand px-3 py-1.5 text-sm font-bold text-brand transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            class="rounded-lg border border-brand px-3 py-1.5 text-sm font-bold text-brand transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {{ t('cardDetail.backToMarket') }}
           </RouterLink>

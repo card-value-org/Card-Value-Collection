@@ -17,7 +17,7 @@ const remaining = computed(() => formatRemaining(props.auction.endsAt - props.no
 <template>
   <RouterLink
     :to="{ name: 'card-detail', params: { id: card.id } }"
-    class="flex flex-col gap-1 rounded-sm bg-surface px-4 py-3 text-sm transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand md:flex-row md:items-center md:justify-between md:gap-4"
+    class="flex flex-col gap-1 rounded-lg bg-surface px-4 py-3 text-sm transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand md:flex-row md:items-center md:justify-between md:gap-4"
   >
     <span class="min-w-0 font-semibold text-ink-heading">{{ title }} · {{ auction.house }}</span>
     <span class="shrink-0 font-bold tabular-nums text-brand-crimson-text">

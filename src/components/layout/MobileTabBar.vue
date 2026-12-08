@@ -39,7 +39,7 @@ onUnmounted(() => {
   document.removeEventListener('keydown', closeOnEscape)
 })
 
-const tabClass = 'flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
+const tabClass = 'hover:no-underline flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
 </script>
 
 <template>
@@ -51,7 +51,7 @@ const tabClass = 'flex flex-1 flex-col items-center justify-center gap-1 py-2 te
     <ul
       v-if="isMoreOpen"
       id="mobile-more-menu"
-      class="absolute inset-x-3 bottom-full mb-2 flex flex-col rounded-sm border border-line bg-canvas py-1 shadow-lg dark:border-brand"
+      class="absolute inset-x-3 bottom-full mb-2 flex flex-col rounded-lg border border-line bg-canvas py-1 shadow-lg dark:border-brand"
     >
       <li v-for="item in moreItems" :key="item.id">
         <RouterLink

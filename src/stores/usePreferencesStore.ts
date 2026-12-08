@@ -10,6 +10,7 @@ const THEME_STORAGE_KEY = 'cvc-theme'
 const CURRENCY_STORAGE_KEY = 'cvc-currency'
 const LOCALE_STORAGE_KEY = 'cvc-locale'
 const MARKET_LAYOUT_STORAGE_KEY = 'cvc-market-layout'
+const COLLECTION_LAYOUT_STORAGE_KEY = 'cvc-collection-layout'
 
 function readPreference<T extends string>(
   key: string,
@@ -35,11 +36,18 @@ export const usePreferencesStore = defineStore('preferences', () => {
   watch(locale, (value) => localStorage.setItem(LOCALE_STORAGE_KEY, value), { flush: 'sync' })
 
   const marketLayout = ref<MarketLayout>(
-    readPreference<MarketLayout>(MARKET_LAYOUT_STORAGE_KEY, ['list', 'grid'], 'list'),
+    readPreference<MarketLayout>(MARKET_LAYOUT_STORAGE_KEY, ['list', 'grid'], 'grid'),
   )
   watch(marketLayout, (value) => localStorage.setItem(MARKET_LAYOUT_STORAGE_KEY, value), {
     flush: 'sync',
   })
 
-  return { theme, currency, locale, marketLayout }
+  const collectionLayout = ref<MarketLayout>(
+    readPreference<MarketLayout>(COLLECTION_LAYOUT_STORAGE_KEY, ['list', 'grid'], 'grid'),
+  )
+  watch(collectionLayout, (value) => localStorage.setItem(COLLECTION_LAYOUT_STORAGE_KEY, value), {
+    flush: 'sync',
+  })
+
+  return { theme, currency, locale, marketLayout, collectionLayout }
 })

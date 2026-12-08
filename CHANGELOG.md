@@ -12,11 +12,34 @@
 - Selección masiva con checkbox por fila y "Seleccionar todo", acciones **Editar (N)** (mismo precio y/o fecha para todas, campos vacíos no cambian) y **Eliminar (N)**, ambas con confirmación; botón "Eliminar" en cada fila con modal de confirmación (`BaseConfirmDialog`) (CVC-41).
 - Detalle de Carta: "+ Agregar a Mi Colección" abre el formulario con la carta precargada y "Seguir en Radar" abre un mini-formulario con el precio objetivo; ambos confirman con un toast (CVC-41).
 - Ficha de caja sellada: sección **Checklist de la caja** (cantidad de cartas, paralelas/autos, cuántas tenés y vista previa) con acceso a la checklist completa en `/checklists?set=<id>`. La Hobby Box 2023-24 se vincula a la nueva checklist mock Topps Chrome UEFA 2023-24 (`checklistSetId`) (CVC-41).
+- `BaseDropdown`: desplegable propio (fondo opaco, ✓ en la opción elegida, teclado y cierre al tocar afuera) que reemplaza todos los `<select>` nativos; las opciones pueden llevar un texto secundario (`hint`) (CVC-42).
+- `BaseMoneyInput`: campo de monto con el código de la moneda elegida dentro del input, usado en todos los formularios de precio (CVC-42).
+- Navbar de dos niveles con barra de color superior, menú lateral en tablet (`NavDrawer`), menú de Preferencias (moneda e idioma) debajo de `lg` y pulso de mercado **LIVE** con desplazamiento continuo que se pausa al pasar el mouse (CVC-42).
+- Favicon propio (corona) y título "Card Value Collection" en la pestaña (CVC-42).
+- Mercado: galería estilo marketplace como vista por defecto, con preview recortado de la foto, título en 2 líneas, precio, tendencia y liquidez, de 2 a 6 columnas (CVC-42).
+- Detalle de carta: botón para ver la foto ampliada a pantalla completa (CVC-42).
+- Gráficos estilo bolsa (`BaseChartFrame` + `useChartScale`): ejes X/Y con valores redondos en la moneda elegida, grilla punteada y tooltip con el valor exacto; barras en Detalle (con % vs el punto anterior) y líneas en % en el Comparador (con precio entre paréntesis) (CVC-42).
+- Detalle de carta: carrusel de paneles (`BasePanelCarousel`) con flechas y puntos; el botón "+" fija el panel actual debajo y "×" lo devuelve al carrusel (CVC-42).
+- Mi Colección: vista galería (por defecto) con el mismo formato que Mercado, casilla de selección, costo, ROI y acciones de editar/borrar; botón Galería/Tabla que se recuerda aparte del Mercado (`collectionLayout`) (CVC-42).
+- Checklists: selector "Colección oficial a consultar" que muestra la cantidad de cromos y el % completado de cada set (`progressFor`) (CVC-42).
+- Checklists: cada cromo lleva a su ficha con "Ver en Mercado" si está en el catálogo (`marketSet` en el set + `marketCardId`) o abre el Buscador Universal con el jugador ("Buscar en Mercado") (CVC-42).
+- Radar → **Dashboard** ("RADAR · DASHBOARD"): botón "+ Agregar widget" y tarjeta punteada con un catálogo de 4 widgets (Alertas de Precio Objetivo, Subastas Activas, **Mi Watchlist · Variación 7d** y **Resumen de Mi Colección**); cada widget se quita con "×" y la elección se guarda en localStorage (`useDashboardStore`, `changeOverDays`) (CVC-42).
+- Comparador 50/50: panel "Piezas a comparar" con filtro Todas / Mi Colección / Guía de Mercado, buscador que suma la carta al primer lugar libre y las **3 cartas lado a lado** en columnas compactas (entran a 390px) con "×" y badge "En colección" / "Mercado"; a la derecha, carrusel de gráficos (evolución %, último precio y liquidez 30d) (CVC-42).
 
 ### Changed
 - Mercado: toda la fila (y la tarjeta de la galería) es clickeable hacia la ficha; las cajas selladas ya no muestran "#" sin número (formateador `cardTitle`) (CVC-41).
 - El rango de precios de los filtros del Mercado y las etiquetas de costo/valor/target ya no dicen "USD": usan la moneda elegida (CVC-41).
 - Actualización de `AGENTS.md`, `docs/RUNBOOKS.md` y `docs/PROJECT_PLAN.md` formalizando la libertad del Orchestrator para crear/asignar subagentes y consultar con opciones al humano, el alcance de `security-guardian` sobre configuraciones de GitHub Security (`CodeQL`, `Dependabot`, `Secret scanning`, `Private vulnerability reporting`), y los tickets `[TEST]` por fase (`CVC-46`, `CVC-48`, `CVC-49`) (`CVC-47`).
+- Esquinas suaves en toda la app según Figma (`rounded-lg` en controles, `rounded-2xl` en paneles y modales, `rounded-full` en píldoras), `cursor-pointer` y subrayado al pasar sobre links como reglas globales (CVC-42).
+- Se quitan las aclaraciones entre paréntesis de etiquetas y botones (ej. "Tabla (lista)", "Costo (USD)") en los 6 idiomas (CVC-42).
+- Inicio: en escritorio entra sin scroll (también en 1280×720 y 1366×768 gracias a las variantes `short:` / `tiny:` por altura de pantalla) y, si aun así no entra (zoom), crece en vez de encimarse; buscador en forma de píldora (botón "Foto" y "Buscar →"), carta destacada más compacta y últimas ventas en acordeón en móvil (CVC-42).
+- Búsqueda por foto en móvil: frente y dorso lado a lado y zonas de carga más chicas, sin scroll horizontal (CVC-42).
+- El foco de teclado usa el color de la marca en toda la app (regla global `:focus-visible`) (CVC-42).
+- Mi Colección: el resumen (Valor total, Rendimiento 30d, Cartas, Sellado) pasa a una franja compacta (2×2 en móvil) y el encabezado se achica (CVC-42).
+
+### Removed
+- `BaseSelect` (select nativo), reemplazado por `BaseDropdown` (CVC-42).
+- `CompareSelectors` (3 desplegables del Comparador), reemplazado por el buscador de `ComparePicker` (CVC-42).
 
 ## 2026-12-07
 

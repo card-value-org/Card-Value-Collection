@@ -81,3 +81,19 @@ export function formatDate(isoDate: string, locale: string): string {
     timeZone: 'UTC',
   }).format(new Date(`${isoDate}T00:00:00Z`))
 }
+
+/** Fecha corta para el eje X: '15 oct' en rangos de días/semanas, 'oct 26' en rangos de meses. */
+export function formatAxisDate(isoDate: string, locale: string, monthly: boolean): string {
+  return new Intl.DateTimeFormat(locale, {
+    ...(monthly ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' }),
+    timeZone: 'UTC',
+  }).format(new Date(`${isoDate}T00:00:00Z`))
+}
+
+/** Variación % de los últimos `days` días (máx. 29) sobre el historial diario de 1 mes. */
+export function changeOverDays(card: TradingCard, days: number): number {
+  const points = buildPriceHistory(card, '1m')
+  const last = points[points.length - 1]?.price ?? 0
+  const start = points[Math.max(points.length - 1 - days, 0)]?.price ?? 0
+  return start === 0 ? 0 : ((last - start) / start) * 100
+}

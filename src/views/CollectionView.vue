@@ -5,7 +5,9 @@ import { Pencil, Plus, Trash2 } from 'lucide-vue-next'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseConfirmDialog from '@/components/base/BaseConfirmDialog.vue'
 import BaseEmptyState from '@/components/base/BaseEmptyState.vue'
+import MarketLayoutToggle from '@/components/cards/MarketLayoutToggle.vue'
 import CollectionBulkEditModal from '@/components/collection/CollectionBulkEditModal.vue'
+import CollectionGridTile from '@/components/collection/CollectionGridTile.vue'
 import CollectionItemModal from '@/components/collection/CollectionItemModal.vue'
 import CollectionItemRow from '@/components/collection/CollectionItemRow.vue'
 import CollectionKpis from '@/components/collection/CollectionKpis.vue'
@@ -13,6 +15,7 @@ import CollectionTabs from '@/components/collection/CollectionTabs.vue'
 import { cardTitle } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { useCollectionStore } from '@/stores/useCollectionStore'
+import { usePreferencesStore } from '@/stores/usePreferencesStore'
 import { useToastStore } from '@/stores/useToastStore'
 import type { CollectionEntry, CollectionItem } from '@/types'
 
@@ -20,6 +23,7 @@ const { t } = useI18n()
 const collection = useCollectionStore()
 const toast = useToastStore()
 const { entries, visibleEntries, tab } = storeToRefs(collection)
+const { collectionLayout } = storeToRefs(usePreferencesStore())
 
 const itemModal = ref<InstanceType<typeof CollectionItemModal> | null>(null)
 const bulkModal = ref<InstanceType<typeof CollectionBulkEditModal> | null>(null)
@@ -81,12 +85,12 @@ const deleteMessage = computed(() => {
 </script>
 
 <template>
-  <main class="flex justify-center px-4 pb-16 pt-8 md:px-8 lg:pt-10">
-    <div class="flex w-full max-w-6xl flex-col gap-6">
-      <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+  <main class="flex justify-center px-4 pb-16 pt-6 md:px-8 lg:pt-8">
+    <div class="flex w-full max-w-6xl flex-col gap-4">
+      <header class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-crimson-text">{{ t('collection.overline') }}</p>
-          <h1 class="mt-2 font-display text-3xl font-bold text-ink-heading md:text-4xl">{{ t('collection.title') }}</h1>
+          <h1 class="mt-1 font-display text-2xl font-bold text-ink-heading md:text-3xl">{{ t('collection.title') }}</h1>
         </div>
         <BaseButton variant="primary" size="sm" class="w-fit" @click="openAddDialog">
           <Plus class="mr-1.5 h-4 w-4" aria-hidden="true" />
@@ -96,14 +100,17 @@ const deleteMessage = computed(() => {
 
       <template v-if="entries.length > 0">
         <CollectionKpis />
-        <CollectionTabs />
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <CollectionTabs />
+          <MarketLayoutToggle v-model="collectionLayout" />
+        </div>
 
         <section aria-labelledby="collection-items-title" class="flex flex-col gap-3">
           <h2 id="collection-items-title" class="sr-only">{{ t('collection.items') }}</h2>
 
           <div
             v-if="visibleEntries.length > 0"
-            class="flex flex-wrap items-center gap-3 rounded-sm border border-line bg-surface px-4 py-3"
+            class="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
           >
             <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink-heading">
               <input
@@ -131,7 +138,21 @@ const deleteMessage = computed(() => {
             </template>
           </div>
 
-          <ul v-if="visibleEntries.length > 0" class="rounded-sm border border-line bg-surface">
+          <ul
+            v-if="visibleEntries.length > 0 && collectionLayout === 'grid'"
+            class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 md:gap-3 lg:grid-cols-5 xl:grid-cols-6"
+          >
+            <li v-for="entry in visibleEntries" :key="entry.item.id">
+              <CollectionGridTile
+                :entry="entry"
+                :selected="selectedIds.includes(entry.item.id)"
+                @edit="openEditDialog"
+                @delete="askDelete([$event])"
+                @toggle="toggle"
+              />
+            </li>
+          </ul>
+          <ul v-else-if="visibleEntries.length > 0" class="rounded-xl border border-line bg-surface">
             <li v-for="entry in visibleEntries" :key="entry.item.id" class="border-b border-line last:border-b-0">
               <CollectionItemRow
                 :entry="entry"
@@ -142,7 +163,7 @@ const deleteMessage = computed(() => {
               />
             </li>
           </ul>
-          <p v-else class="rounded-sm border border-line bg-surface p-6 text-center text-sm text-ink-muted">
+          <p v-else class="rounded-lg border border-line bg-surface p-6 text-center text-sm text-ink-muted">
             {{ t('collection.emptyTab') }}
           </p>
         </section>

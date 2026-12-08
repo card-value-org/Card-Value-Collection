@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { ArrowRight } from 'lucide-vue-next'
-import BaseButton from '@/components/base/BaseButton.vue'
+import { onBeforeUnmount, ref } from 'vue'
+import { ArrowRight, Camera, Search } from 'lucide-vue-next'
 import { useI18n } from '@/composables/useI18n'
 import { useSearchStore } from '@/stores/useSearchStore'
 
 // Buscador de portada: abre el Buscador Universal con el texto escrito o directo en la pestaña de foto.
+// Desktop = Figma "Opción 1" (chip Foto + Buscar →). Tablet/móvil = "Opción 3" (📷 + flecha redonda) y placeholder corto.
 const searchStore = useSearchStore()
 const { t } = useI18n()
 
 const query = ref('')
+const desktop = window.matchMedia('(min-width: 1024px)')
+const isDesktop = ref(desktop.matches)
+const onMediaChange = (event: MediaQueryListEvent) => (isDesktop.value = event.matches)
+desktop.addEventListener('change', onMediaChange)
+onBeforeUnmount(() => desktop.removeEventListener('change', onMediaChange))
 
 function search() {
   searchStore.open(query.value.trim())
@@ -18,37 +23,38 @@ function search() {
 </script>
 
 <template>
-  <!-- pb-7 conserva el espacio que antes ocupaba el aviso de "próximamente". -->
-  <div class="pb-7">
-    <form
-      role="search"
-      class="flex flex-col gap-2 rounded-sm border-2 border-brand bg-surface p-2 focus-within:ring-2 focus-within:ring-brand/30 sm:flex-row sm:items-center"
-      @submit.prevent="search"
-    >
-      <label class="min-w-0 flex-1">
-        <span class="sr-only">{{ t('home.searchLabel') }}</span>
-        <input
-          v-model="query"
-          type="search"
-          :placeholder="t('home.searchPlaceholder')"
-          class="w-full bg-transparent px-3 py-2 text-base text-ink placeholder:text-ink-muted focus:outline-none"
-        />
-      </label>
+  <form
+    role="search"
+    class="flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-4 pr-1.5 shadow-sm transition-colors focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30"
+    @submit.prevent="search"
+  >
+    <Search class="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+    <label class="min-w-0 flex-1">
+      <span class="sr-only">{{ t('home.searchLabel') }}</span>
+      <input
+        v-model="query"
+        type="search"
+        :placeholder="isDesktop ? t('home.searchPlaceholder') : t('home.searchPlaceholderShort')"
+        class="w-full bg-transparent py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none md:text-base"
+      />
+    </label>
 
-      <div class="flex flex-wrap gap-2">
-        <BaseButton
-          variant="crimson"
-          size="sm"
-          class="flex-auto whitespace-nowrap uppercase tracking-wider sm:flex-none"
-          @click="searchStore.open('', 'photo')"
-        >
-          {{ t('home.uploadPhoto') }}
-        </BaseButton>
-        <BaseButton type="submit" size="sm" class="flex-auto gap-1.5 whitespace-nowrap uppercase tracking-wider sm:flex-none">
-          {{ t('actions.search') }}
-          <ArrowRight class="h-4 w-4" aria-hidden="true" />
-        </BaseButton>
-      </div>
-    </form>
-  </div>
+    <button
+      type="button"
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-full text-xs font-bold text-brand-crimson-text transition-colors hover:bg-brand-crimson-soft max-lg:h-10 max-lg:w-10 max-lg:justify-center lg:bg-brand-crimson-soft lg:px-3.5 lg:py-2"
+      :aria-label="t('home.uploadPhoto')"
+      @click="searchStore.open('', 'photo')"
+    >
+      <Camera class="h-4 w-4" aria-hidden="true" />
+      <span class="hidden lg:inline">{{ t('home.photo') }}</span>
+    </button>
+    <button
+      type="submit"
+      class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand text-sm font-bold text-canvas transition-colors hover:bg-brand/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand max-lg:w-10 lg:px-5"
+      :aria-label="t('actions.search')"
+    >
+      <span class="hidden lg:inline">{{ t('actions.search') }}</span>
+      <ArrowRight class="h-4 w-4" aria-hidden="true" />
+    </button>
+  </form>
 </template>

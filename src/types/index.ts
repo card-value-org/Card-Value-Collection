@@ -226,6 +226,8 @@ export interface CollectionEntry {
 export interface SelectOption<T extends string> {
   value: T
   label: string
+  /** Texto secundario debajo de la opción (ej. progreso de una checklist). */
+  hint?: string
 }
 /** Alerta de compra: se activa cuando la última venta baja hasta `targetPrice` (USD) o menos. */
 export interface PriceAlert {
@@ -239,6 +241,8 @@ export interface PriceAlertEntry {
   card: TradingCard
   isTriggered: boolean
 }
+
+export type DashboardWidget = 'alerts' | 'auctions' | 'watchlist' | 'collection'
 
 export type AuctionHouse = 'eBay' | 'Goldin' | 'CardHobby'
 
@@ -270,7 +274,20 @@ export interface ChecklistSet {
   id: string
   brand: string
   name: string
+  /** Nombre del set en el catálogo de Mercado (`TradingCard.set`), para enlazar cada cromo con su ficha. */
+  marketSet?: string
   cards: ChecklistCard[]
+}
+
+export interface CarouselPanel {
+  id: string
+  title: string
+}
+
+/** Marca de un eje de gráfico: `percent` desde arriba (eje Y) o desde la izquierda (eje X). */
+export interface ChartTick {
+  label: string
+  percent: number
 }
 
 export type ToastType = 'success' | 'info' | 'warning' | 'error'

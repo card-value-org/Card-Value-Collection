@@ -26,28 +26,28 @@ const preview = computed(() => set.value?.cards.slice(0, PREVIEW_SIZE) ?? [])
 </script>
 
 <template>
-  <section v-if="set" aria-labelledby="box-checklist-title" class="flex flex-col gap-4 rounded-sm border border-line bg-surface p-5">
+  <section v-if="set" aria-labelledby="box-checklist-title" class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5">
     <header class="flex flex-col gap-1">
       <h2 id="box-checklist-title" class="font-display text-xl font-bold text-ink-heading">{{ t('cardDetail.boxChecklist') }}</h2>
       <p class="text-sm text-ink-muted">{{ t('cardDetail.boxChecklistHint') }} · {{ set.brand }} {{ set.name }}</p>
     </header>
 
     <dl class="grid grid-cols-3 gap-3">
-      <div class="rounded-sm border border-line bg-canvas p-3">
+      <div class="rounded-lg border border-line bg-canvas p-3">
         <dt class="text-xs text-ink-muted">{{ t('cardDetail.boxCards') }}</dt>
         <dd class="mt-1 text-lg font-bold tabular-nums text-ink-heading">{{ stats.total }}</dd>
       </div>
-      <div class="rounded-sm border border-line bg-canvas p-3">
+      <div class="rounded-lg border border-line bg-canvas p-3">
         <dt class="text-xs text-ink-muted">{{ t('checklists.special') }}</dt>
         <dd class="mt-1 text-lg font-bold tabular-nums text-ink-heading">{{ stats.special }}</dd>
       </div>
-      <div class="rounded-sm border border-line bg-canvas p-3">
+      <div class="rounded-lg border border-line bg-canvas p-3">
         <dt class="text-xs text-ink-muted">{{ t('checklists.owned') }}</dt>
         <dd class="mt-1 text-lg font-bold tabular-nums text-ink-heading">{{ stats.owned }}/{{ stats.total }}</dd>
       </div>
     </dl>
 
-    <ul class="rounded-sm border border-line bg-canvas">
+    <ul class="rounded-lg border border-line bg-canvas">
       <li
         v-for="card in preview"
         :key="card.id"
@@ -64,7 +64,7 @@ const preview = computed(() => set.value?.cards.slice(0, PREVIEW_SIZE) ?? [])
 
     <RouterLink
       :to="{ name: 'checklists', query: { set: set.id } }"
-      class="inline-flex w-fit items-center gap-2 rounded-sm border border-brand px-3 py-2 text-sm font-bold text-brand transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      class="inline-flex w-fit items-center gap-2 rounded-lg border border-brand px-3 py-2 text-sm font-bold text-brand transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       {{ t('cardDetail.viewChecklist') }} ({{ stats.total }})
       <ArrowRight class="h-4 w-4" aria-hidden="true" />

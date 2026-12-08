@@ -28,7 +28,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <section class="flex flex-col gap-3 rounded-sm border border-line bg-surface p-5">
+  <section class="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
     <header>
       <h2 class="font-display text-lg font-bold text-ink-heading">{{ t('cardDetail.gradeReport') }}</h2>
       <p class="mt-1 text-xs text-ink-muted">{{ t('cardDetail.gradeReportNote') }}</p>
@@ -49,8 +49,8 @@ const rows = computed(() => {
           </span>
           <span class="font-bold tabular-nums text-ink-heading">{{ formatMoney(row.price) }}</span>
         </div>
-        <span class="block h-2.5 rounded-sm bg-subtle" aria-hidden="true">
-          <span class="block h-full rounded-sm" :class="row.isCurrent ? 'bg-brand-crimson' : 'bg-brand'" :style="{ width: row.barWidth }" />
+        <span class="block h-2.5 rounded-lg bg-subtle" aria-hidden="true">
+          <span class="block h-full rounded-lg" :class="row.isCurrent ? 'bg-brand-crimson' : 'bg-brand'" :style="{ width: row.barWidth }" />
         </span>
         <p class="flex justify-between gap-3 text-xs tabular-nums text-ink-muted">
           <span>{{ t('cardDetail.pop') }} {{ formatPopulation(row.population) }}</span>
@@ -89,9 +89,9 @@ const rows = computed(() => {
             <td class="py-2.5 pr-4 text-right tabular-nums text-ink">{{ formatPopulation(row.population) }}</td>
             <td class="py-2.5 pr-4 text-right font-bold tabular-nums text-ink-heading">{{ formatMoney(row.price) }}</td>
             <td class="py-2.5 pr-4" aria-hidden="true">
-              <span class="block h-2.5 rounded-sm bg-subtle">
+              <span class="block h-2.5 rounded-lg bg-subtle">
                 <span
-                  class="block h-full rounded-sm"
+                  class="block h-full rounded-lg"
                   :class="row.isCurrent ? 'bg-brand-crimson' : 'bg-brand'"
                   :style="{ width: row.barWidth }"
                 />

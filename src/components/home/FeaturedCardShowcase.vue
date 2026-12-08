@@ -14,7 +14,7 @@ const { t } = useI18n()
 <template>
   <section
     aria-labelledby="featured-title"
-    class="flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-showcase-from to-showcase-to px-4 py-12 md:px-14 lg:py-16"
+    class="flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-showcase-from to-showcase-to px-4 py-10 md:px-5 lg:px-10 lg:py-6 short:py-4"
   >
     <h2 id="featured-title" class="text-xs font-bold uppercase tracking-[0.2em] text-showcase-gold">
       {{ t('home.featured') }}
@@ -23,11 +23,11 @@ const { t } = useI18n()
     <RouterLink
       :to="{ name: 'card-detail', params: { id: card.id } }"
       :aria-label="`${t('home.viewCard')}: ${card.name}`"
-      class="group mt-6 block w-full max-w-[380px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-showcase-gold"
+      class="group mt-5 block w-full max-w-[300px] hover:no-underline short:mt-3 lg:max-w-[min(340px,32dvh)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-showcase-gold"
     >
       <FeaturedCardSlab :card="card" />
 
-      <div class="mt-6 flex items-start justify-between gap-4 px-4 text-showcase-ink sm:px-8">
+      <div class="mt-5 flex items-start justify-between gap-4 px-1 text-showcase-ink short:mt-3">
         <div>
           <BasePrice :value="card.lastSold" size="lg" />
           <p
@@ -40,7 +40,7 @@ const { t } = useI18n()
         </div>
 
         <span
-          class="inline-flex shrink-0 items-center gap-1 border border-showcase-gold px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-showcase-gold transition-colors group-hover:bg-showcase-gold group-hover:text-showcase-plate"
+          class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-showcase-gold px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-showcase-gold transition-colors group-hover:bg-showcase-gold group-hover:text-showcase-plate"
         >
           {{ t('home.viewCard') }}
           <ArrowRight class="h-3 w-3" aria-hidden="true" />

@@ -50,13 +50,13 @@ const borderClass = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-2">
-    <span class="text-xs font-bold uppercase tracking-[0.2em] text-ink-heading">{{ label }}</span>
+  <div class="flex min-w-0 flex-col gap-2">
+    <span class="truncate text-xs font-bold uppercase tracking-[0.15em] text-ink-heading md:tracking-[0.2em]">{{ label }}</span>
 
     <label
       :for="inputId"
-      class="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border-2 bg-surface p-4 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
-      :class="[borderClass, compact ? 'min-h-28' : 'min-h-72']"
+      class="flex min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 bg-surface p-3 text-center md:gap-3 md:p-4 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
+      :class="[borderClass, compact ? 'min-h-32 md:min-h-28' : 'min-h-32 md:min-h-72']"
       @dragenter.prevent="dragDepth++"
       @dragover.prevent
       @dragleave.prevent="dragDepth--"
@@ -80,7 +80,7 @@ const borderClass = computed(() => {
             :src="photo.url"
             :alt="`${t('search.previewAlt')}: ${photo.name}`"
             class="mx-auto w-full object-contain"
-            :class="compact ? 'max-h-24' : 'max-h-48'"
+            :class="compact ? 'max-h-20 md:max-h-24' : 'max-h-20 md:max-h-48'"
           />
           <span
             v-if="scanning"
@@ -89,14 +89,14 @@ const borderClass = computed(() => {
           />
         </span>
         <span class="flex w-full flex-col items-center gap-1">
-          <span v-if="!compact" class="text-xs font-bold uppercase tracking-[0.2em] text-ink-heading">
+          <span v-if="!compact" class="hidden text-xs font-bold uppercase tracking-[0.2em] text-ink-heading md:block">
             {{ t('search.uploaded') }}
           </span>
-          <span class="max-w-full truncate text-sm text-ink-muted">{{ photo.name }}</span>
+          <span class="max-w-full truncate text-xs text-ink-muted md:text-sm">{{ photo.name }}</span>
         </span>
-        <span class="block h-0.5 w-3/4 bg-gold" aria-hidden="true" />
+        <span class="hidden h-0.5 w-3/4 bg-gold md:block" aria-hidden="true" />
         <span
-          class="rounded-sm border border-line bg-canvas px-3 py-2 text-xs font-bold uppercase tracking-wider text-ink-heading"
+          class="max-w-full truncate rounded-lg border border-line bg-canvas px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-heading md:px-3 md:py-2 md:text-xs md:tracking-wider"
           aria-hidden="true"
         >
           + {{ t('search.changePhoto') }}
@@ -107,7 +107,7 @@ const borderClass = computed(() => {
         <span class="block h-7 w-7 text-brand-crimson-text dark:text-brand" aria-hidden="true">
           <BaseCrownIcon />
         </span>
-        <span class="text-sm font-semibold text-ink-heading">{{ t('search.dropHint') }}</span>
+        <span class="text-xs font-semibold text-ink-heading md:text-sm">{{ t('search.dropHint') }}</span>
         <span class="text-xs text-ink-muted">{{ t('search.formats') }}</span>
       </template>
     </label>

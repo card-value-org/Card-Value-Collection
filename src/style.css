@@ -77,4 +77,32 @@
   body {
     @apply bg-canvas font-sans text-ink antialiased;
   }
+
+  /* El foco de teclado usa el color de la marca en vez del anillo por defecto del navegador. */
+  :focus-visible {
+    outline-color: theme("colors.brand.DEFAULT");
+  }
+
+  /* Reglas globales (CVC-42): todo lo clickeable muestra la mano y todo link se subraya al pasar el mouse.
+     Un componente puede desactivar el subrayado con `hover:no-underline`. */
+  button:not(:disabled),
+  [role='button'],
+  [role='checkbox'],
+  [role='tab'],
+  [role='option'],
+  a[href],
+  label:has(input:not(:disabled)),
+  summary,
+  select:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  input[type='file']:not(:disabled),
+  input[type='date']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  a[href]:hover {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
 }

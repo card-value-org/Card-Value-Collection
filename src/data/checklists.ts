@@ -46,6 +46,7 @@ export const checklistSets: ChecklistSet[] = [
     id: 'topps-chrome-ucc-2324',
     brand: 'Topps',
     name: 'Chrome UEFA Club Competitions 2023-24',
+    marketSet: '2023-24 Topps Chrome UEFA Club Competitions',
     cards: buildCards('topps-chrome-ucc-2324', [
       ['1', 'Erling Haaland', 'Manchester City', 'Base', 'base'],
       ['7', 'Kevin De Bruyne', 'Manchester City', 'Base', 'base'],

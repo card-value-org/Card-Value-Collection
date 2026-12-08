@@ -45,7 +45,7 @@ function onTodayChange(checked: boolean): void {
       </label>
       <button
         type="button"
-        class="rounded-sm border border-line p-2 text-ink-heading transition-colors hover:border-brand hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-transparent"
+        class="rounded-lg border border-line p-2 text-ink-heading transition-colors hover:border-brand hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-transparent"
         :disabled="isToday"
         :aria-label="t('collection.pickDate')"
         :aria-expanded="showPicker"
@@ -64,7 +64,7 @@ function onTodayChange(checked: boolean): void {
       :aria-label="t('collection.dateField')"
       :aria-invalid="!!error"
       :aria-describedby="error ? `${id}-error` : undefined"
-      class="w-full rounded-sm border bg-canvas px-3 py-2.5 text-sm tabular-nums text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 sm:w-56"
+      class="w-full rounded-lg border bg-canvas px-3 py-2.5 text-sm tabular-nums text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 sm:w-56"
       :class="error ? 'border-negative' : 'border-line'"
     />
     <p v-if="error" :id="`${id}-error`" class="text-xs font-bold text-negative">{{ t(error) }}</p>
