@@ -8,8 +8,8 @@ const model = defineModel<MarketLayout>({ required: true })
 const { t } = useI18n()
 
 const options = computed(() => [
-  { value: 'list' as const, label: t('market.layoutList'), icon: List },
   { value: 'grid' as const, label: t('market.layoutGrid'), icon: LayoutGrid },
+  { value: 'list' as const, label: t('market.layoutList'), icon: List },
 ])
 </script>
 

@@ -35,7 +35,7 @@ export const usePreferencesStore = defineStore('preferences', () => {
   watch(locale, (value) => localStorage.setItem(LOCALE_STORAGE_KEY, value), { flush: 'sync' })
 
   const marketLayout = ref<MarketLayout>(
-    readPreference<MarketLayout>(MARKET_LAYOUT_STORAGE_KEY, ['list', 'grid'], 'list'),
+    readPreference<MarketLayout>(MARKET_LAYOUT_STORAGE_KEY, ['list', 'grid'], 'grid'),
   )
   watch(marketLayout, (value) => localStorage.setItem(MARKET_LAYOUT_STORAGE_KEY, value), {
     flush: 'sync',
