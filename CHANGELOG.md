@@ -28,6 +28,10 @@
 - Checklists: cada cromo lleva a su ficha con "Ver en Mercado" si está en el catálogo (`marketSet` en el set + `marketCardId`) o abre el Buscador Universal con el jugador ("Buscar en Mercado") (CVC-42).
 - Radar → **Dashboard** ("RADAR · DASHBOARD"): botón "+ Agregar widget" y tarjeta punteada con un catálogo de 4 widgets (Alertas de Precio Objetivo, Subastas Activas, **Mi Watchlist · Variación 7d** y **Resumen de Mi Colección**); cada widget se quita con "×" y la elección se guarda en localStorage (`useDashboardStore`, `changeOverDays`) (CVC-42).
 - Comparador 50/50: panel "Piezas a comparar" con filtro Todas / Mi Colección / Guía de Mercado, buscador que suma la carta al primer lugar libre y las **3 cartas lado a lado** en columnas compactas (entran a 390px) con "×" y badge "En colección" / "Mercado"; a la derecha, carrusel de gráficos (evolución %, último precio y liquidez 30d) (CVC-42).
+- **Unit tests con Vitest + Vue Test Utils + jsdom** (`npm run test`): 82 tests en 22 archivos `*.spec.ts` junto al código. Cubren los formatters, la moneda, el historial de precios, la escala de los gráficos, la búsqueda y la paridad de claves de los 6 idiomas. También los stores de preferencias, mercado, colección, radar, sesión, toasts, dashboard y checklists, y los componentes `Base*`. El setup común (`src/test/setup.ts`) reinicia Pinia y localStorage antes de cada test (CVC-46).
+- **E2E con Playwright** (`npm run test:e2e`): 19 flujos en escritorio (1440px) y móvil (390px) contra el build de producción. Prueban que cada vista cargue sin scroll horizontal, el Buscador Universal, Mercado → Detalle (Tabla/Galería y zoom), Checklists ("La tengo" y "Ver en Mercado"), el Comparador y Login/Invitado (validación de email, crear cuenta, cerrar sesión y aviso de login al guardar en Colección y Radar) (CVC-46).
+- **CI:** el job `Typecheck & Build` corre también `npm run test`. Un nuevo job `E2E (Playwright)` corre la suite E2E y, si falla, guarda el reporte 7 días. Las ramas `test/CVC-<N>-...` pasan la validación de nombre; el workflow declara `permissions: contents: read` (alerta CodeQL "Workflow does not contain permissions") (CVC-46).
+- `npm overrides` de `glob` y `minimatch` para dejar `npm audit` en 0 vulnerabilidades tras sumar las dependencias de testing (CVC-46).
 - Regla permanente **Design-First Gate** en `AGENTS.md`, `docs/RUNBOOKS.md` y `docs/PROJECT_PLAN.md`: los cambios visuales del FE se diseñan y aprueban primero en Figma (Facundo o Franco) y todo ticket FE incluye links `node-id` de Figma.
 - Figma maestro actualizado y aprobado: páginas Desktop 1440, Mobile 390 y nueva `04 · Tablet App (768px)`, todas las pantallas en Light y Dark Gold, overlays y prototipo clickeable.
 
@@ -45,6 +49,9 @@
 ### Removed
 - `BaseSelect` (select nativo), reemplazado por `BaseDropdown` (CVC-42).
 - `CompareSelectors` (3 desplegables del Comparador), reemplazado por el buscador de `ComparePicker` (CVC-42).
+
+### Fixed
+- Comparador: la tabla oculta para lectores de pantalla ensanchaba la página 34px en móvil (390px); ahora la oculta un `div` (detectado por el E2E) (CVC-46).
 
 ## 2026-12-07
 

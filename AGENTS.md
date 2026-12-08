@@ -71,9 +71,11 @@ npm run dev        # levanta Vite dev server en http://localhost:5173
 npm run typecheck  # ejecuta vue-tsc --noEmit (chequeo estricto de tipos)
 npm run build      # ejecuta vue-tsc -b && vite build (compilación a dist/)
 npm run preview    # previsualiza el build de producción
+npm run test       # unit tests con Vitest (una corrida); test:watch en modo watch
+npm run test:e2e   # E2E con Playwright contra el build (desktop 1440 + mobile 390); la primera vez: npm run test:e2e:install
 ```
 
-Todavía no hay scripts de linter, formateador ni suite de tests configurados. Los comandos los ejecuta el humano (ver *What NOT to Do*).
+Todavía no hay scripts de linter ni formateador. Los comandos los ejecuta el humano (ver *What NOT to Do*).
 
 ## Testing, Automation & CI/CD
 
@@ -84,7 +86,7 @@ La calidad y verificación continua se estructuran en 4 capas automatizables des
 - **Integration & E2E / Smoke Automation (`Playwright`):** flujos críticos punta a punta (navegación, búsqueda, Mi Colección, Radar, Comparador, Auth) ejecutables de forma automática contra preview/staging.
 - **Pipeline CI/CD (GitHub Actions):** todo PR hacia `main` debe ejecutar de forma automática `typecheck`, `build`, validación de rama/título PR y, una vez configurado el runner, la suite automática de tests (`npm run test`) como gate obligatorio antes del merge.
 
-*(Estado actual: `npm run typecheck` y `npm run build` activos en CI; tickets `[TEST]` por fase creados en Jira: `CVC-46` en `To Do` para Fase 1 FE, `CVC-48` en Backlog para Fase 2 BE y `CVC-49` en Backlog para Fase 3 Prod.)*
+*(Estado actual: en CI ya corren `typecheck`, los unit tests (`npm run test`), `build` y el job `E2E (Playwright)` (`npm run test:e2e`), desde `CVC-46`. Los unit tests van en `src/**/*.spec.ts`, al lado del código que prueban, con el setup común en `src/test/setup.ts`. Los E2E van en `e2e/*.spec.ts` y buscan por rol y texto visible en español. Toda funcionalidad nueva suma sus tests en el mismo PR. Quedan pendientes `CVC-48` (Fase 2 BE) y `CVC-49` (Fase 3 Prod), ambos en Backlog.)*
 
 ## Orquestación de Agentes y Memoria Viva
 
@@ -116,9 +118,9 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 - **Idioma obligatorio:** mensajes de commit y títulos de PR siempre en **inglés** (el resto de la comunicación y tickets puede ir en español).
 - **Formato de commit:** `<type>(<scope>): <english lowercase description> CVC-<N>` (ejemplo: `feat(cards): add category filter CVC-5`).
 - **Types permitidos:** `feat | fix | docs | style | refactor | test | chore | perf | ci | build | revert`.
-- **Nombre de rama:** `<feat|fix|docs|chore|refactor|style>/CVC-<N>-<slug-kebab>` saliendo siempre desde `main`.
+- **Nombre de rama:** `<feat|fix|docs|chore|refactor|style|test>/CVC-<N>-<slug-kebab>` saliendo siempre desde `main`.
 - **Pull Requests y Merge:** título con el **mismo formato de commit** (`<type>(<scope>): <english lowercase description> CVC-<N>`). El repo usa exclusivamente **Squash and merge** (1 ticket = 1 commit limpio en `main`), con borrado automático de ramas tras el merge.
-- **Checks de CI:** GitHub Actions valida `npm run typecheck`, `npm run build`, título del PR y nombre de rama en cada PR.
+- **Checks de CI:** en cada PR, GitHub Actions valida `npm run typecheck`, `npm run test`, `npm run build`, los E2E (`npm run test:e2e`), el título del PR y el nombre de la rama.
 - **Rama `main` protegida:** el ruleset `Protect main` exige PR + 1 aprobación, conversaciones resueltas y bloquea force-push y borrado. Los Owners (`Organization admin`) cuentan con bypass para PRs de mantenimiento/setup cuando sea necesario.
 - **Flujo de revisión:** el PM/TL hace `git pull` de la rama, revisa y prueba localmente, aprueba o deja comentarios y ejecuta el merge.
 - **Descripción del PR:** completar la plantilla `.github/pull_request_template.md` (ticket, resumen, capturas ante cambios visuales y checklist).
