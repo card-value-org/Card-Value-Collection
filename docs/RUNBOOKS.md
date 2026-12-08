@@ -44,7 +44,7 @@ Guía rápida de procedimientos ya probados y validados para que el **Orchestrat
 
 ## 4. Guardián de Seguridad (`security-guardian`)
 
-- **Responsabilidad:** auditar dependencias (`npm audit` / Dependabot), sanitización de inputs y XSS, manejo de secretos (`.env`, nunca en git), Auth/RBAC (`Guest` vs `Registrado`), CORS, headers y rate limiting.
+- **Responsabilidad:** auditar dependencias (`npm audit` / Dependabot), sanitización de inputs y XSS, manejo de secretos (`.env`, nunca en git), Auth/RBAC (`Guest` vs `Registrado`), CORS, headers, rate limiting, y **revisar/mantener activas las protecciones gratuitas de GitHub Security** (`Dependabot alerts + security updates`, `CodeQL`, `Secret scanning`, `Private vulnerability reporting`).
 - **Flujo:** ejecuta auditoría bajo orden del Orchestrator, reporta hallazgos concretos con severidad y remediación, y nunca modifica reglas ni silencia alertas sin aprobación.
 
 ## 5. Confluence — Páginas Oficiales a Mantener
