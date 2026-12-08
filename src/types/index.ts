@@ -105,7 +105,7 @@ export type ButtonVariant = 'primary' | 'crimson' | 'outline' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 export type PriceSize = 'md' | 'lg'
 
-export type Locale = 'es' | 'en' | 'fr'
+export type Locale = 'es' | 'en' | 'fr' | 'pt' | 'ja' | 'zh'
 
 /** Todos los precios se guardan en USD; esta es solo la moneda en la que se muestran e ingresan. */
 export type Currency = 'USD' | 'EUR' | 'ARS' | 'BRL' | 'JPY' | 'CNY'
