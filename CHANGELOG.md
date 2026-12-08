@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08
+
+### Changed
+- Actualización de `AGENTS.md`, `docs/RUNBOOKS.md` y `docs/PROJECT_PLAN.md` formalizando la libertad del Orchestrator para crear/asignar subagentes y consultar con opciones al humano, el alcance de `security-guardian` sobre configuraciones de GitHub Security (`CodeQL`, `Dependabot`, `Secret scanning`, `Private vulnerability reporting`), y los tickets `[TEST]` por fase (`CVC-46`, `CVC-48`, `CVC-49`) (`CVC-47`).
+
 ## 2026-12-07
 
 ### Fixed
