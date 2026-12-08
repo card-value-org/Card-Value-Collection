@@ -79,3 +79,4 @@ Mantener sincronizadas automáticamente ante cambios de arquitectura, seguridad,
 - **Claves i18n en 6 idiomas:** `es.ts` define el tipo `Messages` y los otros 5 diccionarios lo cumplen; agregar cada clave nueva en los 6 a la vez (script que inserta después de una clave conocida), o `npm run typecheck` falla.
 - **Paneles reutilizables:** antes de crear un carrusel, marco de gráfico o desplegable nuevo, usar `BasePanelCarousel`, `BaseChartFrame` + `useChartScale` y `BaseDropdown`.
 - **Separación de responsabilidades en agentes:** el subagente ejecuta la orden exacta y reporta hechos observables; el Orchestrator verifica y recién ahí confirma al usuario.
+- **Presupuesto de contexto:** `AGENTS.md` se inyecta entero en cada turno; mantenerlo corto (≈2.600 tokens) y mandar el detalle a `docs/AGENT_REFERENCE.md`. Tampoco dejar activas skills/MCP que no se usen en la sesión (p. ej. skills de Figma de iOS, 3D, shaders, FigJam o Slides).

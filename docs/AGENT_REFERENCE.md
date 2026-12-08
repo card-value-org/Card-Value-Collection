@@ -1,0 +1,95 @@
+# Referencia ampliada para agentes
+
+Detalle que **no** se carga en cada turno. `AGENTS.md` tiene las reglas cortas y siempre activas; consultar este archivo solo cuando la tarea lo requiera (layout completo, paleta, CI, orquestación, commits/PR, mantenimiento de docs).
+
+---
+
+## 1. Project Layout (completo)
+
+- **Alias `@/`:** mapea a `src/` (definido en `vite.config.ts` y `tsconfig.json`). Usar siempre `@/`, nunca imports relativos con `../`.
+- **`src/components/base/`:** componentes de UI genéricos y reutilizables sin lógica de negocio (prefijo `Base*`).
+- **`src/components/layout/`:** componentes de estructura de página (`AppHeader`, `AppSidebar`).
+- **`src/components/search/`:** Buscador Universal (`UniversalSearchModal`), montado una sola vez en `App.vue` y abierto vía `useSearchStore`.
+- **`src/components/cards/`:** componentes específicos del dominio de cartas y guía de precios.
+- **`src/components/<vista>/`:** secciones propias de una sola vista (ej. `home/` para `HomeView`); si se reutilizan en otra vista, mover a `cards/` o `base/`.
+- **`src/data/`:** datos mock temporales; serán reemplazados por llamadas a la API en la fase Backend. No agregar lógica de negocio acá.
+- **`src/types/index.ts`:** interfaces y tipos TypeScript compartidos.
+- **`src/composables/`:** lógica reactiva reutilizable (`use*.ts`).
+- **`public/cards/`:** imágenes estáticas de cartas, referenciadas desde raíz como `/cards/<archivo>.png`.
+- **Router y stores:** `src/router/` define las vistas (`src/views/`) y `src/stores/` el estado global Pinia; `src/App.vue` es el shell (nav, `RouterView`, Buscador Universal y toasts).
+
+## 2. Tooling
+
+- **Jira:** proyecto `CVC` en `https://facundodlf.atlassian.net` (tablero Kanban).
+- **GitHub:** organización `card-value-org` (`Card-Value-Collection`).
+- **Figma:** diseño maestro `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (páginas `01 · Design System`, `02 · Desktop App (1440px)`, `03 · Mobile App (390px)`, `04 · Tablet App (768px)`). Cada pantalla existe en **Light** y **Dark Gold** con prototipo clickeable. Procedimiento y nodos de referencia en `docs/RUNBOOKS.md` §6.
+- **Documentación externa:** consultar fuentes oficiales (`vuejs.org`, `vitejs.dev`, `v3.tailwindcss.com`, `typescriptlang.org`) o Context7 MCP cuando esté disponible en la sesión.
+
+## 3. Comandos del proyecto
+
+**Runtime:** Node.js `22.22.2` (fijado en `.nvmrc` y `package.json` → `engines`).
+
+```bash
+npm install        # instala dependencias del proyecto
+npm run dev        # levanta Vite dev server en http://localhost:5173
+npm run typecheck  # ejecuta vue-tsc --noEmit (chequeo estricto de tipos)
+npm run build      # ejecuta vue-tsc -b && vite build (compilación a dist/)
+npm run preview    # previsualiza el build de producción
+```
+
+Todavía no hay scripts de linter, formateador ni suite de tests configurados. Los comandos los ejecuta el humano (salvo que lo pida o apruebe explícitamente).
+
+## 4. Testing, Automation & CI/CD
+
+La calidad y verificación continua se estructuran en 4 capas automatizables desde CI/CD (GitHub Actions):
+
+- **Unit Tests (`Vitest` + `@vue/test-utils` en FE; runner equivalente en BE):** cobertura de stores Pinia, composables, formatters, utilidades, servicios, DTOs y componentes reutilizables.
+- **Test Cases por Acceptance Criteria (AC):** cada ticket deriva sus casos de prueba directamente de sus líneas `Given / When / Then` (incluyendo estados borde: vacío, error, permisos/Guest, validaciones).
+- **Integration & E2E / Smoke Automation (`Playwright`):** flujos críticos punta a punta (navegación, búsqueda, Mi Colección, Radar, Comparador, Auth) ejecutables de forma automática contra preview/staging.
+- **Pipeline CI/CD (GitHub Actions):** todo PR hacia `main` debe ejecutar de forma automática `typecheck`, `build`, validación de rama/título PR y, una vez configurado el runner, la suite automática de tests (`npm run test`) como gate obligatorio antes del merge.
+
+*(Estado: `npm run typecheck` y `npm run build` activos en CI; tickets `[TEST]` por fase: `CVC-46` Fase 1 FE, `CVC-48` Fase 2 BE, `CVC-49` Fase 3 Prod.)*
+
+## 5. Orquestación de Agentes y Memoria Viva
+
+Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (independiente de si el desarrollador usa **Gemini** o **Claude**):
+
+- **Orchestrator (`tier: reasoning`):** agente pensador principal. Planifica, valida contra ASDD (`ai-workflow/`), redacta órdenes precisas usando los runbooks probados, **supervisa el resultado del subagente, pide correcciones si algo no cumple y recién ahí aprueba y confirma al humano**. Tiene **libertad para crear o solicitar nuevos subagentes especializados y/o ajustar tiers** según la necesidad de la tarea, y ante dudas, bloqueos, incertidumbre o riesgo de alucinación **consulta al humano presentando opciones claras con una recomendación**.
+- **Subagentes Especialistas (`tier: fast`):** ejecutan tareas acotadas o repetitivas bajo orden explícita del Orchestrator (`jira-ops`, `github-pr-ops`, `qa-browser`, `repo-implementer`, **`security-guardian`**, o nuevos especialistas que el Orchestrator defina).
+- **`security-guardian` (Guardián de Seguridad y Ciberseguridad):** subagente dedicado exclusivamente a probar, auditar y asegurar la seguridad e integridad de toda la app, el código y el repositorio (vulnerabilidades/Dependabot, sanitización/XSS, secretos/`.env`, Auth/RBAC, CORS, headers, rate limiting, y **revisión/mantenimiento de las configuraciones de seguridad en GitHub** como CodeQL, Secret scanning y Private vulnerability reporting). Responde directamente al Orchestrator bajo las mismas reglas de supervisión.
+- **Portabilidad (Gemini / Claude):** los tiers (`reasoning` / `fast`) son agnósticos de proveedor. Cada entorno selecciona el mejor modelo pensador para `reasoning` y el subagente rápido disponible para `fast` (con fallback al agente principal si no hay subagentes o browser).
+- **Runbooks (`docs/RUNBOOKS.md`):** antes de tareas repetitivas (Jira, GitHub PRs, QA en `localhost`, Figma), consultarlos para no re-descubrir flujos. Si una tarea es nueva o incierta, probar y verificar primero y luego registrar el procedimiento validado.
+- **Memoria en tickets (`### Memory & Docs Update`):** incluir dentro de `## Notes & Obvs` de cada ticket nuevo qué documentación, runbook o regla debe actualizarse antes del merge.
+
+## 6. Convenciones de código (completas)
+
+- **Vue 3 Composition API:** `<script setup lang="ts">` en todos los SFCs; nunca Options API.
+- **Macros tipadas:** `defineProps<...>()`, `defineEmits<...>()` y `defineModel<...>()` con tipos de TypeScript.
+- **TypeScript estricto:** `strict`, `noUnusedLocals` y `noUnusedParameters` activos en `tsconfig.json`. Tipos compartidos en `src/types/index.ts`; no usar `any`.
+- **Estilos con tokens Tailwind y Dark Mode:** variables CSS (`--color-*` definidas en `01 · Design System` de Figma) mapeadas a tokens de `tailwind.config.js` para alternar **Light** (`#FFFFFF`, `#F6F3EC`, `#00004A`, `#8A0A0A`, `#0B0B0E`) y **Dark Gold Edition** (`#0B0B0E`, `#14161F`, `#F6F3EC`, `#C9A24D`, `#8A0A0A`, `#E04848` texto) sin duplicar componentes. Esquinas suaves según Figma (`rounded-lg` en controles, filas y badges; `rounded-2xl` en paneles y modales; `rounded-full` en píldoras), `cursor-pointer` en todo lo clickeable y subrayado al pasar sobre links (reglas globales en `src/style.css`), tipografías `Playfair Display` + `Plus Jakarta Sans` con `tabular-nums` en precios. No hardcodear colores hexadecimales en componentes.
+- **Idiomas (i18n):** Español por defecto + English + Français + Português + 日本語 + 中文 (lista en `src/i18n/locales.ts`; toda clave nueva se agrega en los 6 diccionarios). Nicho actual: **solo Fútbol (Soccer)**.
+- **Estado global:** **Pinia** para estado compartido (filtros, moneda, tema Light/Dark, idioma, colección), evitando estado suelto en módulos y cuidando reactividad y ciclo de vida.
+- **Responsive mobile-first:** base móvil y escalar con `md:` / `lg:`.
+- **Accesibilidad básica:** `alt` descriptivo en imágenes, `aria-label` en controles sin texto visible y etiquetas semánticas (`main`, `section`, `article`, `nav`).
+- **Modularización:** componentes pequeños y de una sola responsabilidad; antes de crear uno nuevo, verificar si `src/components/base/` ya lo resuelve.
+- **Comentarios mínimos:** regla #6 de [`ai-workflow/AGENTS.md`](../ai-workflow/AGENTS.md) (evitar comentarios obvios; solo contexto no deducible o cabecera de hasta 3 líneas en archivos nuevos).
+
+## 7. Commit & PR (completo)
+
+- **Idioma obligatorio:** commits y títulos de PR en **inglés** (el resto de la comunicación y tickets puede ir en español).
+- **Formato de commit:** `<type>(<scope>): <english lowercase description> CVC-<N>` (ej. `feat(cards): add category filter CVC-5`).
+- **Types permitidos:** `feat | fix | docs | style | refactor | test | chore | perf | ci | build | revert`.
+- **Nombre de rama:** `<feat|fix|docs|chore|refactor|style>/CVC-<N>-<slug-kebab>` saliendo siempre desde `main`.
+- **PR y merge:** título con el mismo formato de commit. Solo **Squash and merge** (1 ticket = 1 commit en `main`), con borrado automático de ramas.
+- **CI:** GitHub Actions valida `npm run typecheck`, `npm run build`, título del PR y nombre de rama.
+- **`main` protegida:** el ruleset `Protect main` exige PR + 1 aprobación, conversaciones resueltas y bloquea force-push y borrado. Los Owners (`Organization admin`) tienen bypass para PRs de mantenimiento/setup.
+- **Revisión:** el PM/TL hace `git pull` de la rama, revisa y prueba localmente, aprueba o comenta y ejecuta el merge.
+- **Descripción del PR:** completar `.github/pull_request_template.md` (ticket, resumen, capturas ante cambios visuales y checklist).
+
+## 8. Mantenimiento continuo de documentación y memoria
+
+- **`CHANGELOG.md`:** entradas por fecha (`## AAAA-MM-DD`) con secciones `Added` / `Changed` / `Fixed` / `Removed`, citando el ticket `CVC-<N>`.
+- **`README.md`:** estado actual del proyecto para humanos (qué es, stack, requisitos, instalación, cómo correrlo y estructura), sin duplicar `AGENTS.md`.
+- **Documentos vivos (`docs/PROJECT_PLAN.md`, `docs/RUNBOOKS.md`, `docs/AGENT_REFERENCE.md`, `AGENTS.md`):** mantenerlos al día ante cada cambio de arquitectura, decisión de producto, convención UI/UX o aprendizaje operativo.
+- **Confluence:** mantener actualizadas al cierre de hitos/PRs relevantes **`Business & Engineering - Knowledge Base`** (10 secciones base) y **`Plan Maestro · Fases, Bloques y Roadmap`**.
+- **Verificación obligatoria:** después de cada commit o PR, verificar que `CHANGELOG.md`, `README.md` y los documentos afectados reflejen el estado del repositorio; si no, editarlos en la misma rama/PR.

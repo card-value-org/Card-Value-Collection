@@ -32,6 +32,7 @@
 - Figma maestro actualizado y aprobado: páginas Desktop 1440, Mobile 390 y nueva `04 · Tablet App (768px)`, todas las pantallas en Light y Dark Gold, overlays y prototipo clickeable.
 
 ### Changed
+- `AGENTS.md` aligerado (de ≈5.700 a ≈2.600 tokens por turno): se conservan las reglas siempre activas y el detalle (layout completo, paleta, testing/CI, orquestación, commits/PR, mantenimiento de docs) pasa a `docs/AGENT_REFERENCE.md`, que se consulta solo cuando hace falta (CVC-53).
 - Mercado: toda la fila (y la tarjeta de la galería) es clickeable hacia la ficha; las cajas selladas ya no muestran "#" sin número (formateador `cardTitle`) (CVC-41).
 - El rango de precios de los filtros del Mercado y las etiquetas de costo/valor/target ya no dicen "USD": usan la moneda elegida (CVC-41).
 - Actualización de `AGENTS.md`, `docs/RUNBOOKS.md` y `docs/PROJECT_PLAN.md` formalizando la libertad del Orchestrator para crear/asignar subagentes y consultar con opciones al humano, el alcance de `security-guardian` sobre configuraciones de GitHub Security (`CodeQL`, `Dependabot`, `Secret scanning`, `Private vulnerability reporting`), y los tickets `[TEST]` por fase (`CVC-46`, `CVC-48`, `CVC-49`) (`CVC-47`).
