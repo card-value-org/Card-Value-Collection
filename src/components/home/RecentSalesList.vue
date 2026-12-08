@@ -38,11 +38,11 @@ const expanded = ref(true)
       </button>
     </header>
 
-    <ul :id="id" class="mt-3 flex-col gap-2 lg:!flex" :class="expanded ? 'flex' : 'hidden'">
+    <ul :id="id" class="mt-3 flex-col gap-2 lg:!flex short:mt-2 short:gap-1.5" :class="expanded ? 'flex' : 'hidden'">
       <li v-for="card in cards" :key="card.id">
         <RouterLink
           :to="{ name: 'card-detail', params: { id: card.id } }"
-          class="flex items-center gap-3 rounded-xl border border-line bg-canvas px-4 py-2.5 transition-colors hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:bg-subtle"
+          class="flex items-center gap-3 rounded-xl border border-line bg-canvas px-4 py-2.5 short:py-1.5 transition-colors hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:bg-subtle"
         >
           <span class="flex min-w-0 flex-1 flex-col">
             <span class="truncate text-sm font-semibold text-ink-heading">{{ cardTitle(card) }}</span>

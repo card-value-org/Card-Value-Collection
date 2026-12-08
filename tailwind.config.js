@@ -8,6 +8,11 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      // Escritorio con poca altura (ej. 1280×720 o 1366×768 con la barra del navegador): compacta Inicio para que entre sin scroll.
+      screens: {
+        short: { raw: '(min-width: 1024px) and (max-height: 820px)' },
+        tiny: { raw: '(min-width: 1024px) and (max-height: 640px)' },
+      },
       colors: {
         canvas: token('bg-canvas'),
         surface: token('bg-surface'),
