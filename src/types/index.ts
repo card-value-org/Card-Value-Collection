@@ -242,6 +242,17 @@ export interface PriceAlertEntry {
   isTriggered: boolean
 }
 
+/** Proveedores de acceso simulados en FE; en F2.B1 se conectan a OAuth / JWT reales. */
+export type AuthProvider = 'google' | 'microsoft' | 'email'
+
+export interface AuthUser {
+  name: string
+  email: string
+  provider: AuthProvider
+}
+
+export type AuthTab = 'login' | 'signup'
+
 export type DashboardWidget = 'alerts' | 'auctions' | 'watchlist' | 'collection'
 
 export type AuctionHouse = 'eBay' | 'Goldin' | 'CardHobby'
