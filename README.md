@@ -41,20 +41,21 @@ La aplicación queda disponible en `http://localhost:5173`.
 public/cards/           # Imágenes estáticas de cartas
 src/
 ├── components/
+│   ├── auth/           # Modal de Login / Registro (Google, Outlook, Email) y modo Invitado
 │   ├── base/           # Componentes UI genéricos reutilizables (dropdown, monto, marco de gráficos, carrusel)
 │   ├── cards/          # Componentes del catálogo y guía de precios
 │   ├── checklists/     # Progreso, filtros y filas de Sets & Checklists
 │   ├── collection/     # Resumen, tabs, galería/lista y formularios (fotos, lotes, masivo) de Mi Colección
 │   ├── compare/        # Buscador de piezas, columnas y gráficos del Comparador
 │   ├── home/           # Secciones de la pantalla de Inicio (hero, vitrina, ventas)
-│   ├── layout/         # Estructura general (nav de 2 niveles, menú lateral, preferencias, barra inferior móvil y ticker)
+│   ├── layout/         # Estructura general (nav de 2 niveles, menú lateral, preferencias, cuenta, barra inferior móvil y ticker)
 │   ├── radar/          # Dashboard del Radar: widgets de alertas, subastas, watchlist y colección
 │   └── search/         # Buscador Universal (modal global, Ctrl+K: texto, certificado y foto)
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr, pt, ja, zh)
 ├── router/             # Rutas de la aplicación
-├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, colección, checklists, radar, dashboard y toasts)
+├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, sesión, colección, checklists, radar, dashboard y toasts)
 ├── types/              # Interfaces y tipos TypeScript compartidos
 ├── views/              # Pantallas de la aplicación
 ├── App.vue             # Shell con RouterView
