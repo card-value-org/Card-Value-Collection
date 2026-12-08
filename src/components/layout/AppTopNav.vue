@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 import { Menu, Moon, Search, Sun } from 'lucide-vue-next'
 import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import BrandLogo from '@/components/base/BrandLogo.vue'
+import AccountMenu from '@/components/layout/AccountMenu.vue'
 import NavDrawer from '@/components/layout/NavDrawer.vue'
 import PreferencesMenu from '@/components/layout/PreferencesMenu.vue'
 import { useI18n } from '@/composables/useI18n'
@@ -80,6 +81,9 @@ const iconButton =
           <Sun v-if="theme === 'dark'" class="h-4 w-4 text-gold" aria-hidden="true" />
           <Moon v-else class="h-4 w-4" aria-hidden="true" />
         </button>
+
+        <span class="mx-1 hidden h-5 w-px bg-line lg:block" aria-hidden="true" />
+        <AccountMenu />
       </div>
     </div>
 

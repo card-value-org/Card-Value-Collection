@@ -4,6 +4,7 @@ import { catalogCardLabel } from '@/composables/useCollectionInputs'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
+import { useAuthStore } from '@/stores/useAuthStore'
 import { useRadarStore } from '@/stores/useRadarStore'
 import { useToastStore } from '@/stores/useToastStore'
 import BaseDropdown from '@/components/base/BaseDropdown.vue'
@@ -15,6 +16,7 @@ const emit = defineEmits<{ saved: [] }>()
 
 const { t } = useI18n()
 const radar = useRadarStore()
+const auth = useAuthStore()
 const toast = useToastStore()
 const { currency, toUsd } = useMoney()
 
@@ -36,11 +38,15 @@ function submit(): void {
     showError.value = true
     return
   }
-  const updating = hasAlert.value
-  radar.saveAlert(cardId.value, toUsd(price))
-  target.value = ''
-  toast.success(updating ? t('toast.alertUpdated') : t('toast.alertSaved'))
-  emit('saved')
+  const id = cardId.value
+  const usd = toUsd(price)
+  auth.requireAuth(() => {
+    const updating = radar.alerts.some((alert) => alert.cardId === id)
+    radar.saveAlert(id, usd)
+    target.value = ''
+    toast.success(updating ? t('toast.alertUpdated') : t('toast.alertSaved'))
+    emit('saved')
+  })
 }
 </script>
 

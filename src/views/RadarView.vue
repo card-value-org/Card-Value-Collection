@@ -13,8 +13,10 @@ import { useNow } from '@/composables/useCountdown'
 import { useI18n } from '@/composables/useI18n'
 import { cards } from '@/data/cards'
 import { activeAuctions } from '@/data/radar'
+import { useAuthStore } from '@/stores/useAuthStore'
 import { WIDGET_META, useDashboardStore } from '@/stores/useDashboardStore'
 import { useRadarStore } from '@/stores/useRadarStore'
+import type { DashboardWidget } from '@/types'
 
 const { t } = useI18n()
 const radar = useRadarStore()
@@ -22,6 +24,16 @@ const { entries } = storeToRefs(radar)
 const dashboard = useDashboardStore()
 const { widgets, available } = storeToRefs(dashboard)
 const now = useNow()
+// Invitado ve el dashboard demo; quitar widgets o alertas pide iniciar sesión.
+const auth = useAuthStore()
+
+function removeWidget(widget: DashboardWidget): void {
+  auth.requireAuth(() => dashboard.removeWidget(widget))
+}
+
+function removeAlert(id: string): void {
+  auth.requireAuth(() => radar.removeAlert(id))
+}
 
 const auctions = computed(() =>
   activeAuctions.flatMap((auction) => {
@@ -47,12 +59,12 @@ const auctions = computed(() =>
           <DashboardWidgetFrame
             v-if="widget === 'alerts'"
             :title="t(WIDGET_META.alerts.titleKey)"
-            @remove="dashboard.removeWidget('alerts')"
+            @remove="removeWidget('alerts')"
           >
             <RadarAlertForm />
             <ul v-if="entries.length > 0" class="flex flex-col gap-2">
               <li v-for="entry in entries" :key="entry.alert.id">
-                <RadarAlertRow :entry="entry" @remove="radar.removeAlert" />
+                <RadarAlertRow :entry="entry" @remove="removeAlert" />
               </li>
             </ul>
             <BaseEmptyState v-else :message="t('radar.noAlerts')" />
@@ -61,7 +73,7 @@ const auctions = computed(() =>
           <DashboardWidgetFrame
             v-else-if="widget === 'auctions'"
             :title="t(WIDGET_META.auctions.titleKey)"
-            @remove="dashboard.removeWidget('auctions')"
+            @remove="removeWidget('auctions')"
           >
             <ul class="flex flex-col gap-2">
               <li v-for="{ auction, card } in auctions" :key="auction.id">
@@ -74,7 +86,7 @@ const auctions = computed(() =>
             v-else-if="widget === 'watchlist'"
             accent
             :title="t(WIDGET_META.watchlist.titleKey)"
-            @remove="dashboard.removeWidget('watchlist')"
+            @remove="removeWidget('watchlist')"
           >
             <RadarWatchlistWidget />
           </DashboardWidgetFrame>
@@ -82,7 +94,7 @@ const auctions = computed(() =>
           <DashboardWidgetFrame
             v-else
             :title="t(WIDGET_META.collection.titleKey)"
-            @remove="dashboard.removeWidget('collection')"
+            @remove="removeWidget('collection')"
           >
             <RadarCollectionWidget />
           </DashboardWidgetFrame>

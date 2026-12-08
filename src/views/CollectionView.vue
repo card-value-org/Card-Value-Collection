@@ -14,6 +14,7 @@ import CollectionKpis from '@/components/collection/CollectionKpis.vue'
 import CollectionTabs from '@/components/collection/CollectionTabs.vue'
 import { cardTitle } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { useAuthStore } from '@/stores/useAuthStore'
 import { useCollectionStore } from '@/stores/useCollectionStore'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
 import { useToastStore } from '@/stores/useToastStore'
@@ -22,6 +23,8 @@ import type { CollectionEntry, CollectionItem } from '@/types'
 const { t } = useI18n()
 const collection = useCollectionStore()
 const toast = useToastStore()
+// Invitado ve la colección demo; agregar, editar o borrar pide iniciar sesión.
+const auth = useAuthStore()
 const { entries, visibleEntries, tab } = storeToRefs(collection)
 const { collectionLayout } = storeToRefs(usePreferencesStore())
 
@@ -55,16 +58,23 @@ function toggleAll(): void {
 }
 
 function openAddDialog(): void {
-  itemModal.value?.openNew()
+  auth.requireAuth(() => itemModal.value?.openNew())
 }
 
 function openEditDialog(item: CollectionItem): void {
-  itemModal.value?.openEdit(item)
+  auth.requireAuth(() => itemModal.value?.openEdit(item))
+}
+
+function openBulkEdit(): void {
+  const targets = selectedEntries.value
+  auth.requireAuth(() => bulkModal.value?.open(targets))
 }
 
 function askDelete(targets: CollectionEntry[]): void {
-  pendingDelete.value = targets
-  deleteDialog.value?.open()
+  auth.requireAuth(() => {
+    pendingDelete.value = targets
+    deleteDialog.value?.open()
+  })
 }
 
 function confirmDelete(): void {
@@ -125,7 +135,7 @@ const deleteMessage = computed(() => {
             <template v-if="selectedCount > 0">
               <span class="text-xs text-ink-muted" aria-live="polite">{{ selectedCount }} {{ t('collection.selectedCount') }}</span>
               <div class="flex flex-wrap gap-2 md:ml-auto">
-                <BaseButton variant="secondary" size="sm" @click="bulkModal?.open(selectedEntries)">
+                <BaseButton variant="secondary" size="sm" @click="openBulkEdit">
                   <Pencil class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
                   {{ t('collection.edit') }} ({{ selectedCount }})
                 </BaseButton>

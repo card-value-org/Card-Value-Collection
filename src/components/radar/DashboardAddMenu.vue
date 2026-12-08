@@ -3,6 +3,7 @@ import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { Plus } from 'lucide-vue-next'
 import { useI18n } from '@/composables/useI18n'
+import { useAuthStore } from '@/stores/useAuthStore'
 import { WIDGET_META, useDashboardStore } from '@/stores/useDashboardStore'
 import type { DashboardWidget } from '@/types'
 
@@ -10,6 +11,7 @@ import type { DashboardWidget } from '@/types'
 withDefaults(defineProps<{ variant?: 'button' | 'tile' }>(), { variant: 'button' })
 const { t } = useI18n()
 const dashboard = useDashboardStore()
+const auth = useAuthStore()
 const { available } = storeToRefs(dashboard)
 
 const open = ref(false)
@@ -38,8 +40,8 @@ function close(): void {
 }
 
 function add(widget: DashboardWidget): void {
-  dashboard.addWidget(widget)
   close()
+  auth.requireAuth(() => dashboard.addWidget(widget))
 }
 </script>
 

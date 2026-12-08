@@ -3,6 +3,9 @@
 ## 2026-12-08
 
 ### Added
+- **Login y Registro** en un modal (`AuthModal`): corona y "Card Value Collection" arriba, pestañas Ingresar / Crear cuenta, Google, Outlook y Email + contraseña (validación de email y mínimo 8 caracteres) y "Continuar como Invitado". El acceso es simulado en FE, sin guardar la contraseña, y queda listo para conectar OAuth / JWT en F2.B1 (CVC-43).
+- **Modo Invitado** por defecto (`useAuthStore`): se navega todo sin cuenta y se ve la colección y el dashboard de ejemplo; agregar, editar o borrar en Mi Colección, crear o borrar alertas del Radar y agregar o quitar widgets abre el aviso de inicio de sesión y, al ingresar, la acción continúa sola (`requireAuth`). La sesión se guarda en localStorage (CVC-43).
+- Header: botón **"Ingresar"** (solo ícono en móvil) y, con sesión, avatar con iniciales y menú con nombre, email y "Cerrar sesión"; toasts al iniciar y cerrar sesión (`AccountMenu`) (CVC-43).
 - **6 monedas** (USD, EUR, ARS, BRL, JPY, CNY) con tasas mock (`src/data/exchangeRates.ts`) y composable `useMoney`: todos los precios se guardan en USD y se muestran en la moneda elegida (JPY sin decimales); los montos de los formularios se escriben en la moneda elegida (CVC-41).
 - **6 idiomas**: se suman Português (`pt`), 日本語 (`ja`) y 中文 (`zh`) a ES/EN/FR; la lista vive en `src/i18n/locales.ts` (CVC-41).
 - **Toasts globales** arriba a la derecha (máx. 3s) con `useToastStore` y `BaseToastContainer`, y tokens de estado `success` / `warning` / `error` / `info` en Light y Dark (CVC-41).
