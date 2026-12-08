@@ -20,6 +20,10 @@ export const pt: Messages = {
     cancel: 'Cancelar',
     retry: 'Tentar de novo',
     searchPhoto: 'Buscar · Foto',
+    previous: 'Anterior',
+    next: 'Próximo',
+    pin: 'Fixar abaixo',
+    unpin: 'Desafixar',
   },
   topNav: {
     mainNav: 'Navegação principal',
@@ -132,6 +136,7 @@ export const pt: Messages = {
     boxChecklistHint: 'Cartas que podem sair nesta caixa',
     boxCards: 'Cartas do set',
     viewChecklist: 'Ver checklist completa',
+    panels: 'Painéis da carta',
   },
   market: {
     overline: 'Catálogo de futebol · Mercado multifonte',

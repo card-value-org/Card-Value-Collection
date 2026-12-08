@@ -28,7 +28,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <section class="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5">
+  <section class="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
     <header>
       <h2 class="font-display text-lg font-bold text-ink-heading">{{ t('cardDetail.gradeReport') }}</h2>
       <p class="mt-1 text-xs text-ink-muted">{{ t('cardDetail.gradeReportNote') }}</p>

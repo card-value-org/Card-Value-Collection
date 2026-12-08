@@ -26,7 +26,7 @@ const preview = computed(() => set.value?.cards.slice(0, PREVIEW_SIZE) ?? [])
 </script>
 
 <template>
-  <section v-if="set" aria-labelledby="box-checklist-title" class="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5">
+  <section v-if="set" aria-labelledby="box-checklist-title" class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5">
     <header class="flex flex-col gap-1">
       <h2 id="box-checklist-title" class="font-display text-xl font-bold text-ink-heading">{{ t('cardDetail.boxChecklist') }}</h2>
       <p class="text-sm text-ink-muted">{{ t('cardDetail.boxChecklistHint') }} · {{ set.brand }} {{ set.name }}</p>

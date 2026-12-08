@@ -20,6 +20,10 @@ export const en: Messages = {
     cancel: 'Cancel',
     retry: 'Retry',
     searchPhoto: 'Search · Photo',
+    previous: 'Previous',
+    next: 'Next',
+    pin: 'Pin below',
+    unpin: 'Unpin',
   },
   topNav: {
     mainNav: 'Main navigation',
@@ -132,6 +136,7 @@ export const en: Messages = {
     boxChecklistHint: 'Cards you can pull from this box',
     boxCards: 'Cards in set',
     viewChecklist: 'View full checklist',
+    panels: 'Card panels',
   },
   market: {
     overline: 'Soccer catalog · Multi-source market',

@@ -276,6 +276,11 @@ export interface ChecklistSet {
 }
 
 /** Marca de un eje de gráfico: `percent` desde arriba (eje Y) o desde la izquierda (eje X). */
+export interface CarouselPanel {
+  id: string
+  title: string
+}
+
 export interface ChartTick {
   label: string
   percent: number

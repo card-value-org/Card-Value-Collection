@@ -20,6 +20,10 @@ export const ja: Messages = {
     cancel: 'キャンセル',
     retry: '再試行',
     searchPhoto: '検索 · 写真',
+    previous: '前へ',
+    next: '次へ',
+    pin: '下に固定',
+    unpin: '固定を解除',
   },
   topNav: {
     mainNav: 'メインナビゲーション',
@@ -132,6 +136,7 @@ export const ja: Messages = {
     boxChecklistHint: 'このボックスから出る可能性のあるカード',
     boxCards: 'セットのカード',
     viewChecklist: 'チェックリストをすべて見る',
+    panels: 'カードのパネル',
   },
   market: {
     overline: 'サッカーカタログ · マルチソースマーケット',

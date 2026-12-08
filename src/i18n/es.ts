@@ -19,6 +19,10 @@ export const es = {
     cancel: 'Cancelar',
     retry: 'Reintentar',
     searchPhoto: 'Buscar · Foto',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    pin: 'Fijar abajo',
+    unpin: 'Quitar fijado',
   },
   topNav: {
     mainNav: 'Navegación principal',
@@ -131,6 +135,7 @@ export const es = {
     boxChecklistHint: 'Cartas que pueden salir en esta caja',
     boxCards: 'Cartas del set',
     viewChecklist: 'Ver checklist completa',
+    panels: 'Paneles de la carta',
   },
   market: {
     overline: 'Catálogo de fútbol · Mercado multi-fuente',

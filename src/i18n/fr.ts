@@ -20,6 +20,10 @@ export const fr: Messages = {
     cancel: 'Annuler',
     retry: 'Réessayer',
     searchPhoto: 'Rechercher · Photo',
+    previous: 'Précédent',
+    next: 'Suivant',
+    pin: 'Épingler en bas',
+    unpin: 'Désépingler',
   },
   topNav: {
     mainNav: 'Navigation principale',
@@ -132,6 +136,7 @@ export const fr: Messages = {
     boxChecklistHint: 'Cartes qu’on peut trouver dans cette boîte',
     boxCards: 'Cartes du set',
     viewChecklist: 'Voir la checklist complète',
+    panels: 'Panneaux de la carte',
   },
   market: {
     overline: 'Catalogue football · Marché multi-source',

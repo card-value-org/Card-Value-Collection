@@ -20,6 +20,10 @@ export const zh: Messages = {
     cancel: '取消',
     retry: '重试',
     searchPhoto: '搜索 · 照片',
+    previous: '上一个',
+    next: '下一个',
+    pin: '固定到下方',
+    unpin: '取消固定',
   },
   topNav: {
     mainNav: '主导航',
@@ -132,6 +136,7 @@ export const zh: Messages = {
     boxChecklistHint: '这盒可能开出的卡片',
     boxCards: '系列卡片数',
     viewChecklist: '查看完整清单',
+    panels: '卡片面板',
   },
   market: {
     overline: '足球目录 · 多来源市场',

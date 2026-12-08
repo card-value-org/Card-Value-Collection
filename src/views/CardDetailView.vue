@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { ArrowLeft, Plus, Radar } from 'lucide-vue-next'
 import BaseButton from '@/components/base/BaseButton.vue'
+import BasePanelCarousel from '@/components/base/BasePanelCarousel.vue'
 import BaseEmptyState from '@/components/base/BaseEmptyState.vue'
 import CardBoxChecklist from '@/components/cards/CardBoxChecklist.vue'
 import CardGradeReport from '@/components/cards/CardGradeReport.vue'
@@ -14,6 +15,7 @@ import { formatChange, formatGrade, formatPopulation } from '@/composables/useFo
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import { cards } from '@/data/cards'
+import type { CarouselPanel } from '@/types'
 
 const props = defineProps<{ id: string }>()
 const { t } = useI18n()
@@ -44,6 +46,17 @@ const kpis = computed(() => {
   ]
 })
 
+// Solo entran al carrusel los paneles con datos para esta carta.
+const panels = computed<CarouselPanel[]>(() => {
+  if (!card.value) return []
+  return [
+    { id: 'chart', title: t('cardDetail.chartTitle') },
+    { id: 'sales', title: t('cardDetail.recentSales') },
+    ...(card.value.gradeReport?.length ? [{ id: 'grades', title: t('cardDetail.gradeReport') }] : []),
+    ...(card.value.checklistSetId ? [{ id: 'checklist', title: t('cardDetail.boxChecklist') }] : []),
+  ]
+})
+
 const itemModal = ref<InstanceType<typeof CollectionItemModal> | null>(null)
 const showRadarForm = ref(false)
 
@@ -67,7 +80,7 @@ function addToCollection(): void {
       </RouterLink>
 
       <div v-if="card" class="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <aside class="flex flex-col gap-4 self-start rounded-lg border border-line bg-subtle p-6">
+        <aside class="flex flex-col gap-4 self-start rounded-2xl border border-line bg-subtle p-6">
           <CardImageViewer :key="card.id" :card="card" />
           <div class="flex flex-col gap-2">
             <BaseButton variant="primary" size="sm" block @click="addToCollection">
@@ -110,10 +123,16 @@ function addToCollection(): void {
             </div>
           </dl>
 
-          <CardBoxChecklist v-if="card.checklistSetId" :set-id="card.checklistSetId" />
-          <PriceHistoryChart :key="card.id" :card="card" />
-          <CardRecentSales :card="card" />
-          <CardGradeReport v-if="card.gradeReport?.length" :entries="card.gradeReport" :current-grade="card.grade" />
+          <BasePanelCarousel :panels="panels" :label="t('cardDetail.panels')">
+            <template #chart><PriceHistoryChart :key="card.id" :card="card" /></template>
+            <template #sales><CardRecentSales :card="card" /></template>
+            <template #grades>
+              <CardGradeReport v-if="card.gradeReport?.length" :entries="card.gradeReport" :current-grade="card.grade" />
+            </template>
+            <template #checklist>
+              <CardBoxChecklist v-if="card.checklistSetId" :set-id="card.checklistSetId" />
+            </template>
+          </BasePanelCarousel>
         </article>
       </div>
 
