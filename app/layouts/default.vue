@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useHead } from '#app'
 import { watch } from 'vue'
 import AuthModal from '@/components/auth/AuthModal.vue'
 import BaseToastContainer from '@/components/base/BaseToastContainer.vue'
@@ -12,17 +13,23 @@ import { usePreferencesStore } from '@/stores/usePreferencesStore'
 const preferences = usePreferencesStore()
 useSearchShortcut()
 
-watch(
-  () => preferences.theme,
-  (theme) => document.documentElement.classList.toggle('dark', theme === 'dark'),
-  { immediate: true },
-)
+// Tema e idioma en <html> vía useHead: el servidor ya los pinta en el HTML (sin tocar `document`).
+useHead({
+  htmlAttrs: {
+    class: () => (preferences.theme === 'dark' ? 'dark' : ''),
+    lang: () => preferences.locale,
+  },
+})
 
-watch(
-  () => preferences.locale,
-  (locale) => (document.documentElement.lang = locale),
-  { immediate: true },
-)
+// useHead actualiza el DOM después del primer pintado; en el navegador se aplica también al instante
+// para que el modo SPA no muestre un destello del tema claro.
+if (import.meta.client) {
+  watch(
+    () => preferences.theme,
+    (theme) => document.documentElement.classList.toggle('dark', theme === 'dark'),
+    { immediate: true },
+  )
+}
 </script>
 
 <template>
