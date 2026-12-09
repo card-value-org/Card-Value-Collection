@@ -20,6 +20,8 @@ import { usePreferencesStore } from '@/stores/usePreferencesStore'
 import { useToastStore } from '@/stores/useToastStore'
 import type { CollectionEntry, CollectionItem } from '@/types'
 
+definePageMeta({ name: 'collection', titleKey: 'nav.collection' })
+
 const { t } = useI18n()
 const collection = useCollectionStore()
 const toast = useToastStore()

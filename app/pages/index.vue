@@ -6,6 +6,8 @@ import { cards } from '@/data/cards'
 import { featuredCardId, recentSaleCardIds } from '@/data/home'
 import type { TradingCard } from '@/types'
 
+definePageMeta({ name: 'home' })
+
 function findCard(id: string): TradingCard {
   const card = cards.find((item) => item.id === id)
   if (!card) throw new Error(`Mock card not found: ${id}`)
