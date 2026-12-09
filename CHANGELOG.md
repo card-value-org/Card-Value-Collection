@@ -3,6 +3,9 @@
 ## 2026-12-09
 
 ### Added
+- **Tests de la migración a Nuxt** (CVC-73):
+  - `e2e/migration.spec.ts`: páginas públicas en los 6 idiomas sin errores de consola ni de hidratación (también con sesión, marcas y cookies guardadas), privadas en modo SPA con `noindex` en cada idioma, Mercado traducido desde el servidor con links en su idioma, sin scroll horizontal en ninguna página ni idioma, e /Inicio en 1440×760 sin scrollbar vertical en Light y Dark.
+  - Unit tests de `usePreferenceCookie` y de las reglas de rutas privadas.
 - **SSR por ruta y SEO base** (CVC-72):
   - Las páginas públicas (`/`, `/mercado`, `/checklists`, `/cards/...`) llegan con el contenido en el HTML (SSR). Las privadas (`/coleccion`, `/radar`, `/comparar`, en los 6 idiomas) siguen en modo SPA y llevan `noindex`.
   - Cada página tiene título (`<página> · KINGS CARDSAPP`), descripción, Open Graph y Twitter en su idioma (`usePageSeo`).
@@ -20,6 +23,7 @@
 - `.env.example` con `NUXT_PUBLIC_I18N_BASE_URL` (URL pública para los `hreflang`) (CVC-71).
 
 ### Changed
+- Las rutas privadas y sus reglas por idioma pasan de `nuxt.config.ts` a `app/utils/routeRules.ts` (`PRIVATE_PATHS`), para poder probarlas (CVC-73).
 - **Node `22.22.3`** (antes `22.22.2`): lo piden `@nuxtjs/sitemap` 9 y `@nuxtjs/robots` 7. Actualizar con `nvm install 22.22.3` y `nvm use 22.22.3` (CVC-72).
 - El set y el filtro elegidos en Checklists se guardan en cookies (antes en localStorage), así el servidor ya los pinta; cada navegador vuelve una vez al set por defecto. Las marcas "La tengo" siguen en localStorage y se aplican al terminar la hidratación (CVC-72).
 - Los E2E esperan a que termine la hidratación antes de interactuar (`e2e/fixtures.ts`) (CVC-72).

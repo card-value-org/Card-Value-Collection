@@ -1,4 +1,5 @@
 import { cards } from './app/data/cards'
+import { privateRouteRules } from './app/utils/routeRules'
 
 const locales = [
   { code: 'es', language: 'es-ES', name: 'Español', file: 'es.ts' },
@@ -9,13 +10,6 @@ const locales = [
   { code: 'zh', language: 'zh-CN', name: '中文', file: 'zh.ts' },
 ]
 const defaultLocale = 'es'
-
-// Rutas privadas (datos del usuario): sin SSR (modo SPA) y con noindex, en los 6 idiomas (/coleccion, /en/coleccion…).
-const privatePaths = ['/coleccion', '/radar', '/comparar']
-const localePrefixes = locales.map(({ code }) => (code === defaultLocale ? '' : `/${code}`))
-const privateRouteRules = Object.fromEntries(
-  localePrefixes.flatMap((prefix) => privatePaths.map((path) => [`${prefix}${path}`, { ssr: false, robots: false }])),
-)
 
 // SSR por ruta (CVC-72): las páginas públicas llegan con el contenido en el HTML; las privadas funcionan como SPA.
 export default defineNuxtConfig({
@@ -49,7 +43,11 @@ export default defineNuxtConfig({
   site: { url: 'http://localhost:5173', name: 'KINGS CARDSAPP' },
 
   // Cuando haya API, las públicas pueden cachearse por ruta, ej. '/cards/**': { swr: 3600 } (HTML regenerado cada hora).
-  routeRules: privateRouteRules,
+  // Rutas privadas (app/utils/routeRules.ts): modo SPA y noindex en los 6 idiomas (/coleccion, /en/coleccion…).
+  routeRules: privateRouteRules(
+    locales.map(({ code }) => code),
+    defaultLocale,
+  ),
 
   // Un solo /sitemap.xml con cada página pública en los 6 idiomas (hreflang); las privadas quedan fuera por el noindex.
   sitemap: {
