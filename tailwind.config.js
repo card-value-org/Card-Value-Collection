@@ -4,7 +4,7 @@ const token = (name) =>
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{vue,ts}'],
+  content: ['./app/**/*.{vue,ts}'],
   darkMode: 'class',
   theme: {
     extend: {

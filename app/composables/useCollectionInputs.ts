@@ -44,7 +44,7 @@ export function splitLot(totalUsd: number, weights: number[]): number[] {
   const cents = ratios.map((ratio) => Math.floor(totalCents * ratio))
   let remainder = totalCents - cents.reduce((acc, value) => acc + value, 0)
   for (let index = 0; remainder > 0; index = (index + 1) % cents.length) {
-    cents[index] += 1
+    cents[index] = (cents[index] ?? 0) + 1
     remainder -= 1
   }
   return cents.map((value) => value / 100)

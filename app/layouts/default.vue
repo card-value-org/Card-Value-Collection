@@ -30,7 +30,7 @@ watch(
   <MarketPulseTicker />
   <!-- En móvil se deja lugar abajo para que la barra fija no tape el final del contenido. -->
   <div class="pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-    <RouterView />
+    <slot />
   </div>
   <MobileTabBar />
   <UniversalSearchModal />

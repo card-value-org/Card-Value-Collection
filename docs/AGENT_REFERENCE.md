@@ -6,24 +6,26 @@ Detalle que **no** se carga en cada turno. `AGENTS.md` tiene las reglas cortas y
 
 ## 1. Project Layout (completo)
 
-- **Alias `@/`:** mapea a `src/` (definido en `vite.config.ts` y `tsconfig.json`). Usar siempre `@/`, nunca imports relativos con `../`.
-- **`src/components/base/`:** componentes de UI genéricos y reutilizables sin lógica de negocio (prefijo `Base*`).
-- **`src/components/layout/`:** componentes de estructura de página (`AppHeader`, `AppSidebar`).
-- **`src/components/search/`:** Buscador Universal (`UniversalSearchModal`), montado una sola vez en `App.vue` y abierto vía `useSearchStore`.
-- **`src/components/cards/`:** componentes específicos del dominio de cartas y guía de precios.
-- **`src/components/<vista>/`:** secciones propias de una sola vista (ej. `home/` para `HomeView`); si se reutilizan en otra vista, mover a `cards/` o `base/`.
-- **`src/data/`:** datos mock temporales; serán reemplazados por llamadas a la API en la fase Backend. No agregar lógica de negocio acá.
-- **`src/types/index.ts`:** interfaces y tipos TypeScript compartidos.
-- **`src/composables/`:** lógica reactiva reutilizable (`use*.ts`).
+- **Alias `@/`:** mapea a `app/` (lo provee Nuxt; `vitest.config.ts` lo replica para los unit tests). Usar siempre `@/`, nunca imports relativos con `../`.
+- **`app/components/base/`:** componentes de UI genéricos y reutilizables sin lógica de negocio (prefijo `Base*`).
+- **`app/components/layout/`:** componentes de estructura de página (`AppHeader`, `AppSidebar`).
+- **`app/components/search/`:** Buscador Universal (`UniversalSearchModal`), montado una sola vez en `app/layouts/default.vue` y abierto vía `useSearchStore`.
+- **`app/components/cards/`:** componentes específicos del dominio de cartas y guía de precios.
+- **`app/components/<vista>/`:** secciones propias de una sola vista (ej. `home/` para la página `index.vue`); si se reutilizan en otra vista, mover a `cards/` o `base/`.
+- **`app/data/`:** datos mock temporales; serán reemplazados por llamadas a la API en la fase Backend. No agregar lógica de negocio acá.
+- **`app/types/index.ts`:** interfaces y tipos TypeScript compartidos.
+- **`app/composables/`:** lógica reactiva reutilizable (`use*.ts`).
 - **`public/cards/`:** imágenes estáticas de cartas, referenciadas desde raíz como `/cards/<archivo>.png`.
-- **Router y stores:** `src/router/` define las vistas (`src/views/`) y `src/stores/` el estado global Pinia; `src/App.vue` es el shell (nav, `RouterView`, Buscador Universal y toasts).
+- **Páginas y rutas (Nuxt):** cada archivo de `app/pages/` es una ruta (`index.vue` → `/`, `mercado.vue`, `coleccion.vue`, `checklists.vue`, `radar.vue`, `comparar.vue`, `cards/[id].vue`). Cada página declara en `definePageMeta` su `name` (los `RouterLink` usan esos nombres: `home`, `market`, `card-detail`, etc.) y su `titleKey`. `app/router.options.ts` define el scroll al navegar.
+- **Shell y stores:** `app/app.vue` monta `<NuxtLayout><NuxtPage /></NuxtLayout>`; `app/layouts/default.vue` es el shell (nav, Buscador Universal, login y toasts) y `app/stores/` el estado global Pinia (`@pinia/nuxt`).
+- **Config:** `nuxt.config.ts` (`srcDir: app/`, `ssr: false` hasta `CVC-72`, `head`, módulos Tailwind y Pinia, puerto 5173). Los componentes se importan explícitamente con `@/` (registro automático desactivado).
 
 ## 2. Tooling
 
 - **Jira:** proyecto `CVC` en `https://facundodlf.atlassian.net` (tablero Kanban).
 - **GitHub:** organización `card-value-org` (`Card-Value-Collection`).
 - **Figma:** diseño maestro `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (páginas `01 · Design System`, `02 · Desktop App (1440px)`, `03 · Mobile App (390px)`, `04 · Tablet App (768px)`). Cada pantalla existe en **Light** y **Dark Gold** con prototipo clickeable. Procedimiento y nodos de referencia en `docs/RUNBOOKS.md` §6.
-- **Documentación externa:** consultar fuentes oficiales (`vuejs.org`, `vitejs.dev`, `v3.tailwindcss.com`, `typescriptlang.org`) o Context7 MCP cuando esté disponible en la sesión.
+- **Documentación externa:** consultar fuentes oficiales (`nuxt.com`, `vuejs.org`, `vitejs.dev`, `v3.tailwindcss.com`, `typescriptlang.org`) o Context7 MCP cuando esté disponible en la sesión.
 
 ## 3. Comandos del proyecto
 
@@ -31,12 +33,12 @@ Detalle que **no** se carga en cada turno. `AGENTS.md` tiene las reglas cortas y
 
 ```bash
 npm install        # instala dependencias del proyecto
-npm run dev        # levanta Vite dev server en http://localhost:5173
-npm run typecheck  # ejecuta vue-tsc --noEmit (chequeo estricto de tipos)
+npm run dev        # levanta Nuxt (nuxt dev) en http://localhost:5173
+npm run typecheck  # ejecuta nuxt typecheck (vue-tsc con la config estricta de Nuxt)
 npm run test       # unit tests con Vitest (una corrida); test:watch en modo watch
 npm run test:e2e   # E2E con Playwright contra el build (desktop 1440 + mobile 390); la primera vez: npm run test:e2e:install
-npm run build      # ejecuta vue-tsc -b && vite build (compilación a dist/)
-npm run preview    # previsualiza el build de producción
+npm run build      # ejecuta nuxt build (genera .output/)
+npm run preview    # previsualiza el build de producción (nuxt preview)
 ```
 
 Todavía no hay scripts de linter ni formateador. Los comandos los ejecuta el humano (salvo que lo pida o apruebe explícitamente).
@@ -50,7 +52,7 @@ La calidad y verificación continua se estructuran en 4 capas automatizables des
 - **Integration & E2E / Smoke Automation (`Playwright`):** flujos críticos punta a punta (navegación, búsqueda, Mi Colección, Radar, Comparador, Auth) ejecutables de forma automática contra preview/staging.
 - **Pipeline CI/CD (GitHub Actions):** todo PR hacia `main` debe ejecutar de forma automática `typecheck`, `build`, validación de rama/título PR y, una vez configurado el runner, la suite automática de tests (`npm run test`) como gate obligatorio antes del merge.
 
-*(Estado: en CI ya corren `typecheck`, los unit tests (`npm run test`), `build` y el job `E2E (Playwright)` (`npm run test:e2e`), desde `CVC-46`. Los unit tests van en `src/**/*.spec.ts`, al lado del código que prueban, con el setup común en `src/test/setup.ts`. Los E2E van en `e2e/*.spec.ts` y buscan por rol y texto visible en español. Toda funcionalidad nueva suma sus tests en el mismo PR. Pendientes `CVC-48` (Fase 2 BE) y `CVC-49` (Fase 3 Prod), ambos en Backlog.)*
+*(Estado: en CI ya corren `typecheck`, los unit tests (`npm run test`), `build` y el job `E2E (Playwright)` (`npm run test:e2e`), desde `CVC-46`. Los unit tests van en `app/**/*.spec.ts`, al lado del código que prueban, con el setup común en `app/test/setup.ts`. Los E2E van en `e2e/*.spec.ts` y buscan por rol y texto visible en español. Toda funcionalidad nueva suma sus tests en el mismo PR. Pendientes `CVC-48` (Fase 2 BE) y `CVC-49` (Fase 3 Prod), ambos en Backlog.)*
 
 ## 5. Orquestación de Agentes y Memoria Viva
 
@@ -67,13 +69,13 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 
 - **Vue 3 Composition API:** `<script setup lang="ts">` en todos los SFCs; nunca Options API.
 - **Macros tipadas:** `defineProps<...>()`, `defineEmits<...>()` y `defineModel<...>()` con tipos de TypeScript.
-- **TypeScript estricto:** `strict`, `noUnusedLocals` y `noUnusedParameters` activos en `tsconfig.json`. Tipos compartidos en `src/types/index.ts`; no usar `any`.
-- **Estilos con tokens Tailwind y Dark Mode:** variables CSS (`--color-*` definidas en `01 · Design System` de Figma) mapeadas a tokens de `tailwind.config.js` para alternar **Light** (`#FFFFFF`, `#F6F3EC`, `#00004A`, `#8A0A0A`, `#0B0B0E`) y **Dark Gold Edition** (`#0B0B0E`, `#14161F`, `#F6F3EC`, `#C9A24D`, `#8A0A0A`, `#E04848` texto) sin duplicar componentes. Esquinas suaves según Figma (`rounded-lg` en controles, filas y badges; `rounded-2xl` en paneles y modales; `rounded-full` en píldoras), `cursor-pointer` en todo lo clickeable y subrayado al pasar sobre links (reglas globales en `src/style.css`), tipografías `Playfair Display` + `Plus Jakarta Sans` con `tabular-nums` en precios. No hardcodear colores hexadecimales en componentes.
-- **Idiomas (i18n):** Español por defecto + English + Français + Português + 日本語 + 中文 (lista en `src/i18n/locales.ts`; toda clave nueva se agrega en los 6 diccionarios). Nicho actual: **solo Fútbol (Soccer)**.
+- **TypeScript estricto:** `strict`, `noUnusedLocals` y `noUnusedParameters` activos en `tsconfig.json`. Tipos compartidos en `app/types/index.ts`; no usar `any`.
+- **Estilos con tokens Tailwind y Dark Mode:** variables CSS (`--color-*` definidas en `01 · Design System` de Figma) mapeadas a tokens de `tailwind.config.js` para alternar **Light** (`#FFFFFF`, `#F6F3EC`, `#00004A`, `#8A0A0A`, `#0B0B0E`) y **Dark Gold Edition** (`#0B0B0E`, `#14161F`, `#F6F3EC`, `#C9A24D`, `#8A0A0A`, `#E04848` texto) sin duplicar componentes. Esquinas suaves según Figma (`rounded-lg` en controles, filas y badges; `rounded-2xl` en paneles y modales; `rounded-full` en píldoras), `cursor-pointer` en todo lo clickeable y subrayado al pasar sobre links (reglas globales en `app/style.css`), tipografías `Playfair Display` + `Plus Jakarta Sans` con `tabular-nums` en precios. No hardcodear colores hexadecimales en componentes.
+- **Idiomas (i18n):** Español por defecto + English + Français + Português + 日本語 + 中文 (lista en `app/i18n/locales.ts`; toda clave nueva se agrega en los 6 diccionarios). Nicho actual: **solo Fútbol (Soccer)**.
 - **Estado global:** **Pinia** para estado compartido (filtros, moneda, tema Light/Dark, idioma, colección), evitando estado suelto en módulos y cuidando reactividad y ciclo de vida.
 - **Responsive mobile-first:** base móvil y escalar con `md:` / `lg:`.
 - **Accesibilidad básica:** `alt` descriptivo en imágenes, `aria-label` en controles sin texto visible y etiquetas semánticas (`main`, `section`, `article`, `nav`).
-- **Modularización:** componentes pequeños y de una sola responsabilidad; antes de crear uno nuevo, verificar si `src/components/base/` ya lo resuelve.
+- **Modularización:** componentes pequeños y de una sola responsabilidad; antes de crear uno nuevo, verificar si `app/components/base/` ya lo resuelve.
 - **Comentarios mínimos:** regla #6 de [`ai-workflow/AGENTS.md`](../ai-workflow/AGENTS.md) (evitar comentarios obvios; solo contexto no deducible o cabecera de hasta 3 líneas en archivos nuevos).
 
 ## 7. Commit & PR (completo)
