@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { checklistSets } from '@/data/checklists'
+import { checklistSets, demoOwnedCardIds } from '@/data/checklists'
 import { useChecklistStore } from '@/stores/useChecklistStore'
+import { finishTestHydration, testHydration } from '@/test/nuxtApp'
 
 describe('useChecklistStore', () => {
   it('marca y desmarca cromos, y el progreso acompaña', () => {
@@ -37,5 +38,33 @@ describe('useChecklistStore', () => {
     expect(checklist.marketCardId(yamal)).toBe('yamal-2023-topps-chrome-uefa-104')
     const salah = checklist.selectedSet.cards.find((card) => card.number === '77')!
     expect(checklist.marketCardId(salah)).toBeUndefined()
+  })
+
+  it('guarda el set y el filtro elegidos en cookies (no en localStorage) para que el servidor los pinte', () => {
+    const checklist = useChecklistStore()
+    checklist.selectedSetId = 'topps-chrome-ucc-2324'
+    checklist.filter = 'missing'
+    expect(document.cookie).toContain('cvc-checklist-set=topps-chrome-ucc-2324')
+    expect(document.cookie).toContain('cvc-checklist-filter=missing')
+    expect(localStorage.getItem('cvc-checklist-set')).toBeNull()
+  })
+
+  it('lee el set y el filtro de las cookies y descarta valores que ya no existen', () => {
+    document.cookie = 'cvc-checklist-set=topps-chrome-ucc-2324; path=/'
+    document.cookie = 'cvc-checklist-filter=cualquiera; path=/'
+    const checklist = useChecklistStore()
+    expect(checklist.selectedSetId).toBe('topps-chrome-ucc-2324')
+    expect(checklist.filter).toBe('all')
+  })
+
+  it('con SSR aplica las marcas guardadas recién al terminar la hidratación', () => {
+    localStorage.setItem('cvc-checklist-owned', '[]')
+    testHydration.isHydrating = true
+    const checklist = useChecklistStore()
+    const demoId = demoOwnedCardIds.find((id) => checklist.selectedSet.cards.some((card) => card.id === id))!
+    expect(checklist.isOwned(demoId)).toBe(true)
+
+    finishTestHydration()
+    expect(checklist.isOwned(demoId)).toBe(false)
   })
 })

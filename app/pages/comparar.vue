@@ -7,6 +7,7 @@ import CompareMetricBars from '@/components/compare/CompareMetricBars.vue'
 import ComparePicker from '@/components/compare/ComparePicker.vue'
 import { useCompareSelection } from '@/composables/useCompareSelection'
 import { useI18n } from '@/composables/useI18n'
+import { usePageSeo } from '@/composables/usePageSeo'
 import { useMoney } from '@/composables/useMoney'
 import type { CarouselPanel } from '@/types'
 
@@ -14,6 +15,7 @@ definePageMeta({ name: 'compare', titleKey: 'nav.compare' })
 
 // Figma · Comparador: piezas a la izquierda y gráficos en carrusel a la derecha (50/50 desde lg).
 const { t } = useI18n()
+usePageSeo({ title: () => t('nav.compare'), description: () => t('seo.privateDescription'), noindex: true })
 const { formatMoney } = useMoney()
 const { slotIds, selected, setSlot } = useCompareSelection()
 

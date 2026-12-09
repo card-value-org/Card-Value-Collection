@@ -1,5 +1,5 @@
 // i18n (CVC-71): español sin prefijo y el resto de los idiomas con prefijo en la URL (/en/mercado).
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('cambiar a English lleva a /en/... y traduce la página', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'El selector de idioma separado está en la barra de escritorio.')

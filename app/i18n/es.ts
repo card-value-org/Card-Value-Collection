@@ -9,6 +9,20 @@ export const es = {
     compare: 'Comparar',
     cardDetail: 'Detalle de carta',
   },
+  seo: {
+    homeDescription: 'Guía de precios de cartas de fútbol: ventas reales cerradas, población por grado y el valor de tu colección.',
+    marketDescription: 'Índice de precios de cartas de fútbol con ventas reales, variación mensual y población por grado.',
+    checklistsDescription: 'Checklists oficiales de sets de fútbol: marcá las cartas que tenés y mirá cuántas te faltan.',
+    cardDescription: 'Último precio, historial de ventas reales y población por grado de esta carta.',
+    privateDescription: 'Tu espacio privado en Kings CardsApp.',
+  },
+  errors: {
+    notFoundTitle: 'Página no encontrada',
+    notFoundText: 'La página que buscás no existe o cambió de dirección.',
+    genericTitle: 'Algo salió mal',
+    genericText: 'No pudimos cargar esta página. Probá de nuevo en un momento.',
+    backHome: 'Volver al inicio',
+  },
   actions: {
     login: 'Iniciar sesión',
     goPro: 'Hazte Pro',

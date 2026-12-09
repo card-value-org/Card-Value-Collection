@@ -1,10 +1,13 @@
 import { beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { testLocale } from '@/test/nuxtApp'
+import { testHydration, testLocale, testSeoMeta } from '@/test/nuxtApp'
 
 // Cada test arranca con Pinia, localStorage y cookies limpios, así ningún estado se filtra entre pruebas.
 beforeEach(() => {
   testLocale.value = 'es'
+  testHydration.isHydrating = false
+  testHydration.pending.length = 0
+  testSeoMeta.last = null
   localStorage.clear()
   for (const entry of document.cookie.split('; ').filter(Boolean)) {
     document.cookie = `${entry.split('=')[0]}=; max-age=0; path=/`

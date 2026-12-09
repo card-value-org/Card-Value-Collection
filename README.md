@@ -4,7 +4,7 @@ Aplicación web para coleccionistas de cartas (guía de precios, seguimiento y v
 
 ## Stack
 
-- **Nuxt 4** en modo SPA (por ahora sin SSR) sobre **Vue 3** (Composition API + `<script setup lang="ts">`)
+- **Nuxt 4** con SSR por ruta (públicas renderizadas en el servidor, privadas en modo SPA) sobre **Vue 3** (Composition API + `<script setup lang="ts">`)
 - **TypeScript**
 - **Tailwind CSS v3**
 - **Pinia** (`@pinia/nuxt`) para el estado global y rutas por archivo en `app/pages/`
@@ -13,7 +13,7 @@ Aplicación web para coleccionistas de cartas (guía de precios, seguimiento y v
 
 ## Requisitos
 
-- **Node.js `22.22.2`** (definido en [`.nvmrc`](.nvmrc))
+- **Node.js `22.22.3`** (definido en [`.nvmrc`](.nvmrc))
 - **npm**
 
 ## Instalación y uso local
@@ -73,8 +73,9 @@ app/
 ├── middleware/         # locale-preference.global.ts: lleva / a la portada del idioma elegido
 ├── pages/              # Una ruta por archivo (/, /mercado, /coleccion, /checklists, /radar, /comparar, /cards/[id]); en otros idiomas con prefijo (/en/mercado)
 ├── app.vue             # Raíz: NuxtLayout + NuxtPage
+├── error.vue           # Página de error (404 y genérico) traducida
 └── router.options.ts   # Scroll al navegar entre páginas
-nuxt.config.ts          # Config de Nuxt (modo SPA, head, módulos Tailwind, Pinia e i18n, puerto 5173)
-.env.example            # Nombres de las variables de entorno (sin valores)
+nuxt.config.ts          # Config de Nuxt (SSR por ruta, head, módulos Tailwind, Pinia, i18n, sitemap y robots, puerto 5173)
+.env.example            # Nombres de las variables de entorno (sin valores): NUXT_SITE_URL y NUXT_PUBLIC_I18N_BASE_URL
 docs/PROJECT_PLAN.md    # Plan, fases y decisiones del proyecto
 ```

@@ -10,6 +10,20 @@ export const en: Messages = {
     compare: 'Compare',
     cardDetail: 'Card detail',
   },
+  seo: {
+    homeDescription: 'Football card price guide: real closed sales, population by grade and the value of your collection.',
+    marketDescription: 'Football card price index with real sales, monthly change and population by grade.',
+    checklistsDescription: 'Official football set checklists: mark the cards you own and see how many you are missing.',
+    cardDescription: 'Last price, real sales history and population by grade for this card.',
+    privateDescription: 'Your private space on Kings CardsApp.',
+  },
+  errors: {
+    notFoundTitle: 'Page not found',
+    notFoundText: 'The page you are looking for does not exist or has moved.',
+    genericTitle: 'Something went wrong',
+    genericText: 'We could not load this page. Please try again in a moment.',
+    backHome: 'Back to home',
+  },
   actions: {
     login: 'Log in',
     goPro: 'Go Pro',

@@ -7,6 +7,7 @@ import ChecklistFilters from '@/components/checklists/ChecklistFilters.vue'
 import ChecklistProgress from '@/components/checklists/ChecklistProgress.vue'
 import ChecklistRow from '@/components/checklists/ChecklistRow.vue'
 import { useI18n } from '@/composables/useI18n'
+import { usePageSeo } from '@/composables/usePageSeo'
 import { checklistSets } from '@/data/checklists'
 import { useChecklistStore } from '@/stores/useChecklistStore'
 import type { SelectOption } from '@/types'
@@ -14,6 +15,7 @@ import type { SelectOption } from '@/types'
 definePageMeta({ name: 'checklists', titleKey: 'nav.checklists' })
 
 const { t } = useI18n()
+usePageSeo({ title: () => t('nav.checklists'), description: () => t('seo.checklistsDescription') })
 const checklist = useChecklistStore()
 const { selectedSetId, visibleCards } = storeToRefs(checklist)
 const route = useRoute()

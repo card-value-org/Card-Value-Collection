@@ -1,5 +1,6 @@
 // Login / Guest: validación de email, crear cuenta, cerrar sesión y gating de acciones de guardado.
-import { expect, test, type Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const authDialog = (page: Page) => page.getByRole('dialog', { name: 'Ingresar o crear cuenta' })
 

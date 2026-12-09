@@ -1,5 +1,5 @@
 // Checklists (marcar y "Ver en Mercado") y Comparador (3 columnas, quitar carta).
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('marcar una carta del checklist actualiza su estado', async ({ page }) => {
   await page.goto('/checklists')

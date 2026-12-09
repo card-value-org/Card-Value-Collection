@@ -3,6 +3,13 @@
 ## 2026-12-09
 
 ### Added
+- **SSR por ruta y SEO base** (CVC-72):
+  - Las páginas públicas (`/`, `/mercado`, `/checklists`, `/cards/...`) llegan con el contenido en el HTML (SSR). Las privadas (`/coleccion`, `/radar`, `/comparar`, en los 6 idiomas) siguen en modo SPA y llevan `noindex`.
+  - Cada página tiene título (`<página> · KINGS CARDSAPP`), descripción, Open Graph y Twitter en su idioma (`usePageSeo`).
+  - `/sitemap.xml` con todas las páginas públicas y cartas en los 6 idiomas (`@nuxtjs/sitemap`) y `/robots.txt` (`@nuxtjs/robots`). Nueva variable `NUXT_SITE_URL` en `.env.example`.
+  - Página de error traducida (404 y genérico). Una carta inexistente responde 404.
+  - Datos estructurados `WebSite` (JSON-LD) en Inicio.
+  - Tests: `e2e/seo.spec.ts` (HTML sin JavaScript, privadas, sitemap, robots, 404, JSON-LD), unit de `usePageSeo` y del store de Checklists.
 - E2E de marca (`e2e/brand.spec.ts`): título de la pestaña, encabezado sin el nombre anterior y sin scroll horizontal a 390 y 360 px. Test unitario que revisa que los 6 diccionarios usen KINGS CARDSAPP (CVC-75).
 - **URLs por idioma** con `@nuxtjs/i18n` (CVC-71):
   - El español queda sin prefijo (`/mercado`) y los otros 5 idiomas llevan el suyo (`/en/mercado`, `/ja/mercado`). Cada idioma tiene su propia URL que se puede compartir y que los buscadores pueden indexar.
@@ -13,6 +20,9 @@
 - `.env.example` con `NUXT_PUBLIC_I18N_BASE_URL` (URL pública para los `hreflang`) (CVC-71).
 
 ### Changed
+- **Node `22.22.3`** (antes `22.22.2`): lo piden `@nuxtjs/sitemap` 9 y `@nuxtjs/robots` 7. Actualizar con `nvm install 22.22.3` y `nvm use 22.22.3` (CVC-72).
+- El set y el filtro elegidos en Checklists se guardan en cookies (antes en localStorage), así el servidor ya los pinta; cada navegador vuelve una vez al set por defecto. Las marcas "La tengo" siguen en localStorage y se aplican al terminar la hidratación (CVC-72).
+- Los E2E esperan a que termine la hidratación antes de interactuar (`e2e/fixtures.ts`) (CVC-72).
 - **Nombre nuevo: KINGS CARDSAPP** (CVC-75):
   - Reemplaza a Card Value en el encabezado, el login, el título del buscador (6 idiomas), el título y la descripción del sitio, el nombre del paquete (`kings-cardsapp`) y el título del README.
   - En móvil el texto del encabezado es un poco más chico (`text-xs`, espaciado `0.12em`) para que el botón de ingresar no quede cortado; en tablet y escritorio no cambia.
@@ -34,6 +44,7 @@
 - Vitest usa su propia config (plugin Vue y alias `@/` → `app/`), y los E2E de Playwright corren sobre el build de Nuxt (`node .output/server/index.mjs`) (CVC-69).
 
 ### Fixed
+- Con sesión guardada, el menú de cuenta ya no difiere entre servidor y navegador: muestra "Ingresar" hasta montarse y después el avatar (CVC-72).
 - **Botones de ícono aplastados en móvil y tablet** (CVC-75): las clases `max-md:` y `max-lg:` (desde CVC-42) nunca se generaban, porque Tailwind las desactiva cuando hay pantallas `raw` (`short`, `tiny`). Se reescribieron con la clase de móvil sin prefijo más `md:`/`lg:`. Ahora Buscar, Idioma y moneda e Ingresar del encabezado miden 36×36 y la cámara y la flecha de la barra de Inicio 40×40, todos redondos. En escritorio no cambia. En móvil, el espacio entre los botones del encabezado pasa de 8 a 6 px para que entren a 360 px. Nuevo E2E que verifica que sean redondos.
 - El E2E del Comparador espera a que aparezcan las columnas antes de contarlas, en vez de contarlas apenas termina de cargar la página (CVC-71).
 - Se ajustan 3 archivos para la regla estricta de TypeScript que trae Nuxt (`noUncheckedIndexedAccess`): fechas del gráfico del Comparador, reparto de lotes y set por defecto de Checklists (CVC-69).

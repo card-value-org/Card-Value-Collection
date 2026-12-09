@@ -10,6 +10,20 @@ export const fr: Messages = {
     compare: 'Comparer',
     cardDetail: 'Détail de la carte',
   },
+  seo: {
+    homeDescription: 'Guide des prix des cartes de football : ventes réelles conclues, population par grade et valeur de votre collection.',
+    marketDescription: 'Indice des prix des cartes de football avec ventes réelles, variation mensuelle et population par grade.',
+    checklistsDescription: 'Checklists officielles des sets de football : cochez les cartes que vous avez et voyez combien il vous en manque.',
+    cardDescription: 'Dernier prix, historique des ventes réelles et population par grade de cette carte.',
+    privateDescription: 'Votre espace privé sur Kings CardsApp.',
+  },
+  errors: {
+    notFoundTitle: 'Page introuvable',
+    notFoundText: 'La page que vous cherchez n’existe pas ou a changé d’adresse.',
+    genericTitle: 'Un problème est survenu',
+    genericText: 'Nous n’avons pas pu charger cette page. Réessayez dans un instant.',
+    backHome: 'Retour à l’accueil',
+  },
   actions: {
     login: 'Se connecter',
     goPro: 'Passer Pro',
