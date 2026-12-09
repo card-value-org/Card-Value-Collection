@@ -18,7 +18,7 @@ Detalle que **no** se carga en cada turno. `AGENTS.md` tiene las reglas cortas y
 - **`public/cards/`:** imágenes estáticas de cartas, referenciadas desde raíz como `/cards/<archivo>.png`.
 - **Páginas y rutas (Nuxt):** cada archivo de `app/pages/` es una ruta (`index.vue` → `/`, `mercado.vue`, `coleccion.vue`, `checklists.vue`, `radar.vue`, `comparar.vue`, `cards/[id].vue`). Cada página declara en `definePageMeta` su `name` (los `RouterLink` usan esos nombres: `home`, `market`, `card-detail`, etc.) y su `titleKey`. `app/router.options.ts` define el scroll al navegar.
 - **Shell y stores:** `app/app.vue` monta `<NuxtLayout><NuxtPage /></NuxtLayout>`; `app/layouts/default.vue` es el shell (nav, Buscador Universal, login y toasts) y `app/stores/` el estado global Pinia (`@pinia/nuxt`).
-- **Config:** `nuxt.config.ts` (`srcDir: app/`, `ssr: false` hasta `CVC-72`, `head`, módulos Tailwind y Pinia, puerto 5173). Los componentes se importan explícitamente con `@/` (registro automático desactivado).
+- **Config:** `nuxt.config.ts` (`srcDir: app/`, `ssr: true` con `routeRules` para las privadas desde `CVC-72`, `head`, módulos Tailwind y Pinia, puerto 5173). Los componentes se importan explícitamente con `@/` (registro automático desactivado).
 
 ## 2. Tooling
 
@@ -29,7 +29,7 @@ Detalle que **no** se carga en cada turno. `AGENTS.md` tiene las reglas cortas y
 
 ## 3. Comandos del proyecto
 
-**Runtime:** Node.js `22.22.2` (fijado en `.nvmrc` y `package.json` → `engines`).
+**Runtime:** Node.js `22.22.3` (fijado en `.nvmrc` y `package.json` → `engines`).
 
 ```bash
 npm install        # instala dependencias del proyecto
@@ -84,11 +84,18 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
   - **Tests:** el reemplazo de `#app` en Vitest expone un `$i18n` mínimo con los mismos diccionarios; `testLocale` (`@/test/nuxtApp`) cambia el idioma en un test.
 - **Estado global:** **Pinia** para estado compartido (filtros, moneda, tema Light/Dark, idioma, colección), evitando estado suelto en módulos y cuidando reactividad y ciclo de vida.
 - **Estado compatible con SSR (`CVC-70`):** el código que corre al crear un store o en el `setup` de un componente también corre en el servidor, donde no existen `window`, `document` ni `localStorage`.
-  - **Preferencias** (tema, idioma, moneda y layouts de Mercado y Mi Colección): cookies con `useCookie` de `#app` (`cvc-*`, 1 año, `sameSite: lax`). Así el servidor pinta lo mismo que el navegador.
-  - **Datos del usuario simulados** (sesión, colección, checklists, alertas y widgets): siguen en `localStorage`, pero solo a través de `readStorage` / `writeStorage` / `removeStorage` (`@/composables/useClientStorage`). El estado devuelto por el store va envuelto en `skipHydrate(...)`, para que el navegador no lo pise con el estado vacío del servidor.
+  - **Preferencias** (tema, idioma, moneda, layouts de Mercado y Mi Colección, y set y filtro de Checklists): cookies con `usePreferenceCookie` (`@/composables/usePreferenceCookie`, sobre `useCookie`; `cvc-*`, 1 año, `sameSite: lax`; un valor inválido vuelve al de por defecto). Así el servidor pinta lo mismo que el navegador.
+  - **Datos del usuario simulados** (sesión, colección, checklists, alertas y widgets): siguen en `localStorage`, pero solo a través de `readStorage` / `writeStorage` / `removeStorage` (`@/composables/useClientStorage`). El estado devuelto por el store va envuelto en `skipHydrate(...)`, para que el navegador no lo pise con el estado vacío del servidor. Si esos datos se ven en una página con SSR, el store arranca con el valor por defecto (igual que el servidor) y aplica lo guardado con `onClientHydrated` (después de la hidratación); ej. las marcas "La tengo" de Checklists.
   - **Tema e idioma en `<html>`:** `useHead({ htmlAttrs })` en `app/layouts/default.vue`. En el navegador además se aplica la clase `dark` al instante, porque `useHead` actualiza después del primer dibujo y en modo SPA se vería un destello claro.
   - **APIs del navegador** (`matchMedia`, hora actual para cuentas regresivas): se leen en `onMounted`. Los listeners de `document` dentro de handlers u `onMounted` ya son seguros.
-  - **Pendiente para `CVC-72`:** con sesión guardada, el menú de cuenta difiere entre servidor (Invitado) y navegador (usuario) y Vue avisa "hydration mismatch". Se resuelve con rutas privadas en `ssr: false` y el menú de cuenta solo en cliente.
+  - **Menú de cuenta (`CVC-72`):** el servidor no conoce la sesión guardada, así que `AccountMenu` muestra "Ingresar" hasta montarse y después el avatar.
+- **SSR por ruta y SEO (`CVC-72`):**
+  - **Rutas:** `ssr: true`. Las privadas (`privatePaths` en `nuxt.config.ts`: `/coleccion`, `/radar`, `/comparar`, en los 6 idiomas) llevan `routeRules` con `ssr: false` (modo SPA) y `robots: false` (`X-Robots-Tag: noindex`). Caché por ruta (`swr`) preparada en un comentario para cuando haya API.
+  - **Meta por página:** `usePageSeo({ title, description, noindex })` (`@/composables/usePageSeo`): `<title>` `<página> · KINGS CARDSAPP` (Inicio solo la marca), descripción, Open Graph y Twitter. `canonical`, `og:url`, `og:locale` y `hreflang` los pone i18n en el layout. Claves `seo.*` y `errors.*` en los 6 diccionarios.
+  - **Sitemap y robots:** `@nuxtjs/sitemap` (`sitemaps: false` → un solo `/sitemap.xml` con cada página pública y cada carta de `app/data/cards` en los 6 idiomas, con `hreflang`) y `@nuxtjs/robots`. URL pública: `NUXT_SITE_URL` (y `NUXT_PUBLIC_I18N_BASE_URL` para i18n). En local avisa que la URL es `localhost`: es esperable.
+  - **Errores:** `app/error.vue` (404 y genérico) dentro del layout y traducido; vuelve al inicio con `clearError`. Una carta inexistente sigue mostrando su aviso pero responde 404 (`setResponseStatus`).
+  - **Datos estructurados:** `useWebsiteJsonLd` publica `WebSite` en Inicio.
+  - **Tests:** `e2e/fixtures.ts` hace que `page.goto`/`page.reload` esperen la hidratación (`window.useNuxtApp().isHydrating === false`). `e2e/seo.spec.ts` pide el HTML sin JavaScript.
 - **Responsive mobile-first:** base móvil y escalar con `md:` / `lg:`. **No usar variantes `max-*`** (`max-md:`, `max-lg:`): como `tailwind.config.js` define las pantallas `short` y `tiny` con `raw`, Tailwind no las genera y no avisa. Escribir la clase de móvil sin prefijo y deshacerla con `md:`/`lg:` (ej. `w-9 md:w-auto`) (`CVC-75`).
 - **Accesibilidad básica:** `alt` descriptivo en imágenes, `aria-label` en controles sin texto visible y etiquetas semánticas (`main`, `section`, `article`, `nav`).
 - **Modularización:** componentes pequeños y de una sola responsabilidad; antes de crear uno nuevo, verificar si `app/components/base/` ya lo resuelve.
