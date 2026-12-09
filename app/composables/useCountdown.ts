@@ -4,11 +4,15 @@ const MINUTE = 60_000
 const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 
-/** Hora actual que se refresca cada `intervalMs`; el intervalo se limpia al desmontar el componente. */
+/**
+ * Hora actual que se refresca cada `intervalMs`; el intervalo se limpia al desmontar el componente.
+ * Se vuelve a leer al montar, así la cuenta regresiva usa la hora del navegador y no la del servidor.
+ */
 export function useNow(intervalMs = MINUTE): Ref<number> {
   const now = ref(Date.now())
   let timer: ReturnType<typeof setInterval> | undefined
   onMounted(() => {
+    now.value = Date.now()
     timer = setInterval(() => (now.value = Date.now()), intervalMs)
   })
   onUnmounted(() => clearInterval(timer))

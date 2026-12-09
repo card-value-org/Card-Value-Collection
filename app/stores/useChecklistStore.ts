@@ -1,5 +1,6 @@
-import { defineStore } from 'pinia'
+import { defineStore, skipHydrate } from 'pinia'
 import { computed, ref, watch } from 'vue'
+import { readStorage, writeStorage } from '@/composables/useClientStorage'
 import { cards as marketCards } from '@/data/cards'
 import { checklistSets, demoOwnedCardIds } from '@/data/checklists'
 import type { ChecklistCard, ChecklistFilter, ChecklistSet } from '@/types'
@@ -11,7 +12,7 @@ const FILTERS: readonly ChecklistFilter[] = ['all', 'owned', 'missing', 'special
 
 // Sin datos guardados se cargan las marcas demo; si lo guardado está dañado, se descarta.
 function readOwned(): string[] {
-  const stored = localStorage.getItem(OWNED_STORAGE_KEY)
+  const stored = readStorage(OWNED_STORAGE_KEY)
   if (stored === null) return [...demoOwnedCardIds]
   try {
     const parsed: unknown = JSON.parse(stored)
@@ -28,12 +29,12 @@ function defaultSet(): ChecklistSet {
 }
 
 function readSetId(): string {
-  const stored = localStorage.getItem(SET_STORAGE_KEY)
+  const stored = readStorage(SET_STORAGE_KEY)
   return checklistSets.find((set) => set.id === stored)?.id ?? defaultSet().id
 }
 
 function readFilter(): ChecklistFilter {
-  const stored = localStorage.getItem(FILTER_STORAGE_KEY)
+  const stored = readStorage(FILTER_STORAGE_KEY)
   return FILTERS.find((filter) => filter === stored) ?? 'all'
 }
 
@@ -42,12 +43,12 @@ export const useChecklistStore = defineStore('checklist', () => {
   const selectedSetId = ref<string>(readSetId())
   const filter = ref<ChecklistFilter>(readFilter())
 
-  watch(ownedIds, (value) => localStorage.setItem(OWNED_STORAGE_KEY, JSON.stringify(value)), {
+  watch(ownedIds, (value) => writeStorage(OWNED_STORAGE_KEY, JSON.stringify(value)), {
     deep: true,
     flush: 'sync',
   })
-  watch(selectedSetId, (value) => localStorage.setItem(SET_STORAGE_KEY, value), { flush: 'sync' })
-  watch(filter, (value) => localStorage.setItem(FILTER_STORAGE_KEY, value), { flush: 'sync' })
+  watch(selectedSetId, (value) => writeStorage(SET_STORAGE_KEY, value), { flush: 'sync' })
+  watch(filter, (value) => writeStorage(FILTER_STORAGE_KEY, value), { flush: 'sync' })
 
   const ownedSet = computed(() => new Set(ownedIds.value))
 
@@ -94,5 +95,16 @@ export const useChecklistStore = defineStore('checklist', () => {
       : [...ownedIds.value, cardId]
   }
 
-  return { selectedSetId, filter, selectedSet, visibleCards, filterCounts, progress, progressFor, isOwned, toggleOwned, marketCardId }
+  return {
+    selectedSetId: skipHydrate(selectedSetId),
+    filter: skipHydrate(filter),
+    selectedSet,
+    visibleCards,
+    filterCounts,
+    progress,
+    progressFor,
+    isOwned,
+    toggleOwned,
+    marketCardId,
+  }
 })

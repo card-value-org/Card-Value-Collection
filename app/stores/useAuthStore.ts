@@ -1,5 +1,6 @@
-import { defineStore } from 'pinia'
+import { defineStore, skipHydrate } from 'pinia'
 import { computed, ref, watch } from 'vue'
+import { readStorage, removeStorage, writeStorage } from '@/composables/useClientStorage'
 import type { AuthProvider, AuthTab, AuthUser } from '@/types'
 
 // Sesión simulada en FE (CVC-43): sin usuario se navega como Invitado; las acciones que guardan datos
@@ -25,7 +26,7 @@ function isAuthUser(value: unknown): value is AuthUser {
 }
 
 function readUser(): AuthUser | null {
-  const stored = localStorage.getItem(USER_STORAGE_KEY)
+  const stored = readStorage(USER_STORAGE_KEY)
   if (stored === null) return null
   try {
     const parsed: unknown = JSON.parse(stored)
@@ -56,8 +57,8 @@ export const useAuthStore = defineStore('auth', () => {
   watch(
     user,
     (value) => {
-      if (value) localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(value))
-      else localStorage.removeItem(USER_STORAGE_KEY)
+      if (value) writeStorage(USER_STORAGE_KEY, JSON.stringify(value))
+      else removeStorage(USER_STORAGE_KEY)
     },
     { deep: true, flush: 'sync' },
   )
@@ -111,7 +112,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   return {
-    user,
+    user: skipHydrate(user),
     isGuest,
     isModalOpen,
     modalTab,

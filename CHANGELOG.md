@@ -3,6 +3,12 @@
 ## 2026-12-09
 
 ### Changed
+- **Estado compatible con SSR**, sin cambios visuales (CVC-70):
+  - Tema, idioma, moneda y layouts de Mercado y Mi Colección se guardan en cookies (`useCookie`), así el servidor pinta lo mismo que el navegador. Al cambiar de localStorage a cookies, cada navegador vuelve una vez a los valores por defecto.
+  - Sesión, colección, checklists, alertas y widgets siguen en localStorage, pero solo se leen en el navegador (`useClientStorage`) y no se pisan con el estado del servidor (`skipHydrate`).
+  - La clase `dark` y el idioma de `<html>` se aplican con `useHead`. El buscador de portada lee `matchMedia` al montarse y la cuenta regresiva toma la hora al montarse.
+  - Vitest: reemplazo mínimo de `#app` (`useCookie`, `useHead`) y limpieza de cookies entre tests.
+  - Probado con `ssr: true` temporal: las 7 páginas responden 200 sin errores y con la cookie de tema oscuro el HTML ya llega con `class="dark"`. Las 42 capturas contra CVC-69 dan cero píxeles de diferencia.
 - **Migración a Nuxt 4 en modo SPA** (`ssr: false`), sin cambios visuales (CVC-69):
   - `src/` pasa a `app/` y las vistas pasan a `app/pages/` (una ruta por archivo) con las mismas URLs y los mismos nombres de ruta.
   - `App.vue` pasa a `app/layouts/default.vue`, y `nuxt.config.ts` reemplaza a `index.html`, `vite.config.ts` y `main.ts`, con el mismo `head` y el puerto 5173.

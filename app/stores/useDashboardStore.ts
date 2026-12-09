@@ -1,5 +1,6 @@
-import { defineStore } from 'pinia'
+import { defineStore, skipHydrate } from 'pinia'
 import { computed, ref, watch } from 'vue'
+import { readStorage, writeStorage } from '@/composables/useClientStorage'
 import type { DashboardWidget, MessageKey } from '@/types'
 
 // Widgets del Dashboard (Radar): el usuario agrega o quita del catálogo y el orden se guarda en localStorage.
@@ -18,7 +19,7 @@ function isWidget(value: unknown): value is DashboardWidget {
 }
 
 function readWidgets(): DashboardWidget[] {
-  const stored = localStorage.getItem(WIDGETS_STORAGE_KEY)
+  const stored = readStorage(WIDGETS_STORAGE_KEY)
   if (stored === null) return [...DEFAULT_WIDGETS]
   try {
     const parsed: unknown = JSON.parse(stored)
@@ -31,7 +32,7 @@ function readWidgets(): DashboardWidget[] {
 export const useDashboardStore = defineStore('dashboard', () => {
   const widgets = ref<DashboardWidget[]>(readWidgets())
 
-  watch(widgets, (value) => localStorage.setItem(WIDGETS_STORAGE_KEY, JSON.stringify(value)), {
+  watch(widgets, (value) => writeStorage(WIDGETS_STORAGE_KEY, JSON.stringify(value)), {
     deep: true,
     flush: 'sync',
   })
@@ -46,5 +47,5 @@ export const useDashboardStore = defineStore('dashboard', () => {
     widgets.value = widgets.value.filter((current) => current !== widget)
   }
 
-  return { widgets, available, addWidget, removeWidget }
+  return { widgets: skipHydrate(widgets), available, addWidget, removeWidget }
 })
