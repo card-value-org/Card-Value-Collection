@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { TrendingDown, TrendingUp, Activity } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
@@ -37,13 +38,13 @@ const title = computed(() => [props.card.set, cardTitle(props.card), props.card.
 
     <div class="flex flex-1 flex-col gap-1 p-2.5">
       <h2 class="line-clamp-2 min-h-[2rem] text-xs leading-4 text-ink-heading">
-        <RouterLink
+        <NuxtLinkLocale
           :to="{ name: 'card-detail', params: { id: card.id } }"
           class="after:absolute after:inset-0 focus-visible:outline-none"
           :title="title"
         >
           {{ title }}
-        </RouterLink>
+        </NuxtLinkLocale>
       </h2>
       <p class="text-base font-bold tabular-nums text-ink-heading">{{ formatMoney(card.lastSold) }}</p>
       <p class="mt-auto flex items-center justify-between gap-2 text-[11px] text-ink-muted">

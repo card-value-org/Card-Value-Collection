@@ -2,7 +2,18 @@
 
 ## 2026-12-09
 
+### Added
+- **URLs por idioma** con `@nuxtjs/i18n` (CVC-71):
+  - El español queda sin prefijo (`/mercado`) y los otros 5 idiomas llevan el suyo (`/en/mercado`, `/ja/mercado`). Cada idioma tiene su propia URL que se puede compartir y que los buscadores pueden indexar.
+  - El selector de idioma lleva a la misma página en el idioma elegido y lo recuerda en la cookie `cvc-locale`. Al volver a entrar por `/`, se abre la portada en ese idioma.
+  - Cada página publica `<html lang>` y los `<link hreflang>` hacia sus versiones en los 6 idiomas.
+  - Los diccionarios se cargan solo cuando se usa ese idioma.
+  - Nuevos E2E de idioma: cambio a English, `/ja/mercado` abierto directo, portada recordada y `hreflang`.
+- `.env.example` con `NUXT_PUBLIC_I18N_BASE_URL` (URL pública para los `hreflang`) (CVC-71).
+
 ### Changed
+- Los links internos usan `NuxtLinkLocale` y la navegación principal calcula la sección activa con el prefijo del idioma (`useSectionLink`). `<html lang>` pasa de `es` a `es-ES` (y equivalentes). Las 42 capturas contra CVC-70 dan cero píxeles de diferencia (CVC-71).
+- `.gitignore` ignora `.env` y `.env.*` (antes solo `.env*.local`), salvo `.env.example` (CVC-71).
 - **Estado compatible con SSR**, sin cambios visuales (CVC-70):
   - Tema, idioma, moneda y layouts de Mercado y Mi Colección se guardan en cookies (`useCookie`), así el servidor pinta lo mismo que el navegador. Al cambiar de localStorage a cookies, cada navegador vuelve una vez a los valores por defecto.
   - Sesión, colección, checklists, alertas y widgets siguen en localStorage, pero solo se leen en el navegador (`useClientStorage`) y no se pisan con el estado del servidor (`skipHydrate`).
@@ -18,6 +29,7 @@
 - Vitest usa su propia config (plugin Vue y alias `@/` → `app/`), y los E2E de Playwright corren sobre el build de Nuxt (`node .output/server/index.mjs`) (CVC-69).
 
 ### Fixed
+- El E2E del Comparador espera a que aparezcan las columnas antes de contarlas, en vez de contarlas apenas termina de cargar la página (CVC-71).
 - Se ajustan 3 archivos para la regla estricta de TypeScript que trae Nuxt (`noUncheckedIndexedAccess`): fechas del gráfico del Comparador, reparto de lotes y set por defecto de Checklists (CVC-69).
 
 ## 2026-12-08

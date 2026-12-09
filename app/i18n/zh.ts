@@ -405,3 +405,5 @@ export const zh: Messages = {
     liquidityTitle: '30天流动性',
   },
 }
+
+export default zh

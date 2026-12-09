@@ -405,3 +405,5 @@ export const pt: Messages = {
     liquidityTitle: 'Liquidez 30d',
   },
 }
+
+export default pt

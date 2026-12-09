@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { formatChange } from '@/composables/useFormatters'
@@ -24,7 +25,7 @@ const items = computed(() =>
 <template>
   <ul v-if="items.length > 0" class="flex flex-wrap gap-2">
     <li v-for="item in items" :key="item.id">
-      <RouterLink
+      <NuxtLinkLocale
         :to="{ name: 'card-detail', params: { id: item.id } }"
         class="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1 text-sm transition-colors hover:border-brand hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         :title="item.fullName"
@@ -33,7 +34,7 @@ const items = computed(() =>
         <span class="font-bold tabular-nums" :class="item.change >= 0 ? 'text-positive' : 'text-negative'">
           {{ formatChange(item.change, 1) }}
         </span>
-      </RouterLink>
+      </NuxtLinkLocale>
     </li>
   </ul>
   <p v-else class="text-sm text-ink-muted">{{ t('radar.watchlistEmpty') }}</p>

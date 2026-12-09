@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { NuxtLink } from '#components'
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useRoute } from 'vue-router'
 import { Menu, Moon, Search, Sun } from 'lucide-vue-next'
 import BaseDropdown from '@/components/base/BaseDropdown.vue'
 import BrandLogo from '@/components/base/BrandLogo.vue'
@@ -9,6 +9,7 @@ import AccountMenu from '@/components/layout/AccountMenu.vue'
 import NavDrawer from '@/components/layout/NavDrawer.vue'
 import PreferencesMenu from '@/components/layout/PreferencesMenu.vue'
 import { useI18n } from '@/composables/useI18n'
+import { useLocaleSwitch } from '@/composables/useLocaleSwitch'
 import { useSectionLink } from '@/composables/useSectionLink'
 import { CURRENCIES } from '@/data/exchangeRates'
 import { navItems } from '@/data/navigation'
@@ -18,18 +19,17 @@ import { useSearchStore } from '@/stores/useSearchStore'
 
 // Navbar en 2 niveles (Figma "Opción A"): nivel 1 marca + acciones, nivel 2 pestañas.
 // Desktop (lg): moneda e idioma por separado. Tablet (md): ☰ + "USD · ES". Móvil: solo íconos; las secciones van en la barra inferior.
-const route = useRoute()
 const { t } = useI18n()
-const { linkTo, onSectionClick } = useSectionLink()
+const { isActive, linkTo, onSectionClick } = useSectionLink()
 const search = useSearchStore()
-const { theme, currency, locale } = storeToRefs(usePreferencesStore())
+const { theme, currency } = storeToRefs(usePreferencesStore())
+const locale = useLocaleSwitch()
 
 const drawer = ref<InstanceType<typeof NavDrawer> | null>(null)
 
 const currencyOptions = CURRENCIES.map((code) => ({ value: code, label: code }))
 const localeOptions = LOCALES.map((code) => ({ value: code, label: code.toUpperCase(), hint: LOCALE_NAMES[code] }))
 
-const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 
 function toggleTheme() {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
@@ -90,7 +90,7 @@ const iconButton =
     <nav :aria-label="t('topNav.mainNav')" class="hidden border-t border-line md:block">
       <ul class="flex gap-8 overflow-x-auto whitespace-nowrap px-8 [scrollbar-width:none] lg:px-14">
         <li v-for="item in navItems" :key="item.id">
-          <RouterLink
+          <NuxtLink
             :to="linkTo(item.to)"
             :aria-current="isActive(item.to) ? 'page' : undefined"
             class="block border-b-2 py-2.5 text-xs uppercase tracking-widest transition-colors hover:no-underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
@@ -102,7 +102,7 @@ const iconButton =
             @click="onSectionClick(item.to)"
           >
             {{ t(item.labelKey) }}
-          </RouterLink>
+          </NuxtLink>
         </li>
       </ul>
     </nav>

@@ -406,3 +406,5 @@ export const es = {
 }
 
 export type Messages = typeof es
+
+export default es

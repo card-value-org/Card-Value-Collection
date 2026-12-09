@@ -405,3 +405,5 @@ export const fr: Messages = {
     liquidityTitle: 'Liquidité 30j',
   },
 }
+
+export default fr

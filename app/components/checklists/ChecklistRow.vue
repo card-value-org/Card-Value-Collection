@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { Check, ExternalLink, Search } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import { useI18n } from '@/composables/useI18n'
@@ -40,7 +41,7 @@ const marketAction =
       <BaseBadge v-else tone="psa" class="w-fit shrink-0">{{ t('checklists.need') }}</BaseBadge>
     </button>
 
-    <RouterLink
+    <NuxtLinkLocale
       v-if="marketCardId"
       :to="{ name: 'card-detail', params: { id: marketCardId } }"
       :class="marketAction"
@@ -50,7 +51,7 @@ const marketAction =
       <span class="hidden md:inline">{{ t('checklists.viewInMarket') }}</span>
       <span class="sr-only md:hidden">{{ t('checklists.viewInMarket') }}</span>
       <span class="sr-only">: {{ card.player }} #{{ card.number }}</span>
-    </RouterLink>
+    </NuxtLinkLocale>
     <button
       v-else
       type="button"

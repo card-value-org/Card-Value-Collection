@@ -3,13 +3,15 @@ import { onBeforeUnmount, ref, useId, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { Check, ChevronDown, Settings } from 'lucide-vue-next'
 import { useI18n } from '@/composables/useI18n'
+import { useLocaleSwitch } from '@/composables/useLocaleSwitch'
 import { CURRENCIES } from '@/data/exchangeRates'
 import { LOCALE_NAMES, LOCALES } from '@/i18n/locales'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
 
 // Tablet y móvil (< lg): moneda e idioma juntos en un panel. En tablet el botón dice "USD · ES"; en móvil es un ⚙.
 const { t } = useI18n()
-const { currency, locale } = storeToRefs(usePreferencesStore())
+const { currency } = storeToRefs(usePreferencesStore())
+const locale = useLocaleSwitch()
 
 const id = useId()
 const root = ref<HTMLElement | null>(null)
