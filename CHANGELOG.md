@@ -36,6 +36,7 @@
 - Figma maestro actualizado y aprobado: páginas Desktop 1440, Mobile 390 y nueva `04 · Tablet App (768px)`, todas las pantallas en Light y Dark Gold, overlays y prototipo clickeable.
 
 ### Changed
+- **Bloque F1.B4 aprobado** (`CVC-68`): el frontend migrará a Nuxt 4 (SSR en páginas públicas, SPA en privadas, URLs por idioma y SEO) y la marca pasa a **KINGS CARDSAPP**. Fastify sigue como API y los contratos compartidos van en `contracts/`. Se crean los tickets `CVC-67` a `CVC-78` y los de Fase 2 vuelven al Backlog hasta cerrar el bloque. Documentado en `AGENTS.md`, `docs/AGENT_REFERENCE.md` §10 y `docs/PROJECT_PLAN.md`.
 - **Fase 2 (Backend) habilitada** (`CVC-54`): `asdd_profile` pasa a `mixed`, se quita la regla "no backend hasta cerrar Frontend", se aclara que las estimaciones de grade con IA son orientativas (no hacemos gradeos oficiales) y se registran las decisiones de arquitectura (Fastify en `server/`, contratos en `shared/`, precios en USD de referencia, ingesta de ventas con IA con revisión de admins, sin cobros por ahora) en `AGENTS.md`, `docs/AGENT_REFERENCE.md` §9 y `docs/PROJECT_PLAN.md`.
 - `AGENTS.md` aligerado (de ≈5.700 a ≈2.600 tokens por turno): se conservan las reglas siempre activas y el detalle (layout completo, paleta, testing/CI, orquestación, commits/PR, mantenimiento de docs) pasa a `docs/AGENT_REFERENCE.md`, que se consulta solo cuando hace falta (CVC-53).
 - Mercado: toda la fila (y la tarjeta de la galería) es clickeable hacia la ficha; las cajas selladas ya no muestran "#" sin número (formateador `cardTitle`) (CVC-41).
