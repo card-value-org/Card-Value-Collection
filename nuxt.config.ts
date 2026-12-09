@@ -39,6 +39,10 @@ export default defineNuxtConfig({
     baseUrl: 'http://localhost:5173',
   },
 
+  // Valores por entorno: Nuxt los pisa con las variables NUXT_PUBLIC_* al arrancar (ver .env.example).
+  // apiBase: URL base de la API del backend (Fase 2); vacía mientras la app usa datos mock.
+  runtimeConfig: { public: { apiBase: '' } },
+
   // URL pública y nombre del sitio para el sitemap, robots y datos estructurados. En producción: NUXT_SITE_URL.
   site: { url: 'http://localhost:5173', name: 'KINGS CARDSAPP' },
 
