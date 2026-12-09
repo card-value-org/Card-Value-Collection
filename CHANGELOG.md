@@ -34,6 +34,7 @@
 - Vitest usa su propia config (plugin Vue y alias `@/` → `app/`), y los E2E de Playwright corren sobre el build de Nuxt (`node .output/server/index.mjs`) (CVC-69).
 
 ### Fixed
+- **Botones de ícono aplastados en móvil y tablet** (CVC-75): las clases `max-md:` y `max-lg:` (desde CVC-42) nunca se generaban, porque Tailwind las desactiva cuando hay pantallas `raw` (`short`, `tiny`). Se reescribieron con la clase de móvil sin prefijo más `md:`/`lg:`. Ahora Buscar, Idioma y moneda e Ingresar del encabezado miden 36×36 y la cámara y la flecha de la barra de Inicio 40×40, todos redondos. En escritorio no cambia. En móvil, el espacio entre los botones del encabezado pasa de 8 a 6 px para que entren a 360 px. Nuevo E2E que verifica que sean redondos.
 - El E2E del Comparador espera a que aparezcan las columnas antes de contarlas, en vez de contarlas apenas termina de cargar la página (CVC-71).
 - Se ajustan 3 archivos para la regla estricta de TypeScript que trae Nuxt (`noUncheckedIndexedAccess`): fechas del gráfico del Comparador, reparto de lotes y set por defecto de Checklists (CVC-69).
 
