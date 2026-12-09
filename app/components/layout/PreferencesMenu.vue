@@ -50,7 +50,7 @@ function optionClass(active: boolean): string {
   <div ref="root" class="relative">
     <button
       type="button"
-      class="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-semibold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand max-md:w-9 max-md:justify-center max-md:px-0"
+      class="inline-flex h-9 items-center gap-1.5 w-9 shrink-0 justify-center rounded-full border border-line bg-surface text-xs font-semibold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:w-auto md:justify-start md:px-3"
       :aria-label="t('topNav.preferences')"
       aria-haspopup="true"
       :aria-expanded="open"

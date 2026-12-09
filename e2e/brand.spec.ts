@@ -28,3 +28,23 @@ test('el encabezado con el nombre nuevo no genera scroll horizontal en móviles 
     }
   }
 })
+
+test('en móvil los botones de ícono del encabezado y del buscador de Inicio son redondos', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'En escritorio estos botones muestran texto.')
+  await page.goto('/')
+  const header = page.locator('header').first()
+  const searchBar = page.locator('main form').first()
+  const buttons = [
+    header.getByRole('button', { name: 'Buscar · Foto' }),
+    header.getByRole('button', { name: 'Idioma y moneda' }),
+    header.getByRole('button', { name: 'Ingresar' }),
+    searchBar.getByRole('button', { name: 'Subir foto / imagen' }),
+    searchBar.getByRole('button', { name: 'Buscar', exact: true }),
+  ]
+  for (const button of buttons) {
+    const box = await button.boundingBox()
+    expect(box, 'el botón debe estar visible').not.toBeNull()
+    expect(Math.abs(box!.width - box!.height), `ancho y alto iguales (${box!.width}x${box!.height})`).toBeLessThanOrEqual(1)
+    expect(box!.width).toBeGreaterThanOrEqual(36)
+  }
+})
