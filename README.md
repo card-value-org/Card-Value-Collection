@@ -43,7 +43,7 @@ La aplicación queda disponible en `http://localhost:5173`.
 ## Tests
 
 - **Unit:** archivos `*.spec.ts` al lado del código que prueban (`app/composables/`, `app/stores/`, `app/components/base/`). La configuración está en `vitest.config.ts` y el setup común en `app/test/setup.ts`.
-- **E2E:** flujos punta a punta en `e2e/*.spec.ts`. La configuración está en `playwright.config.ts`.
+- **E2E:** flujos punta a punta en `e2e/*.spec.ts`, sobre el build de Nuxt. `e2e/fixtures.ts` espera a que termine la hidratación; `e2e/seo.spec.ts` revisa el HTML del servidor y `e2e/migration.spec.ts` los 6 idiomas, errores de consola e hidratación, scroll e /Inicio en 1440×760. La configuración está en `playwright.config.ts`.
 - **CI:** cada PR a `main` corre typecheck, unit tests, build y E2E en GitHub Actions.
 
 ## Estructura del proyecto
@@ -69,6 +69,7 @@ app/
 ├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, sesión, colección, checklists, radar, dashboard y toasts)
 ├── test/               # Setup común de los unit tests (Pinia, localStorage, cookies, polyfills de jsdom y reemplazo de `#app`)
 ├── types/              # Interfaces y tipos TypeScript compartidos
+├── utils/              # Funciones sin estado que también usa nuxt.config.ts (rutas privadas por idioma)
 ├── layouts/            # default.vue: shell con nav, Buscador Universal, login, toasts y SEO por idioma (lang, hreflang)
 ├── middleware/         # locale-preference.global.ts: lleva / a la portada del idioma elegido
 ├── pages/              # Una ruta por archivo (/, /mercado, /coleccion, /checklists, /radar, /comparar, /cards/[id]); en otros idiomas con prefijo (/en/mercado)
