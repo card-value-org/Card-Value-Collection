@@ -42,14 +42,14 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'es' },
-      title: 'Card Value Collection',
+      title: 'KINGS CARDSAPP',
       meta: [
         { charset: 'UTF-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
         { name: 'theme-color', content: '#FFFFFF' },
         {
           name: 'description',
-          content: 'Card Value Collection: guía de precios de cartas de fútbol, ventas reales, población y seguimiento de tu colección.',
+          content: 'Kings CardsApp: guía de precios de cartas de fútbol, ventas reales, población y seguimiento de tu colección.',
         },
       ],
       link: [

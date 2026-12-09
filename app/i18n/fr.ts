@@ -48,7 +48,7 @@ export const fr: Messages = {
     live: 'en direct',
   },
   search: {
-    title: 'Recherche universelle · Card Value',
+    title: 'Recherche universelle · KINGS CARDSAPP',
     modes: 'Type de recherche',
     photo: 'Importer photo / image',
     text: 'Texte / nom',

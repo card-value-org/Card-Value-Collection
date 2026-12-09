@@ -3,6 +3,7 @@
 ## 2026-12-09
 
 ### Added
+- E2E de marca (`e2e/brand.spec.ts`): título de la pestaña, encabezado sin el nombre anterior y sin scroll horizontal a 390 y 360 px. Test unitario que revisa que los 6 diccionarios usen KINGS CARDSAPP (CVC-75).
 - **URLs por idioma** con `@nuxtjs/i18n` (CVC-71):
   - El español queda sin prefijo (`/mercado`) y los otros 5 idiomas llevan el suyo (`/en/mercado`, `/ja/mercado`). Cada idioma tiene su propia URL que se puede compartir y que los buscadores pueden indexar.
   - El selector de idioma lleva a la misma página en el idioma elegido y lo recuerda en la cookie `cvc-locale`. Al volver a entrar por `/`, se abre la portada en ese idioma.
@@ -12,6 +13,10 @@
 - `.env.example` con `NUXT_PUBLIC_I18N_BASE_URL` (URL pública para los `hreflang`) (CVC-71).
 
 ### Changed
+- **Nombre nuevo: KINGS CARDSAPP** (CVC-75):
+  - Reemplaza a Card Value en el encabezado, el login, el título del buscador (6 idiomas), el título y la descripción del sitio, el nombre del paquete (`kings-cardsapp`) y el título del README.
+  - En móvil el texto del encabezado es un poco más chico (`text-xs`, espaciado `0.12em`) para que el botón de ingresar no quede cortado; en tablet y escritorio no cambia.
+  - Los logos nuevos llegan en CVC-76.
 - Los links internos usan `NuxtLinkLocale` y la navegación principal calcula la sección activa con el prefijo del idioma (`useSectionLink`). `<html lang>` pasa de `es` a `es-ES` (y equivalentes). Las 42 capturas contra CVC-70 dan cero píxeles de diferencia (CVC-71).
 - `.gitignore` ignora `.env` y `.env.*` (antes solo `.env*.local`), salvo `.env.example` (CVC-71).
 - **Estado compatible con SSR**, sin cambios visuales (CVC-70):
@@ -29,6 +34,7 @@
 - Vitest usa su propia config (plugin Vue y alias `@/` → `app/`), y los E2E de Playwright corren sobre el build de Nuxt (`node .output/server/index.mjs`) (CVC-69).
 
 ### Fixed
+- **Botones de ícono aplastados en móvil y tablet** (CVC-75): las clases `max-md:` y `max-lg:` (desde CVC-42) nunca se generaban, porque Tailwind las desactiva cuando hay pantallas `raw` (`short`, `tiny`). Se reescribieron con la clase de móvil sin prefijo más `md:`/`lg:`. Ahora Buscar, Idioma y moneda e Ingresar del encabezado miden 36×36 y la cámara y la flecha de la barra de Inicio 40×40, todos redondos. En escritorio no cambia. En móvil, el espacio entre los botones del encabezado pasa de 8 a 6 px para que entren a 360 px. Nuevo E2E que verifica que sean redondos.
 - El E2E del Comparador espera a que aparezcan las columnas antes de contarlas, en vez de contarlas apenas termina de cargar la página (CVC-71).
 - Se ajustan 3 archivos para la regla estricta de TypeScript que trae Nuxt (`noUncheckedIndexedAccess`): fechas del gráfico del Comparador, reparto de lotes y set por defecto de Checklists (CVC-69).
 

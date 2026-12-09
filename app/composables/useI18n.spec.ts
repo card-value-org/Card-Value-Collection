@@ -50,4 +50,18 @@ describe('useI18n', () => {
     expect(keys(dictionary).sort()).toEqual(keys(es).sort())
     expect(values(dictionary).every((text) => text.trim().length > 0)).toBe(true)
   })
+
+  it.each([
+    ['es', es],
+    ['en', en],
+    ['fr', fr],
+    ['pt', pt],
+    ['ja', ja],
+    ['zh', zh],
+  ])('el diccionario %s usa la marca KINGS CARDSAPP y no el nombre anterior', (_locale, dictionary) => {
+    const texts = values(dictionary)
+    expect(texts.some((text) => /cards?value/i.test(text))).toBe(false)
+    expect(texts.some((text) => /Kings Cards App|KingsCardsApp/i.test(text))).toBe(false)
+    expect(dictionary.search.title).toContain('KINGS CARDSAPP')
+  })
 })
