@@ -15,7 +15,7 @@ const { t } = useI18n()
     <span class="block h-6 w-7 shrink-0">
       <BaseCrownIcon />
     </span>
-    <span class="whitespace-nowrap text-sm font-bold uppercase tracking-[0.2em] text-ink-heading">
+    <span class="whitespace-nowrap text-xs font-bold uppercase tracking-[0.12em] sm:text-sm sm:tracking-[0.2em] text-ink-heading">
       KINGS CARDSAPP
     </span>
   </NuxtLinkLocale>

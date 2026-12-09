@@ -15,3 +15,16 @@ test('ninguna página pública muestra el nombre anterior', async ({ page }) => 
     await expect(page.locator('body')).not.toContainText(/card\s?value/i)
   }
 })
+
+test('el encabezado con el nombre nuevo no genera scroll horizontal en móviles chicos', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'El wordmark se achica solo en móvil.')
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const path of ['/', '/mercado']) {
+      await page.goto(path)
+      await expect(page.getByRole('link', { name: /^KINGS CARDSAPP,/ }).first()).toBeVisible()
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow, `${path} a ${width}px`).toBeLessThanOrEqual(0)
+    }
+  }
+})
