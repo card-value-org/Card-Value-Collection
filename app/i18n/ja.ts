@@ -10,6 +10,20 @@ export const ja: Messages = {
     compare: '比較',
     cardDetail: 'カード詳細',
   },
+  seo: {
+    homeDescription: 'サッカーカードの価格ガイド：実際の成約価格、グレード別ポピュレーション、コレクションの価値。',
+    marketDescription: '実際の販売、月間変動、グレード別ポピュレーションを備えたサッカーカード価格指数。',
+    checklistsDescription: 'サッカーの公式セットチェックリスト：持っているカードをチェックして、足りない枚数を確認。',
+    cardDescription: 'このカードの最新価格、実際の販売履歴、グレード別ポピュレーション。',
+    privateDescription: 'Kings CardsApp のあなた専用スペース。',
+  },
+  errors: {
+    notFoundTitle: 'ページが見つかりません',
+    notFoundText: 'お探しのページは存在しないか、移動しました。',
+    genericTitle: '問題が発生しました',
+    genericText: 'このページを読み込めませんでした。しばらくしてからもう一度お試しください。',
+    backHome: 'ホームに戻る',
+  },
   actions: {
     login: 'ログイン',
     goPro: 'Proにする',

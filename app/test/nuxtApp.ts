@@ -24,8 +24,20 @@ const i18n = {
   t: (key: string): string => lookup(dictionaries[testLocale.value], key) ?? lookup(es, key) ?? key,
 }
 
+/** Simula una página que todavía se está hidratando; `finishTestHydration` dispara 'app:suspense:resolve'. */
+export const testHydration = { isHydrating: false, pending: [] as Array<() => void> }
+
+export function finishTestHydration(): void {
+  testHydration.isHydrating = false
+  for (const callback of testHydration.pending.splice(0)) callback()
+}
+
 export function useNuxtApp() {
-  return { $i18n: i18n }
+  return {
+    $i18n: i18n,
+    isHydrating: testHydration.isHydrating,
+    hooks: { hookOnce: (_name: 'app:suspense:resolve', callback: () => void) => testHydration.pending.push(callback) },
+  }
 }
 
 function readCookie(name: string): string | null {
@@ -47,3 +59,10 @@ export function useCookie<T extends string | null>(name: string, options: { defa
 }
 
 export function useHead(): void {}
+
+/** Último objeto pasado a useSeoMeta, para revisar título, descripción y robots en los tests. */
+export const testSeoMeta: { last: Record<string, unknown> | null } = { last: null }
+
+export function useSeoMeta(input: Record<string, unknown>): void {
+  testSeoMeta.last = input
+}

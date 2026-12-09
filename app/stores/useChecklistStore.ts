@@ -1,13 +1,14 @@
-import { defineStore, skipHydrate } from 'pinia'
+import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
-import { readStorage, writeStorage } from '@/composables/useClientStorage'
+import { onClientHydrated, readStorage, writeStorage } from '@/composables/useClientStorage'
+import { usePreferenceCookie } from '@/composables/usePreferenceCookie'
 import { cards as marketCards } from '@/data/cards'
 import { checklistSets, demoOwnedCardIds } from '@/data/checklists'
 import type { ChecklistCard, ChecklistFilter, ChecklistSet } from '@/types'
 
 const OWNED_STORAGE_KEY = 'cvc-checklist-owned'
-const SET_STORAGE_KEY = 'cvc-checklist-set'
-const FILTER_STORAGE_KEY = 'cvc-checklist-filter'
+const SET_COOKIE = 'cvc-checklist-set'
+const FILTER_COOKIE = 'cvc-checklist-filter'
 const FILTERS: readonly ChecklistFilter[] = ['all', 'owned', 'missing', 'special']
 
 // Sin datos guardados se cargan las marcas demo; si lo guardado está dañado, se descarta.
@@ -28,27 +29,22 @@ function defaultSet(): ChecklistSet {
   return set
 }
 
-function readSetId(): string {
-  const stored = readStorage(SET_STORAGE_KEY)
-  return checklistSets.find((set) => set.id === stored)?.id ?? defaultSet().id
-}
-
-function readFilter(): ChecklistFilter {
-  const stored = readStorage(FILTER_STORAGE_KEY)
-  return FILTERS.find((filter) => filter === stored) ?? 'all'
-}
-
 export const useChecklistStore = defineStore('checklist', () => {
-  const ownedIds = ref<string[]>(readOwned())
-  const selectedSetId = ref<string>(readSetId())
-  const filter = ref<ChecklistFilter>(readFilter())
+  // Las marcas "La tengo" pueden ser muchas y siguen en localStorage: el servidor y el primer pintado usan las demo
+  // y las guardadas se aplican al terminar la hidratación. Set y filtro van en cookies para que el servidor ya los pinte.
+  const ownedIds = ref<string[]>([...demoOwnedCardIds])
+  onClientHydrated(() => (ownedIds.value = readOwned()))
+  const selectedSetId = usePreferenceCookie<string>(
+    SET_COOKIE,
+    checklistSets.map((set) => set.id),
+    defaultSet().id,
+  )
+  const filter = usePreferenceCookie<ChecklistFilter>(FILTER_COOKIE, FILTERS, 'all')
 
   watch(ownedIds, (value) => writeStorage(OWNED_STORAGE_KEY, JSON.stringify(value)), {
     deep: true,
     flush: 'sync',
   })
-  watch(selectedSetId, (value) => writeStorage(SET_STORAGE_KEY, value), { flush: 'sync' })
-  watch(filter, (value) => writeStorage(FILTER_STORAGE_KEY, value), { flush: 'sync' })
 
   const ownedSet = computed(() => new Set(ownedIds.value))
 
@@ -96,8 +92,8 @@ export const useChecklistStore = defineStore('checklist', () => {
   }
 
   return {
-    selectedSetId: skipHydrate(selectedSetId),
-    filter: skipHydrate(filter),
+    selectedSetId,
+    filter,
     selectedSet,
     visibleCards,
     filterCounts,

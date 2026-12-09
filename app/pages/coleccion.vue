@@ -14,6 +14,7 @@ import CollectionKpis from '@/components/collection/CollectionKpis.vue'
 import CollectionTabs from '@/components/collection/CollectionTabs.vue'
 import { cardTitle } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
+import { usePageSeo } from '@/composables/usePageSeo'
 import { useAuthStore } from '@/stores/useAuthStore'
 import { useCollectionStore } from '@/stores/useCollectionStore'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
@@ -23,6 +24,7 @@ import type { CollectionEntry, CollectionItem } from '@/types'
 definePageMeta({ name: 'collection', titleKey: 'nav.collection' })
 
 const { t } = useI18n()
+usePageSeo({ title: () => t('nav.collection'), description: () => t('seo.privateDescription'), noindex: true })
 const collection = useCollectionStore()
 const toast = useToastStore()
 // Invitado ve la colección demo; agregar, editar o borrar pide iniciar sesión.

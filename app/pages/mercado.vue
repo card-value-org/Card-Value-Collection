@@ -7,6 +7,7 @@ import MarketGrid from '@/components/cards/MarketGrid.vue'
 import MarketLayoutToggle from '@/components/cards/MarketLayoutToggle.vue'
 import MarketTable from '@/components/cards/MarketTable.vue'
 import { useI18n } from '@/composables/useI18n'
+import { usePageSeo } from '@/composables/usePageSeo'
 import { useMarketStore } from '@/stores/useMarketStore'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
 
@@ -16,6 +17,7 @@ const market = useMarketStore()
 const { results } = storeToRefs(market)
 const { marketLayout } = storeToRefs(usePreferencesStore())
 const { t } = useI18n()
+usePageSeo({ title: () => t('nav.market'), description: () => t('seo.marketDescription') })
 </script>
 
 <template>
