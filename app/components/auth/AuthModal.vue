@@ -103,7 +103,7 @@ const socialClass =
 
       <header class="flex flex-col items-center gap-2 text-center">
         <span class="h-10 w-10 text-brand-crimson dark:text-gold"><BaseCrownIcon /></span>
-        <p class="font-display text-2xl font-bold text-ink-heading">Card Value Collection</p>
+        <p class="font-display text-2xl font-bold text-ink-heading">KINGS CARDSAPP</p>
         <h2 class="text-sm text-ink-muted">
           {{ isPrompt ? t('auth.promptTitle') : isSignup ? t('auth.signupTitle') : t('auth.loginTitle') }}
         </h2>

@@ -10,13 +10,13 @@ const { t } = useI18n()
   <NuxtLinkLocale
     to="/"
     class="inline-flex shrink-0 items-center gap-2.5 text-brand hover:no-underline"
-    :aria-label="`Card Value, ${t('nav.home')}`"
+    :aria-label="`KINGS CARDSAPP, ${t('nav.home')}`"
   >
     <span class="block h-6 w-7 shrink-0">
       <BaseCrownIcon />
     </span>
     <span class="whitespace-nowrap text-sm font-bold uppercase tracking-[0.2em] text-ink-heading">
-      Card Value
+      KINGS CARDSAPP
     </span>
   </NuxtLinkLocale>
 </template>
