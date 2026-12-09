@@ -6,7 +6,7 @@ import { fr } from '@/i18n/fr'
 import { ja } from '@/i18n/ja'
 import { pt } from '@/i18n/pt'
 import { zh } from '@/i18n/zh'
-import { usePreferencesStore } from '@/stores/usePreferencesStore'
+import { testLocale } from '@/test/nuxtApp'
 
 /** Lista plana de claves, ej. 'nav.market', para comparar diccionarios. */
 function keys(node: object, prefix = ''): string[] {
@@ -20,12 +20,24 @@ function values(node: object): string[] {
 }
 
 describe('useI18n', () => {
-  it('traduce según el idioma elegido', () => {
-    const preferences = usePreferencesStore()
-    const { t } = useI18n()
+  it('traduce según el idioma activo (en la app, el de la URL)', () => {
+    const { t, locale } = useI18n()
     expect(t('nav.market')).toBe(es.nav.market)
-    preferences.locale = 'en'
+    testLocale.value = 'en'
+    expect(locale.value).toBe('en')
     expect(t('nav.market')).toBe(en.nav.market)
+  })
+
+  it.each([
+    ['es', es],
+    ['en', en],
+    ['fr', fr],
+    ['pt', pt],
+    ['ja', ja],
+    ['zh', zh],
+  ])('el diccionario %s se exporta por defecto para la carga diferida de @nuxtjs/i18n', async (locale, dictionary) => {
+    const module: { default: unknown } = await import(`@/i18n/${locale}.ts`)
+    expect(module.default).toBe(dictionary)
   })
 
   it.each([

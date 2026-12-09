@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import BaseCrownIcon from '@/components/base/BaseCrownIcon.vue'
 import { useI18n } from '@/composables/useI18n'
 
@@ -6,7 +7,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <RouterLink
+  <NuxtLinkLocale
     to="/"
     class="inline-flex shrink-0 items-center gap-2.5 text-brand hover:no-underline"
     :aria-label="`Card Value, ${t('nav.home')}`"
@@ -17,5 +18,5 @@ const { t } = useI18n()
     <span class="whitespace-nowrap text-sm font-bold uppercase tracking-[0.2em] text-ink-heading">
       Card Value
     </span>
-  </RouterLink>
+  </NuxtLinkLocale>
 </template>

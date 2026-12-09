@@ -18,6 +18,7 @@ test('"Ver en Mercado" lleva al detalle de la carta', async ({ page }) => {
 test('el comparador muestra 3 columnas y permite quitar una carta', async ({ page }) => {
   await page.goto('/comparar')
   const remove = page.getByRole('button', { name: /^Quitar de la comparación/ })
+  await expect(remove.first()).toBeVisible()
   const initial = await remove.count()
   expect(initial).toBeGreaterThan(0)
   await remove.first().click()

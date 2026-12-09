@@ -2,7 +2,9 @@
 /ai-workflow/
 node_modules
 dist
-.env*.local
+.env
+.env.*
+!.env.example
 *.log
 .DS_Store
 test-results/

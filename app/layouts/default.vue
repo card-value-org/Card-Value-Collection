@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useHead } from '#app'
+import { useLocaleHead } from '#i18n'
 import { watch } from 'vue'
 import AuthModal from '@/components/auth/AuthModal.vue'
 import BaseToastContainer from '@/components/base/BaseToastContainer.vue'
@@ -14,11 +15,15 @@ const preferences = usePreferencesStore()
 useSearchShortcut()
 
 // Tema e idioma en <html> vía useHead: el servidor ya los pinta en el HTML (sin tocar `document`).
+// useLocaleHead suma el `lang` del idioma de la URL y los <link hreflang> a la misma página en los 6 idiomas.
+const localeHead = useLocaleHead({ seo: true })
 useHead({
   htmlAttrs: {
     class: () => (preferences.theme === 'dark' ? 'dark' : ''),
-    lang: () => preferences.locale,
+    lang: () => localeHead.value.htmlAttrs.lang,
   },
+  link: () => localeHead.value.link,
+  meta: () => localeHead.value.meta,
 })
 
 // useHead actualiza el DOM después del primer pintado; en el navegador se aplica también al instante

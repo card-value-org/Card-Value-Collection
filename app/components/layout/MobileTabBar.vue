@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLink } from '#components'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Ellipsis } from 'lucide-vue-next'
@@ -9,7 +10,7 @@ import { mobilePrimaryNavIds, navItems } from '@/data/navigation'
 // Barra inferior solo en móvil (< md), adaptada de Figma 03 · Mobile App: 3 secciones + "Más".
 const route = useRoute()
 const { t } = useI18n()
-const { linkTo, onSectionClick } = useSectionLink()
+const { isActive, linkTo, onSectionClick } = useSectionLink()
 
 const primaryItems = navItems.filter((item) => mobilePrimaryNavIds.includes(item.id))
 const moreItems = navItems.filter((item) => !mobilePrimaryNavIds.includes(item.id))
@@ -17,7 +18,6 @@ const moreItems = navItems.filter((item) => !mobilePrimaryNavIds.includes(item.i
 const isMoreOpen = ref(false)
 const root = ref<HTMLElement | null>(null)
 
-const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 const isMoreActive = computed(() => moreItems.some((item) => isActive(item.to)))
 
 watch(() => route.fullPath, () => (isMoreOpen.value = false))
@@ -54,7 +54,7 @@ const tabClass = 'hover:no-underline flex flex-1 flex-col items-center justify-c
       class="absolute inset-x-3 bottom-full mb-2 flex flex-col rounded-lg border border-line bg-canvas py-1 shadow-lg dark:border-brand"
     >
       <li v-for="item in moreItems" :key="item.id">
-        <RouterLink
+        <NuxtLink
           :to="linkTo(item.to)"
           :aria-current="isActive(item.to) ? 'page' : undefined"
           class="flex items-center gap-3 px-4 py-3 text-sm font-semibold transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
@@ -63,13 +63,13 @@ const tabClass = 'hover:no-underline flex flex-1 flex-col items-center justify-c
         >
           <component :is="item.icon" class="h-5 w-5" aria-hidden="true" />
           {{ t(item.labelKey) }}
-        </RouterLink>
+        </NuxtLink>
       </li>
     </ul>
 
     <ul class="flex">
       <li v-for="item in primaryItems" :key="item.id" class="flex flex-1">
-        <RouterLink
+        <NuxtLink
           :to="linkTo(item.to)"
           :aria-current="isActive(item.to) ? 'page' : undefined"
           :class="[tabClass, isActive(item.to) ? 'text-brand-crimson-text' : 'text-ink-muted hover:text-ink-heading']"
@@ -77,7 +77,7 @@ const tabClass = 'hover:no-underline flex flex-1 flex-col items-center justify-c
         >
           <component :is="item.icon" class="h-5 w-5" aria-hidden="true" />
           {{ t(item.labelKey) }}
-        </RouterLink>
+        </NuxtLink>
       </li>
       <li class="flex flex-1">
         <button

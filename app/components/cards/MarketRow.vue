@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
@@ -76,14 +77,14 @@ const trend = computed(() => (props.card.monthlyChange >= 0 ? 'up' : 'down'))
         <span class="text-xs text-ink-muted md:sr-only">{{ t('market.lastSold') }}</span>
         <span class="text-lg font-bold tabular-nums text-ink-heading">{{ formatMoney(card.lastSold) }}</span>
       </p>
-      <RouterLink
+      <NuxtLinkLocale
         :to="{ name: 'card-detail', params: { id: card.id } }"
         class="inline-flex items-center gap-1 py-2 text-xs after:absolute after:inset-0 font-bold uppercase tracking-wider text-brand-crimson-text transition-opacity md:py-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"
       >
         {{ t('market.viewCard') }}
         <span class="sr-only">: {{ cardTitle(card) }}</span>
         <ArrowRight class="h-3 w-3" aria-hidden="true" />
-      </RouterLink>
+      </NuxtLinkLocale>
     </div>
   </article>
 </template>
