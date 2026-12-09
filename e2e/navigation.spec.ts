@@ -1,5 +1,5 @@
 // Smoke E2E: cada vista principal carga con su título y sin scroll horizontal.
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const views = [
   { path: '/mercado', heading: 'Índice de precios & ventas reales' },
