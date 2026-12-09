@@ -98,7 +98,7 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 
 ## 9. Fase 2 · Decisiones de arquitectura (backend)
 
-- **Stack:** monorepo. FE en la raíz; backend en `server/` con Node 22 + TypeScript estricto + **Fastify** + Zod (`fastify-type-provider-zod`), `@fastify/cors`, `helmet`, `rate-limit` y OpenAPI; contratos compartidos en `shared/` (esquemas Zod = fuente de verdad de DTOs).
+- **Stack:** monorepo. FE en la raíz; backend en `server/` con Node 22 + TypeScript estricto + **Fastify** + Zod (`fastify-type-provider-zod`), `@fastify/cors`, `helmet`, `rate-limit` y OpenAPI; contratos compartidos en `contracts/` (esquemas Zod = fuente de verdad de DTOs).
 - **Datos y auth:** PostgreSQL y Supabase Auth (Email, Google, Microsoft/Outlook; Apple TBD), con RLS. Roles `collector` (por defecto) y `admin` (solo Facundo y Franco, por lista de correos de entorno). Sin token = Invitado: solo GET públicos; las mutaciones responden 401.
 - **API:** prefijo `/api/v1`; paginación `{ items, page, pageSize, total }`; errores `{ error: { code, message, details? } }`.
 - **Moneda:** todos los importes de la API van en **USD (referencia)**; las ventas conservan `priceOriginal` y `currency`. El FE convierte con `GET /api/v1/rates` (USD, EUR, ARS, BRL, JPY, CNY). Prioridad de mercado: España (EUR), EE. UU. (USD), Argentina (ARS).
@@ -108,3 +108,15 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
 - **Sin cobros:** planes y pagos quedan TBD; el modelo deja lugar para un campo `plan`.
 - **Mercado:** es un agregador de resultados de varios mercados con enlaces; no hay compraventa interna.
 - **SEO:** a evaluar en Fase 3 con prerender/SSG de páginas públicas (carta, rankings); las rutas de carta llevan `slug` legible desde ya.
+
+## 10. F1.B4 · Migración a Nuxt y rebranding KINGS CARDSAPP
+
+- **Por qué Nuxt:** el producto necesita visibilidad en buscadores y redes (SEO), URLs por idioma para los 6 idiomas, sesión más segura por cookie y rendimiento. Es una herramienta con una mitad pública (fichas, rankings, sets, Mercado) y otra privada (Colección, Radar, Comparador, Admin).
+- **Renderizado híbrido:** páginas públicas con SSR (con caché por ruta cuando haya API); rutas privadas con `ssr: false` (modo SPA). El HTML público no depende de JavaScript.
+- **Stack FE:** Nuxt 4 con `app/` como `srcDir`, Tailwind v3 (`@nuxtjs/tailwindcss`), Pinia (`@pinia/nuxt`), `@nuxtjs/i18n` (es por defecto sin prefijo; en, fr, pt, ja, zh con prefijo), `@nuxtjs/sitemap` y `@nuxtjs/robots`. Los imports siguen siendo explícitos con `@/`.
+- **Fastify sigue siendo la API** (`server/`): la lógica de negocio, la ingesta con IA, las tareas programadas y el admin no se mueven al servidor de Nuxt; Nuxt solo renderiza y consume la API.
+- **Contratos:** el paquete compartido vive en `contracts/` (no `shared/`, que Nuxt reserva para código compartido app/servidor).
+- **Migración sin cambios visuales:** cada ticket mantiene el mismo aspecto (1440, 768 y 390, Light y Dark) y /Inicio sin scrollbar vertical en 1440×760. Primero Nuxt en modo SPA (mismo comportamiento), luego estado compatible con SSR, i18n, SSR por ruta y SEO, tests y despliegue.
+- **Marca:** KINGS CARDSAPP (correo kingcards.org@gmail.com, con alias `+nombre` por plataforma). Logos: isologo, isotipo, logotipo e imagotipo, en versión Dark (original) y Light (misma paleta con la luminosidad invertida), con fondo transparente y exportables en SVG desde el Design System de Figma (`01 · Design System`: Logos, Logos Light, y Favicon/íconos/imagen social). El rebranding sigue el Design-First Gate: sus tickets no se asignan sin links de Figma.
+- **Escritura de la marca:** en el wordmark, encabezados, botones, `<title>` y metadatos va en mayúsculas, `KINGS CARDSAPP` (igual que el logo); dentro de oraciones y texto corrido va `Kings CardsApp`. Nunca `Kings Cards App`, `KingsCardsApp` ni el nombre anterior (Card Value).
+- **Orden:** migración a Nuxt (CVC-69 a CVC-74) y rebranding (CVC-75 a CVC-78) → luego Fase 2 (backend), cuando se mueven los tickets de backend a "Tareas por hacer".
