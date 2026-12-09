@@ -8,7 +8,7 @@ Detalle que **no** se carga en cada turno. `AGENTS.md` tiene las reglas cortas y
 
 - **Alias `@/`:** mapea a `app/` (lo provee Nuxt; `vitest.config.ts` lo replica para los unit tests). Usar siempre `@/`, nunca imports relativos con `../`.
 - **`app/components/base/`:** componentes de UI genéricos y reutilizables sin lógica de negocio (prefijo `Base*`).
-- **`app/components/layout/`:** componentes de estructura de página (`AppHeader`, `AppSidebar`).
+- **`app/components/layout/`:** componentes de estructura de página (`AppTopNav`, `NavDrawer`, `MobileTabBar`, `PreferencesMenu`, `AccountMenu`, `MarketPulseTicker`).
 - **`app/components/search/`:** Buscador Universal (`UniversalSearchModal`), montado una sola vez en `app/layouts/default.vue` y abierto vía `useSearchStore`.
 - **`app/components/cards/`:** componentes específicos del dominio de cartas y guía de precios.
 - **`app/components/<vista>/`:** secciones propias de una sola vista (ej. `home/` para la página `index.vue`); si se reutilizan en otra vista, mover a `cards/` o `base/`.
@@ -16,9 +16,10 @@ Detalle que **no** se carga en cada turno. `AGENTS.md` tiene las reglas cortas y
 - **`app/types/index.ts`:** interfaces y tipos TypeScript compartidos.
 - **`app/composables/`:** lógica reactiva reutilizable (`use*.ts`).
 - **`public/cards/`:** imágenes estáticas de cartas, referenciadas desde raíz como `/cards/<archivo>.png`.
-- **Páginas y rutas (Nuxt):** cada archivo de `app/pages/` es una ruta (`index.vue` → `/`, `mercado.vue`, `coleccion.vue`, `checklists.vue`, `radar.vue`, `comparar.vue`, `cards/[id].vue`). Cada página declara en `definePageMeta` su `name` (los `RouterLink` usan esos nombres: `home`, `market`, `card-detail`, etc.) y su `titleKey`. `app/router.options.ts` define el scroll al navegar.
+- **Páginas y rutas (Nuxt):** cada archivo de `app/pages/` es una ruta (`index.vue` → `/`, `mercado.vue`, `coleccion.vue`, `checklists.vue`, `radar.vue`, `comparar.vue`, `cards/[id].vue`). Cada página declara en `definePageMeta` su `name` (`home`, `market`, `card-detail`, etc.) y su `titleKey`; los links internos usan `NuxtLinkLocale` para conservar el idioma. `app/router.options.ts` define el scroll al navegar y `app/middleware/` la portada del idioma elegido.
+- **`app/utils/`:** funciones sin estado que también usa `nuxt.config.ts` (ej. `routeRules.ts`, rutas privadas por idioma); no importan nada de la app.
 - **Shell y stores:** `app/app.vue` monta `<NuxtLayout><NuxtPage /></NuxtLayout>`; `app/layouts/default.vue` es el shell (nav, Buscador Universal, login y toasts) y `app/stores/` el estado global Pinia (`@pinia/nuxt`).
-- **Config:** `nuxt.config.ts` (`srcDir: app/`, `ssr: true` con `routeRules` para las privadas desde `CVC-72`, `head`, módulos Tailwind y Pinia, puerto 5173). Los componentes se importan explícitamente con `@/` (registro automático desactivado).
+- **Config:** `nuxt.config.ts` (`srcDir: app/`, `ssr: true` con `routeRules` para las privadas desde `CVC-72`, `head`, `runtimeConfig.public.apiBase`, módulos Tailwind, Pinia, i18n, sitemap y robots, puerto 5173), `vitest.config.ts` (unit tests) y `playwright.config.ts` (E2E sobre el build). El build va a `.output/`; ya no quedan archivos de la etapa Vite (`index.html`, `vite.config.ts`, `src/`, `dist/`). Los componentes se importan explícitamente con `@/` (registro automático desactivado).
 
 ## 2. Tooling
 
@@ -38,8 +39,10 @@ npm run typecheck  # ejecuta nuxt typecheck (vue-tsc con la config estricta de N
 npm run test       # unit tests con Vitest (una corrida); test:watch en modo watch
 npm run test:e2e   # E2E con Playwright contra el build (desktop 1440 + mobile 390); la primera vez: npm run test:e2e:install
 npm run build      # ejecuta nuxt build (genera .output/)
-npm run preview    # previsualiza el build de producción (nuxt preview)
+npm run preview    # sirve el build en http://localhost:3000 (nuxt preview; otro puerto con PORT)
 ```
+
+**Producción:** `node .output/server/index.mjs` con las variables de `.env.example` (`NUXT_SITE_URL`, `NUXT_PUBLIC_I18N_BASE_URL`, `NUXT_PUBLIC_API_BASE`), que se leen al arrancar. Opciones de hosting (Cloudflare, Vercel, Netlify o servidor Node, sin decidir) en `docs/RUNBOOKS.md` §8. `vite` y `@vitejs/plugin-vue` siguen como dependencias de desarrollo: `vite` fija la misma versión que usa Nuxt y el plugin lo usa Vitest.
 
 Todavía no hay scripts de linter ni formateador. Los comandos los ejecuta el humano (salvo que lo pida o apruebe explícitamente).
 
