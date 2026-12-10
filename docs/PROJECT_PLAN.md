@@ -1,4 +1,4 @@
-# Plan del Proyecto — Card Value Collection
+# Plan del Proyecto — KINGS CARDSAPP
 
 Documento vivo de memoria y decisiones del proyecto. Debe consultarse antes de planificar fases, analizar referencias o redactar tickets.
 
@@ -130,6 +130,7 @@ Construir la aplicación web de referencia para coleccionistas de cartas de **F�
 - **2026-12-09:** SSR por ruta y SEO base (`CVC-72`): las páginas públicas (`/`, `/mercado`, `/checklists`, `/cards/...`) llegan renderizadas desde el servidor y las privadas (`/coleccion`, `/radar`, `/comparar`) siguen en modo SPA con `noindex`. Cada página tiene título, descripción y Open Graph por idioma; hay `/sitemap.xml` con los 6 idiomas, `robots.txt`, página 404 traducida y JSON-LD `WebSite`. Node sube a `22.22.3` (lo piden los módulos de sitemap y robots). El set y el filtro de Checklists pasan a cookies (cada navegador vuelve una vez al set por defecto). En producción hay que definir `NUXT_SITE_URL` y `NUXT_PUBLIC_I18N_BASE_URL`.
 - **2026-12-09:** Tests de la migración (`CVC-73`): un E2E recorre los 6 idiomas y falla si aparece un error de consola o de hidratación (también con sesión y preferencias guardadas), si una privada deja de ser SPA con `noindex`, si alguna página genera scroll horizontal o si /Inicio deja de entrar en 1440×760. Las rutas privadas pasan a `app/utils/routeRules.ts` para poder probarlas. El CI ya corría los E2E sobre el build de Nuxt, así que no cambia.
 - **2026-12-09:** Build y despliegue de Nuxt (`CVC-74`): `npm run build` genera `.output/` y `npm run preview` lo sirve sin errores; en producción se corre `node .output/server/index.mjs` con las variables `NUXT_SITE_URL`, `NUXT_PUBLIC_I18N_BASE_URL` y `NUXT_PUBLIC_API_BASE`. El hosting **no se decide todavía**: `docs/RUNBOOKS.md` §8 compara Cloudflare Workers, Vercel (Hobby no permite uso comercial), Netlify y un servidor Node; la elección queda para el ticket de hosting de producción (Bloque 3.3). Con esto termina la parte técnica de la migración; quedan los tickets de logos, favicon y docs del rebranding (`CVC-76` a `CVC-78`).
+- **2026-12-10:** Docs del rebranding (`CVC-78`): la documentación del repo nombra al producto KINGS CARDSAPP. Jira, el repo y la organización de GitHub, Confluence y Figma siguen con el nombre anterior hasta que Facundo los renombre a mano (cambian las URLs); hasta entonces los docs los citan tal cual. Quedan `CVC-76` (logos) y `CVC-77` (favicon/OG), bloqueados porque el asiento View de Figma no permite exportar los SVG/PNG.
 
 ---
 
