@@ -54,7 +54,7 @@ Vigente desde 2026-12-08. **Figma es la fuente de verdad visual; el código la s
 - **Vue 3** con `<script setup lang="ts">`; macros tipadas (`defineProps<...>()`, `defineEmits<...>()`, `defineModel<...>()`); TypeScript estricto, tipos en `app/types/index.ts`, sin `any`.
 - **Estilos:** tokens `--color-*` del Design System → `tailwind.config.js`, Light y Dark Gold sin duplicar componentes; esquinas `rounded-lg` (controles) / `rounded-2xl` (paneles, modales) / `rounded-full` (píldoras); `cursor-pointer` en lo clickeable; `tabular-nums` en precios. Paleta y reglas globales en la referencia.
 - **i18n:** ES por defecto + EN, FR, PT, JA, ZH (`app/i18n/locales.ts`); toda clave nueva va en los 6 diccionarios. Solo Fútbol.
-- **Pinia** para estado compartido (filtros, moneda, tema, idioma, colección). **Mobile-first** (`md:`/`lg:`). **Accesibilidad:** `alt`, `aria-label`, etiquetas semánticas.
+- **Pinia** para estado compartido (filtros, moneda, tema, idioma, colección). **Estado compatible con SSR:** nunca usar `window`, `document` ni `localStorage` al crear un store o en el `setup`. Usar `@/composables/useClientStorage` con `skipHydrate` en los stores, cookies (`useCookie`) para tema, idioma, moneda y layouts, y `onMounted` para APIs del navegador. **Mobile-first** (`md:`/`lg:`). **Accesibilidad:** `alt`, `aria-label`, etiquetas semánticas.
 - **Componentes pequeños** de una sola responsabilidad; verificar `components/base/` antes de crear uno. **Comentarios mínimos** (regla #6 de `ai-workflow/AGENTS.md`).
 
 ## Commits y PR

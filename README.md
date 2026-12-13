@@ -66,7 +66,7 @@ app/
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr, pt, ja, zh)
 ├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, sesión, colección, checklists, radar, dashboard y toasts)
-├── test/               # Setup común de los unit tests (Pinia, localStorage y polyfills de jsdom)
+├── test/               # Setup común de los unit tests (Pinia, localStorage, cookies, polyfills de jsdom y reemplazo de `#app`)
 ├── types/              # Interfaces y tipos TypeScript compartidos
 ├── layouts/            # default.vue: shell con nav, Buscador Universal, login y toasts
 ├── pages/              # Una ruta por archivo (/, /mercado, /coleccion, /checklists, /radar, /comparar, /cards/[id])

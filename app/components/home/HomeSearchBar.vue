@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { ArrowRight, Camera, Search } from 'lucide-vue-next'
 import { useI18n } from '@/composables/useI18n'
 import { useSearchStore } from '@/stores/useSearchStore'
@@ -10,11 +10,16 @@ const searchStore = useSearchStore()
 const { t } = useI18n()
 
 const query = ref('')
-const desktop = window.matchMedia('(min-width: 1024px)')
-const isDesktop = ref(desktop.matches)
+// matchMedia solo existe en el navegador: se consulta al montar (en el servidor se asume desktop).
+const isDesktop = ref(true)
+let desktop: MediaQueryList | undefined
 const onMediaChange = (event: MediaQueryListEvent) => (isDesktop.value = event.matches)
-desktop.addEventListener('change', onMediaChange)
-onBeforeUnmount(() => desktop.removeEventListener('change', onMediaChange))
+onMounted(() => {
+  desktop = window.matchMedia('(min-width: 1024px)')
+  isDesktop.value = desktop.matches
+  desktop.addEventListener('change', onMediaChange)
+})
+onBeforeUnmount(() => desktop?.removeEventListener('change', onMediaChange))
 
 function search() {
   searchStore.open(query.value.trim())

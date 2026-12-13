@@ -12,24 +12,33 @@ describe('usePreferencesStore', () => {
     expect(preferences.collectionLayout).toBe('grid')
   })
 
-  it('guarda cada preferencia en localStorage y la recupera al recargar', () => {
+  it('guarda cada preferencia en una cookie y la recupera al recargar', () => {
     const preferences = usePreferencesStore()
     preferences.theme = 'dark'
-    preferences.currency = 'ARS'
+    preferences.currency = 'EUR'
     preferences.locale = 'ja'
     preferences.marketLayout = 'list'
+
+    expect(document.cookie).toContain('cvc-theme=dark')
+    expect(document.cookie).toContain('cvc-currency=EUR')
 
     setActivePinia(createPinia())
     const reloaded = usePreferencesStore()
     expect(reloaded.theme).toBe('dark')
-    expect(reloaded.currency).toBe('ARS')
+    expect(reloaded.currency).toBe('EUR')
     expect(reloaded.locale).toBe('ja')
     expect(reloaded.marketLayout).toBe('list')
   })
 
-  it('ignora valores guardados inválidos', () => {
-    localStorage.setItem('cvc-currency', 'BTC')
-    localStorage.setItem('cvc-locale', 'xx')
+  it('no usa localStorage para las preferencias', () => {
+    const preferences = usePreferencesStore()
+    preferences.theme = 'dark'
+    expect(localStorage.getItem('cvc-theme')).toBeNull()
+  })
+
+  it('ignora cookies con valores inválidos', () => {
+    document.cookie = 'cvc-currency=BTC; path=/'
+    document.cookie = 'cvc-locale=xx; path=/'
     const preferences = usePreferencesStore()
     expect(preferences.currency).toBe('USD')
     expect(preferences.locale).toBe('es')

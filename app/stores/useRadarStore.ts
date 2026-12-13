@@ -1,5 +1,6 @@
-import { defineStore } from 'pinia'
+import { defineStore, skipHydrate } from 'pinia'
 import { computed, ref, watch } from 'vue'
+import { readStorage, writeStorage } from '@/composables/useClientStorage'
 import { cards } from '@/data/cards'
 import { demoAlerts } from '@/data/radar'
 import type { PriceAlert, PriceAlertEntry } from '@/types'
@@ -14,7 +15,7 @@ function isPriceAlert(value: unknown): value is PriceAlert {
 
 // Sin datos guardados se cargan las alertas demo; si lo guardado está dañado, se descarta.
 function readAlerts(): PriceAlert[] {
-  const stored = localStorage.getItem(ALERTS_STORAGE_KEY)
+  const stored = readStorage(ALERTS_STORAGE_KEY)
   if (stored === null) return demoAlerts.map((alert) => ({ ...alert }))
   try {
     const parsed: unknown = JSON.parse(stored)
@@ -27,7 +28,7 @@ function readAlerts(): PriceAlert[] {
 export const useRadarStore = defineStore('radar', () => {
   const alerts = ref<PriceAlert[]>(readAlerts())
 
-  watch(alerts, (value) => localStorage.setItem(ALERTS_STORAGE_KEY, JSON.stringify(value)), {
+  watch(alerts, (value) => writeStorage(ALERTS_STORAGE_KEY, JSON.stringify(value)), {
     deep: true,
     flush: 'sync',
   })
@@ -54,5 +55,5 @@ export const useRadarStore = defineStore('radar', () => {
     alerts.value = alerts.value.filter((alert) => alert.id !== id)
   }
 
-  return { alerts, entries, saveAlert, removeAlert }
+  return { alerts: skipHydrate(alerts), entries, saveAlert, removeAlert }
 })

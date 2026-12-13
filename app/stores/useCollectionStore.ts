@@ -1,5 +1,6 @@
-import { defineStore } from 'pinia'
+import { defineStore, skipHydrate } from 'pinia'
 import { computed, ref, watch } from 'vue'
+import { readStorage, writeStorage } from '@/composables/useClientStorage'
 import { cards } from '@/data/cards'
 import { demoCollection } from '@/data/collection'
 import type {
@@ -45,7 +46,7 @@ function isCollectionItem(value: unknown): value is CollectionItem {
 
 // Sin datos guardados se carga la demo; si lo guardado está dañado, se descarta en vez de romper la vista.
 function readItems(): CollectionItem[] {
-  const stored = localStorage.getItem(ITEMS_STORAGE_KEY)
+  const stored = readStorage(ITEMS_STORAGE_KEY)
   if (stored === null) return demoCollection.map((item) => ({ ...item }))
   try {
     const parsed: unknown = JSON.parse(stored)
@@ -56,7 +57,7 @@ function readItems(): CollectionItem[] {
 }
 
 function readTab(): CollectionTab {
-  const stored = localStorage.getItem(TAB_STORAGE_KEY)
+  const stored = readStorage(TAB_STORAGE_KEY)
   return TABS.find((tab) => tab === stored) ?? 'all'
 }
 
@@ -109,11 +110,11 @@ export const useCollectionStore = defineStore('collection', () => {
   const items = ref<CollectionItem[]>(readItems())
   const tab = ref<CollectionTab>(readTab())
 
-  watch(items, (value) => localStorage.setItem(ITEMS_STORAGE_KEY, JSON.stringify(value)), {
+  watch(items, (value) => writeStorage(ITEMS_STORAGE_KEY, JSON.stringify(value)), {
     deep: true,
     flush: 'sync',
   })
-  watch(tab, (value) => localStorage.setItem(TAB_STORAGE_KEY, value), { flush: 'sync' })
+  watch(tab, (value) => writeStorage(TAB_STORAGE_KEY, value), { flush: 'sync' })
 
   const entries = computed<CollectionEntry[]>(() =>
     items.value.flatMap((item) => {
@@ -174,8 +175,8 @@ export const useCollectionStore = defineStore('collection', () => {
   }
 
   return {
-    items,
-    tab,
+    items: skipHydrate(items),
+    tab: skipHydrate(tab),
     entries,
     visibleEntries,
     tabCounts,
