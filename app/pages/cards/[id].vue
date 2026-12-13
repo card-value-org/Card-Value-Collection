@@ -18,6 +18,8 @@ import { cards } from '@/data/cards'
 import { useAuthStore } from '@/stores/useAuthStore'
 import type { CarouselPanel } from '@/types'
 
+definePageMeta({ name: 'card-detail', props: true, titleKey: 'nav.cardDetail' })
+
 const props = defineProps<{ id: string }>()
 const { t } = useI18n()
 const { formatMoney } = useMoney()

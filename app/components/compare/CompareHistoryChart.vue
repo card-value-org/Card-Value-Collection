@@ -77,9 +77,11 @@ const paths = computed(() =>
 const baselineY = computed(() => yPercent(0))
 const axisDates = computed(() => {
   const points = series.value[0]?.points ?? []
+  const firstPoint = points[0]
+  const lastPoint = points.at(-1)
   return {
-    first: points[0] ? formatDate(points[0].date, locale.value) : '',
-    last: points[points.length - 1] ? formatDate(points[points.length - 1].date, locale.value) : '',
+    first: firstPoint ? formatDate(firstPoint.date, locale.value) : '',
+    last: lastPoint ? formatDate(lastPoint.date, locale.value) : '',
   }
 })
 

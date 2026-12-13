@@ -4,10 +4,10 @@ Aplicación web para coleccionistas de cartas (guía de precios, seguimiento y v
 
 ## Stack
 
-- **Vue 3** (Composition API + `<script setup lang="ts">`)
-- **Vite** + **TypeScript**
+- **Nuxt 4** en modo SPA (por ahora sin SSR) sobre **Vue 3** (Composition API + `<script setup lang="ts">`)
+- **TypeScript**
 - **Tailwind CSS v3**
-- **Pinia** para preferencias globales y **Vue Router** para navegación
+- **Pinia** (`@pinia/nuxt`) para el estado global y rutas por archivo en `app/pages/`
 - **Lucide Icons** (`lucide-vue-next`)
 
 ## Requisitos
@@ -30,9 +30,9 @@ La aplicación queda disponible en `http://localhost:5173`.
 
 | Comando | Descripción |
 | :--- | :--- |
-| `npm run dev` | Levanta el servidor de desarrollo Vite |
-| `npm run typecheck` | Ejecuta el chequeo estricto de tipos (`vue-tsc --noEmit`) |
-| `npm run build` | Verifica tipos y genera el build de producción en `dist/` |
+| `npm run dev` | Levanta el servidor de desarrollo de Nuxt |
+| `npm run typecheck` | Ejecuta el chequeo estricto de tipos (`nuxt typecheck`) |
+| `npm run build` | Genera el build de producción en `.output/` (`nuxt build`) |
 | `npm run preview` | Previsualiza el build de producción |
 | `npm run test` | Corre los unit tests una vez (Vitest + Vue Test Utils + jsdom) |
 | `npm run test:watch` | Unit tests en modo watch mientras se programa |
@@ -41,7 +41,7 @@ La aplicación queda disponible en `http://localhost:5173`.
 
 ## Tests
 
-- **Unit:** archivos `*.spec.ts` al lado del código que prueban (`src/composables/`, `src/stores/`, `src/components/base/`). La configuración está en `vitest.config.ts` y el setup común en `src/test/setup.ts`.
+- **Unit:** archivos `*.spec.ts` al lado del código que prueban (`app/composables/`, `app/stores/`, `app/components/base/`). La configuración está en `vitest.config.ts` y el setup común en `app/test/setup.ts`.
 - **E2E:** flujos punta a punta en `e2e/*.spec.ts`. La configuración está en `playwright.config.ts`.
 - **CI:** cada PR a `main` corre typecheck, unit tests, build y E2E en GitHub Actions.
 
@@ -50,7 +50,7 @@ La aplicación queda disponible en `http://localhost:5173`.
 ```text
 public/cards/           # Imágenes estáticas de cartas
 e2e/                    # Tests punta a punta (Playwright)
-src/
+app/
 ├── components/
 │   ├── auth/           # Modal de Login / Registro (Google, Outlook, Email) y modo Invitado
 │   ├── base/           # Componentes UI genéricos reutilizables (dropdown, monto, marco de gráficos, carrusel)
@@ -65,12 +65,13 @@ src/
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales
 ├── i18n/               # Diccionarios de traducción (es, en, fr, pt, ja, zh)
-├── router/             # Rutas de la aplicación
 ├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, sesión, colección, checklists, radar, dashboard y toasts)
 ├── test/               # Setup común de los unit tests (Pinia, localStorage y polyfills de jsdom)
 ├── types/              # Interfaces y tipos TypeScript compartidos
-├── views/              # Pantallas de la aplicación
-├── App.vue             # Shell con RouterView
-└── main.ts             # Punto de entrada
+├── layouts/            # default.vue: shell con nav, Buscador Universal, login y toasts
+├── pages/              # Una ruta por archivo (/, /mercado, /coleccion, /checklists, /radar, /comparar, /cards/[id])
+├── app.vue             # Raíz: NuxtLayout + NuxtPage
+└── router.options.ts   # Scroll al navegar entre páginas
+nuxt.config.ts          # Config de Nuxt (modo SPA, head, módulos Tailwind y Pinia, puerto 5173)
 docs/PROJECT_PLAN.md    # Plan, fases y decisiones del proyecto
 ```

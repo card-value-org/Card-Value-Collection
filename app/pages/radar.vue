@@ -18,6 +18,8 @@ import { WIDGET_META, useDashboardStore } from '@/stores/useDashboardStore'
 import { useRadarStore } from '@/stores/useRadarStore'
 import type { DashboardWidget } from '@/types'
 
+definePageMeta({ name: 'radar', titleKey: 'nav.radar' })
+
 const { t } = useI18n()
 const radar = useRadarStore()
 const { entries } = storeToRefs(radar)

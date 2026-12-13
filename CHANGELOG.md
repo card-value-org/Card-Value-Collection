@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-09
+
+### Changed
+- **Migración a Nuxt 4 en modo SPA** (`ssr: false`), sin cambios visuales (CVC-69):
+  - `src/` pasa a `app/` y las vistas pasan a `app/pages/` (una ruta por archivo) con las mismas URLs y los mismos nombres de ruta.
+  - `App.vue` pasa a `app/layouts/default.vue`, y `nuxt.config.ts` reemplaza a `index.html`, `vite.config.ts` y `main.ts`, con el mismo `head` y el puerto 5173.
+  - Nuevos scripts: `nuxt dev`, `nuxt build`, `nuxt preview`, `nuxt typecheck` y `postinstall: nuxt prepare`. El build queda en `.output/`.
+  - Las 42 capturas comparadas contra `main` (7 pantallas en 1440, 768 y 390, en Light y Dark) dan cero píxeles de diferencia, e Inicio sigue sin scroll en 1440×760.
+- Dependencias: se suman `nuxt`, `@pinia/nuxt` y `@nuxtjs/tailwindcss` (Tailwind sigue en v3). Se alinean con Nuxt `vue-router` 5, `vite` 8, `@vitejs/plugin-vue` 6 y TypeScript 6. Se quitan `autoprefixer` y `postcss`, que ahora vienen con Nuxt, y se agrega un override de `tar` para dejar `npm audit` en 0 vulnerabilidades (CVC-69).
+- Vitest usa su propia config (plugin Vue y alias `@/` → `app/`), y los E2E de Playwright corren sobre el build de Nuxt (`node .output/server/index.mjs`) (CVC-69).
+
+### Fixed
+- Se ajustan 3 archivos para la regla estricta de TypeScript que trae Nuxt (`noUncheckedIndexedAccess`): fechas del gráfico del Comparador, reparto de lotes y set por defecto de Checklists (CVC-69).
+
 ## 2026-12-08
 
 ### Added

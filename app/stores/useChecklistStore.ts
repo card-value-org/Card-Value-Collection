@@ -21,9 +21,15 @@ function readOwned(): string[] {
   }
 }
 
+function defaultSet(): ChecklistSet {
+  const set = checklistSets[0]
+  if (!set) throw new Error('Mock checklist sets are empty')
+  return set
+}
+
 function readSetId(): string {
   const stored = localStorage.getItem(SET_STORAGE_KEY)
-  return checklistSets.find((set) => set.id === stored)?.id ?? checklistSets[0].id
+  return checklistSets.find((set) => set.id === stored)?.id ?? defaultSet().id
 }
 
 function readFilter(): ChecklistFilter {
@@ -46,7 +52,7 @@ export const useChecklistStore = defineStore('checklist', () => {
   const ownedSet = computed(() => new Set(ownedIds.value))
 
   const selectedSet = computed<ChecklistSet>(
-    () => checklistSets.find((set) => set.id === selectedSetId.value) ?? checklistSets[0],
+    () => checklistSets.find((set) => set.id === selectedSetId.value) ?? defaultSet(),
   )
 
   function isOwned(cardId: string): boolean {

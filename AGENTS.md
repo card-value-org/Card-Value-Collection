@@ -14,7 +14,7 @@ Reglas base para agentes de IA en **Card Value Collection**; aplican siempre, si
 
 ## Proyecto
 
-SPA **Vue 3 + Vite + TypeScript + Tailwind v3** (`lucide-vue-next`) para coleccionistas de cartas de **Fútbol**. **Fase 2 habilitada (backend):** monorepo con el FE en la raíz, el backend en `server/` (Node 22 + TypeScript estricto + **Fastify** + Zod, PostgreSQL en Supabase) y contratos compartidos en `contracts/`; `asdd_profile` es `mixed` y los tickets BE/DB usan `ai-workflow/templates/ticket.be.md`. Decisiones de arquitectura en [`docs/AGENT_REFERENCE.md`](docs/AGENT_REFERENCE.md) §9 y §10. **Bloque F1.B4 (en curso):** el FE migra a **Nuxt 4** (páginas públicas con SSR, privadas en modo SPA, URLs por idioma) y la marca pasa a **KINGS CARDSAPP**; hasta cerrar esa migración el código sigue en Vue + Vite y la Fase 2 (backend) arranca al terminarla. Proyecto de aprendizaje: el dev es Junior desde nivel 0 y trabaja 100% asistido por IA → explicar el *por qué* de cada cambio de forma simple. Antes de proponer trabajo, leer [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md).
+SPA **Nuxt 4 (Vue 3) + TypeScript + Tailwind v3** (`lucide-vue-next`) para coleccionistas de cartas de **Fútbol**. **Fase 2 habilitada (backend):** monorepo con el FE en la raíz, el backend en `server/` (Node 22 + TypeScript estricto + **Fastify** + Zod, PostgreSQL en Supabase) y contratos compartidos en `contracts/`; `asdd_profile` es `mixed` y los tickets BE/DB usan `ai-workflow/templates/ticket.be.md`. Decisiones de arquitectura en [`docs/AGENT_REFERENCE.md`](docs/AGENT_REFERENCE.md) §9 y §10. **Bloque F1.B4 (en curso):** el FE migra a **Nuxt 4** (páginas públicas con SSR, privadas en modo SPA, URLs por idioma) y la marca pasa a **KINGS CARDSAPP**; el andamiaje Nuxt ya está en modo SPA (`CVC-69`, `ssr: false`; el SSR por ruta llega en `CVC-72`) y la Fase 2 (backend) arranca al terminar la migración. Proyecto de aprendizaje: el dev es Junior desde nivel 0 y trabaja 100% asistido por IA → explicar el *por qué* de cada cambio de forma simple. Antes de proponer trabajo, leer [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md).
 
 ## Comportamiento del agente
 
@@ -26,14 +26,14 @@ SPA **Vue 3 + Vite + TypeScript + Tailwind v3** (`lucide-vue-next`) para colecci
 
 ## Layout y dominio
 
-- **Alias `@/` → `src/`:** usarlo siempre; nunca imports con `../`.
-- `components/base/` (`Base*`, sin lógica de negocio) · `layout/` · `search/` · `cards/` · `<vista>/` (si se reutiliza, mover a `cards/` o `base/`) · `data/` (mocks, sin lógica) · `types/index.ts` · `composables/use*.ts` · `stores/` (Pinia) · `router/` · `views/` · `public/cards/`. Árbol completo en la referencia.
+- **Alias `@/` → `app/`:** usarlo siempre; nunca imports con `../`. Los componentes se importan explícitamente (sin registro automático de Nuxt).
+- `components/base/` (`Base*`, sin lógica de negocio) · `layout/` · `search/` · `cards/` · `<vista>/` (si se reutiliza, mover a `cards/` o `base/`) · `data/` (mocks, sin lógica) · `types/index.ts` · `composables/use*.ts` · `stores/` (Pinia) · `pages/` (una ruta por archivo; `definePageMeta` con `name` y `titleKey`) · `layouts/default.vue` (shell) · `public/cards/`. Árbol completo en la referencia.
 - **Grader:** `PSA`, `BGS` o `Raw` (sin gradear). **Grade:** nota del grader (`PSA 10`); no existe en `Raw`. **Pop:** copias certificadas con ese grado (`null` en `Raw`). **Last Sold:** último precio público (USD). **1M % Change:** variación a 30 días.
 - **Gradeo:** no hacemos gradeos oficiales ni somos un grader; las webs de gradeo son fuente de información. Las estimaciones de grade/pre-gradeo con IA (digitales, sin revisar la carta física) son **orientativas** y siempre se muestran con aviso.
 
 ## Tooling
 
-Jira `CVC` en `https://facundodlf.atlassian.net` · GitHub `card-value-org/Card-Value-Collection` · Figma maestro `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (Design System, Desktop 1440, Mobile 390, Tablet 768; Light y Dark Gold, con prototipo) · Docs oficiales: `vuejs.org`, `vitejs.dev`, `v3.tailwindcss.com`, `typescriptlang.org` o Context7 MCP.
+Jira `CVC` en `https://facundodlf.atlassian.net` · GitHub `card-value-org/Card-Value-Collection` · Figma maestro `https://www.figma.com/design/LFddOklRxz3cTqxAf9odEM` (Design System, Desktop 1440, Mobile 390, Tablet 768; Light y Dark Gold, con prototipo) · Docs oficiales: `nuxt.com`, `vuejs.org`, `vitejs.dev`, `v3.tailwindcss.com`, `typescriptlang.org` o Context7 MCP.
 
 ## Design-First Gate (Figma → Código)
 
@@ -51,9 +51,9 @@ Vigente desde 2026-12-08. **Figma es la fuente de verdad visual; el código la s
 
 ## Convenciones de código
 
-- **Vue 3** con `<script setup lang="ts">`; macros tipadas (`defineProps<...>()`, `defineEmits<...>()`, `defineModel<...>()`); TypeScript estricto, tipos en `src/types/index.ts`, sin `any`.
+- **Vue 3** con `<script setup lang="ts">`; macros tipadas (`defineProps<...>()`, `defineEmits<...>()`, `defineModel<...>()`); TypeScript estricto, tipos en `app/types/index.ts`, sin `any`.
 - **Estilos:** tokens `--color-*` del Design System → `tailwind.config.js`, Light y Dark Gold sin duplicar componentes; esquinas `rounded-lg` (controles) / `rounded-2xl` (paneles, modales) / `rounded-full` (píldoras); `cursor-pointer` en lo clickeable; `tabular-nums` en precios. Paleta y reglas globales en la referencia.
-- **i18n:** ES por defecto + EN, FR, PT, JA, ZH (`src/i18n/locales.ts`); toda clave nueva va en los 6 diccionarios. Solo Fútbol.
+- **i18n:** ES por defecto + EN, FR, PT, JA, ZH (`app/i18n/locales.ts`); toda clave nueva va en los 6 diccionarios. Solo Fútbol.
 - **Pinia** para estado compartido (filtros, moneda, tema, idioma, colección). **Mobile-first** (`md:`/`lg:`). **Accesibilidad:** `alt`, `aria-label`, etiquetas semánticas.
 - **Componentes pequeños** de una sola responsabilidad; verificar `components/base/` antes de crear uno. **Comentarios mínimos** (regla #6 de `ai-workflow/AGENTS.md`).
 

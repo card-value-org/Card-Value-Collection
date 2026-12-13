@@ -1,15 +1,18 @@
-import { defineConfig, mergeConfig } from 'vitest/config'
-import viteConfig from './vite.config'
+import { fileURLToPath } from 'node:url'
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vitest/config'
 
-// Unit tests (CVC-46): reutiliza la config de Vite (plugin Vue y alias @/) y simula el navegador con jsdom.
-export default mergeConfig(
-  viteConfig,
-  defineConfig({
-    test: {
-      environment: 'jsdom',
-      include: ['src/**/*.spec.ts'],
-      setupFiles: ['src/test/setup.ts'],
-      restoreMocks: true,
-    },
-  }),
-)
+// Unit tests (CVC-46): plugin Vue y alias @/ → app/, con el navegador simulado por jsdom.
+// Los componentes usan imports explícitos, así que no hace falta levantar Nuxt para probarlos.
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./app', import.meta.url)) },
+  },
+  test: {
+    environment: 'jsdom',
+    include: ['app/**/*.spec.ts'],
+    setupFiles: ['app/test/setup.ts'],
+    restoreMocks: true,
+  },
+})

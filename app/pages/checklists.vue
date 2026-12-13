@@ -11,6 +11,8 @@ import { checklistSets } from '@/data/checklists'
 import { useChecklistStore } from '@/stores/useChecklistStore'
 import type { SelectOption } from '@/types'
 
+definePageMeta({ name: 'checklists', titleKey: 'nav.checklists' })
+
 const { t } = useI18n()
 const checklist = useChecklistStore()
 const { selectedSetId, visibleCards } = storeToRefs(checklist)

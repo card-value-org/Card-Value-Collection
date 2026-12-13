@@ -10,6 +10,8 @@ import { useI18n } from '@/composables/useI18n'
 import { useMarketStore } from '@/stores/useMarketStore'
 import { usePreferencesStore } from '@/stores/usePreferencesStore'
 
+definePageMeta({ name: 'market', titleKey: 'nav.market' })
+
 const market = useMarketStore()
 const { results } = storeToRefs(market)
 const { marketLayout } = storeToRefs(usePreferencesStore())

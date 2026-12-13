@@ -10,6 +10,8 @@ import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
 import type { CarouselPanel } from '@/types'
 
+definePageMeta({ name: 'compare', titleKey: 'nav.compare' })
+
 // Figma · Comparador: piezas a la izquierda y gráficos en carrusel a la derecha (50/50 desde lg).
 const { t } = useI18n()
 const { formatMoney } = useMoney()
