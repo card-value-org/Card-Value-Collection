@@ -3,6 +3,8 @@
 ## 2026-12-09
 
 ### Added
+- **Build, preview y despliegue de Nuxt documentados** (CVC-74): `docs/RUNBOOKS.md` §8 explica `npm run build`, `npm run preview` (`localhost:3000`), cómo correr el build en producción y compara 4 opciones de hosting (Cloudflare Workers, Vercel, Netlify y servidor Node) con sus límites del plan gratis, sin decidir todavía. El README suma la sección de build y variables de entorno.
+- Variable `NUXT_PUBLIC_API_BASE` en `.env.example` y `runtimeConfig.public.apiBase` en `nuxt.config.ts`, lista para la API del backend (Fase 2) (CVC-74).
 - **Tests de la migración a Nuxt** (CVC-73):
   - `e2e/migration.spec.ts`: páginas públicas en los 6 idiomas sin errores de consola ni de hidratación (también con sesión, marcas y cookies guardadas), privadas en modo SPA con `noindex` en cada idioma, Mercado traducido desde el servidor con links en su idioma, sin scroll horizontal en ninguna página ni idioma, e /Inicio en 1440×760 sin scrollbar vertical en Light y Dark.
   - Unit tests de `usePreferenceCookie` y de las reglas de rutas privadas.
@@ -22,7 +24,11 @@
   - Nuevos E2E de idioma: cambio a English, `/ja/mercado` abierto directo, portada recordada y `hreflang`.
 - `.env.example` con `NUXT_PUBLIC_I18N_BASE_URL` (URL pública para los `hreflang`) (CVC-71).
 
+### Removed
+- Restos de la etapa Vite: la entrada `dist` del `.gitignore` (el build de Nuxt va a `.output/`). `vite` y `@vitejs/plugin-vue` se mantienen porque los usan Nuxt y Vitest (CVC-74).
+
 ### Changed
+- Docs (`README.md`, `AGENTS.md`, `docs/AGENT_REFERENCE.md`) actualizados con la estructura y los comandos de Nuxt: componentes de layout actuales, `app/utils/`, links con `NuxtLinkLocale` y archivos de configuración (CVC-74).
 - Las rutas privadas y sus reglas por idioma pasan de `nuxt.config.ts` a `app/utils/routeRules.ts` (`PRIVATE_PATHS`), para poder probarlas (CVC-73).
 - **Node `22.22.3`** (antes `22.22.2`): lo piden `@nuxtjs/sitemap` 9 y `@nuxtjs/robots` 7. Actualizar con `nvm install 22.22.3` y `nvm use 22.22.3` (CVC-72).
 - El set y el filtro elegidos en Checklists se guardan en cookies (antes en localStorage), así el servidor ya los pinta; cada navegador vuelve una vez al set por defecto. Las marcas "La tengo" siguen en localStorage y se aplican al terminar la hidratación (CVC-72).

@@ -21,11 +21,21 @@ Aplicación web para coleccionistas de cartas (guía de precios, seguimiento y v
 ```bash
 git clone https://github.com/card-value-org/Card-Value-Collection.git
 cd Card-Value-Collection
+nvm use            # opcional: toma la versión de Node de .nvmrc
 npm install
 npm run dev
 ```
 
-La aplicación queda disponible en `http://localhost:5173`.
+La aplicación queda disponible en `http://localhost:5173`. Para desarrollar no hace falta un `.env`.
+
+## Build de producción y variables de entorno
+
+```bash
+npm run build      # genera .output/
+npm run preview    # sirve ese build en http://localhost:3000
+```
+
+En producción el build se ejecuta con `node .output/server/index.mjs`. Las variables `NUXT_SITE_URL`, `NUXT_PUBLIC_I18N_BASE_URL` y `NUXT_PUBLIC_API_BASE` se explican en [`.env.example`](.env.example) y se cargan en el hosting, nunca en el repo. Las opciones de hosting y el paso a paso están en [`docs/RUNBOOKS.md`](docs/RUNBOOKS.md) §8.
 
 ## Scripts disponibles
 
@@ -34,7 +44,7 @@ La aplicación queda disponible en `http://localhost:5173`.
 | `npm run dev` | Levanta el servidor de desarrollo de Nuxt |
 | `npm run typecheck` | Ejecuta el chequeo estricto de tipos (`nuxt typecheck`) |
 | `npm run build` | Genera el build de producción en `.output/` (`nuxt build`) |
-| `npm run preview` | Previsualiza el build de producción |
+| `npm run preview` | Sirve el build de producción en `http://localhost:3000` (`nuxt preview`; otro puerto con `PORT`) |
 | `npm run test` | Corre los unit tests una vez (Vitest + Vue Test Utils + jsdom) |
 | `npm run test:watch` | Unit tests en modo watch mientras se programa |
 | `npm run test:e2e:install` | Descarga Chromium para Playwright (solo la primera vez) |
@@ -76,7 +86,9 @@ app/
 ├── app.vue             # Raíz: NuxtLayout + NuxtPage
 ├── error.vue           # Página de error (404 y genérico) traducida
 └── router.options.ts   # Scroll al navegar entre páginas
-nuxt.config.ts          # Config de Nuxt (SSR por ruta, head, módulos Tailwind, Pinia, i18n, sitemap y robots, puerto 5173)
-.env.example            # Nombres de las variables de entorno (sin valores): NUXT_SITE_URL y NUXT_PUBLIC_I18N_BASE_URL
+nuxt.config.ts          # Config de Nuxt (SSR por ruta, head, runtimeConfig, módulos Tailwind, Pinia, i18n, sitemap y robots, puerto 5173)
+vitest.config.ts        # Config de los unit tests (alias @/ y reemplazo de #app)
+playwright.config.ts    # Config de los E2E (build de Nuxt en el puerto 4173, escritorio y móvil)
+.env.example            # Nombres de las variables de entorno (sin valores): NUXT_SITE_URL, NUXT_PUBLIC_I18N_BASE_URL y NUXT_PUBLIC_API_BASE
 docs/PROJECT_PLAN.md    # Plan, fases y decisiones del proyecto
 ```

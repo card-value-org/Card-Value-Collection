@@ -47,7 +47,7 @@ Vigente desde 2026-12-08. **Figma es la fuente de verdad visual; el código la s
 
 ## Comandos (Node `22.22.3`)
 
-`npm install` · `npm run dev` (`localhost:5173`) · `npm run typecheck` · `npm run test` (unit, Vitest) · `npm run test:e2e` (Playwright; la primera vez `npm run test:e2e:install`) · `npm run build` · `npm run preview`. Sin linter ni formateador todavía. **Los comandos los ejecuta el humano** (ver *What NOT to Do*). CI valida `typecheck`, `test`, `build`, `E2E`, título de PR y nombre de rama. Toda funcionalidad nueva suma sus tests en el mismo PR (detalle en la referencia). Los E2E corren sobre el build de Nuxt; `e2e/migration.spec.ts` vigila consola e hidratación, los 6 idiomas, scroll e /Inicio en 1440×760.
+`npm install` · `npm run dev` (`localhost:5173`) · `npm run typecheck` · `npm run test` (unit, Vitest) · `npm run test:e2e` (Playwright; la primera vez `npm run test:e2e:install`) · `npm run build` (`.output/`) · `npm run preview` (`localhost:3000`). Variables de entorno en `.env.example`; hosting y despliegue en `docs/RUNBOOKS.md` §8. Sin linter ni formateador todavía. **Los comandos los ejecuta el humano** (ver *What NOT to Do*). CI valida `typecheck`, `test`, `build`, `E2E`, título de PR y nombre de rama. Toda funcionalidad nueva suma sus tests en el mismo PR (detalle en la referencia). Los E2E corren sobre el build de Nuxt; `e2e/migration.spec.ts` vigila consola e hidratación, los 6 idiomas, scroll e /Inicio en 1440×760.
 
 ## Convenciones de código
 

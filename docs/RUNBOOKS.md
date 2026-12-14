@@ -100,3 +100,45 @@ Mantener sincronizadas automáticamente ante cambios de arquitectura, seguridad,
 - **Paneles reutilizables:** antes de crear un carrusel, marco de gráfico o desplegable nuevo, usar `BasePanelCarousel`, `BaseChartFrame` + `useChartScale` y `BaseDropdown`.
 - **Separación de responsabilidades en agentes:** el subagente ejecuta la orden exacta y reporta hechos observables; el Orchestrator verifica y recién ahí confirma al usuario.
 - **Presupuesto de contexto:** `AGENTS.md` se inyecta entero en cada turno; mantenerlo corto (≈2.600 tokens) y mandar el detalle a `docs/AGENT_REFERENCE.md`. Tampoco dejar activas skills/MCP que no se usen en la sesión (p. ej. skills de Figma de iOS, 3D, shaders, FigJam o Slides).
+
+---
+
+## 8. Build, Preview y Despliegue de Nuxt (`CVC-74`)
+
+### Build y preview en local
+
+```bash
+npm run build      # nuxt build: genera .output/ (servidor Node en .output/server/index.mjs + archivos públicos)
+npm run preview    # nuxt preview: levanta ese build en http://localhost:3000 (cambiar con PORT=3100 npm run preview)
+```
+
+- `npm run preview` lee el `.env` de la raíz. Sirve para revisar el build, no para producción: en un servidor real se corre `node .output/server/index.mjs` (puerto con `PORT`, host con `HOST`).
+- Si `npm run preview` muestra algo viejo, volver a correr `npm run build` (sirve lo último que quedó en `.output/`).
+- Aviso esperable en local: `url "http://localhost:5173" ... should not be localhost` (de `nuxt-site-config`). Desaparece cuando se cargan las variables de producción.
+- Chequeo rápido: `/`, `/mercado` y `/en/mercado` responden `200`, `/cards/<id-inexistente>` responde `404`, `/sitemap.xml` y `/robots.txt` responden `200`.
+
+### Variables de entorno (`.env.example`)
+
+| Variable | Para qué | Ejemplo |
+| :--- | :--- | :--- |
+| `NUXT_SITE_URL` | URL pública para sitemap, robots y datos estructurados | `https://dominio.com` |
+| `NUXT_PUBLIC_I18N_BASE_URL` | La misma URL, para `canonical` y `hreflang` | `https://dominio.com` |
+| `NUXT_PUBLIC_API_BASE` | URL base de la API del backend (Fase 2); vacía mientras se usan mocks | `https://api.dominio.com` |
+
+- Se cargan en el panel del hosting (nunca en el repo). Nuxt las lee **al arrancar el servidor**, no al hacer el build: cambiarlas no requiere recompilar.
+- Una variable `NUXT_PUBLIC_*` solo tiene efecto si su clave existe en `runtimeConfig` de `nuxt.config.ts` (`apiBase` → `NUXT_PUBLIC_API_BASE`). Se lee con `useRuntimeConfig().public.apiBase`.
+- Comprobado: con `NUXT_PUBLIC_API_BASE=https://api.example.test node .output/server/index.mjs` el HTML trae `apiBase:"https://api.example.test"`.
+
+### Opciones de hosting (sin decidir todavía)
+
+Nuxt usa **Nitro**, que adapta el build a cada proveedor con un *preset* (en Vercel, Netlify y Cloudflare lo detecta solo; a mano: `NITRO_PRESET=<preset> npm run build`). La app necesita **servidor** (SSR en las públicas), no alcanza con un hosting de archivos estáticos. La decisión va con el ticket de hosting de producción (Fase 3, Bloque 3.3).
+
+| Opción | Ventajas | Límites del plan gratis (revisados el 2026-12-09) |
+| :--- | :--- | :--- |
+| **Cloudflare Workers** (preset `cloudflare_module`) | Muy rápido y cerca del usuario en todo el mundo; los archivos estáticos no consumen cuota; se puede usar con fines comerciales. | 100.000 pedidos por día, 10 ms de CPU por pedido y tamaño máximo del Worker de 3 MB comprimido (medir el build con este preset antes de elegirlo). No es Node completo: algunas librerías de Node pueden no funcionar. |
+| **Vercel** (preset `vercel`) | Integración muy simple con GitHub: cada PR tiene su propia URL de preview. | El plan Hobby es **solo para uso personal no comercial**: si la app cobra o tiene publicidad, hace falta el plan Pro. Si se pasan los límites, la función queda frenada hasta que pasen 30 días. |
+| **Netlify** (preset `netlify`) | Previews por rama gratis; se puede usar con fines comerciales. | 300 créditos por mes; cada deploy a producción cuesta 15 créditos y el tráfico y las funciones también consumen. Al quedarse sin créditos el sitio se pausa hasta el mes siguiente. Un solo miembro en el equipo. |
+| **Servidor Node** (preset `node-server`, el actual; ej. Render o un VPS) | Es exactamente lo que ya probamos en local y en los E2E (`node .output/server/index.mjs`); sin límites de CPU por pedido; sirve también para el backend Fastify. | En Render el servicio gratis se duerme a los 15 minutos sin visitas y tarda cerca de 1 minuto en despertar; 750 horas por mes; los archivos locales se pierden al reiniciar. Un VPS no tiene plan gratis estable y hay que mantenerlo (actualizaciones, seguridad). |
+
+- Los precios y límites cambian seguido: confirmarlos en la web oficial antes de decidir.
+- En cualquier opción: configurar las 3 variables de entorno, usar Node `22.22.3` (`.nvmrc`) y revisar después del deploy el chequeo rápido de arriba y `X-Robots-Tag: noindex` en las rutas privadas.
