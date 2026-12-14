@@ -8,6 +8,14 @@ test('la pestaña y el encabezado muestran KINGS CARDSAPP', async ({ page }) => 
   await expect(page.locator('body')).not.toContainText(/card\s?value/i)
 })
 
+test('el encabezado muestra el isotipo de la marca (CVC-76)', async ({ page }) => {
+  await page.goto('/')
+  const isotipo = page.locator('header').first().locator('img[src="/brand/isotipo-dark.svg"]')
+  await expect(isotipo).toBeVisible()
+  const loaded = await isotipo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)
+  expect(loaded).toBe(true)
+})
+
 test('ninguna página pública muestra el nombre anterior', async ({ page }) => {
   for (const path of ['/mercado', '/checklists', '/en/mercado']) {
     await page.goto(path)

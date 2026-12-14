@@ -49,6 +49,9 @@
   --color-showcase-up: #4ade80;
   --color-showcase-down: #ff8a8a;
   --color-showcase-slab: #ffffff;
+
+  /* Recuadro oscuro del isotipo en el encabezado (Figma · 01 Inicio · BrandLogo): igual en ambos temas. */
+  --color-logo-tile: #0b0b0e;
 }
 
 .dark {
