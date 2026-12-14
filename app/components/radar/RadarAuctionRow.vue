@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { formatGrade } from '@/composables/useFormatters'
 import { formatRemaining } from '@/composables/useCountdown'
@@ -15,7 +16,7 @@ const remaining = computed(() => formatRemaining(props.auction.endsAt - props.no
 </script>
 
 <template>
-  <RouterLink
+  <NuxtLinkLocale
     :to="{ name: 'card-detail', params: { id: card.id } }"
     class="flex flex-col gap-1 rounded-lg bg-surface px-4 py-3 text-sm transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand md:flex-row md:items-center md:justify-between md:gap-4"
   >
@@ -26,5 +27,5 @@ const remaining = computed(() => formatRemaining(props.auction.endsAt - props.no
       <template v-if="remaining">{{ t('radar.endsIn') }} {{ remaining }}</template>
       <template v-else>{{ t('radar.ended') }}</template>
     </span>
-  </RouterLink>
+  </NuxtLinkLocale>
 </template>

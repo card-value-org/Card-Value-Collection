@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { BellRing, Trash2 } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
@@ -21,12 +22,12 @@ const title = computed(() => {
 <template>
   <article class="flex flex-col gap-3 rounded-lg bg-canvas px-4 py-3 md:flex-row md:items-center md:justify-between">
     <p class="min-w-0 text-sm text-ink">
-      <RouterLink
+      <NuxtLinkLocale
         :to="{ name: 'card-detail', params: { id: entry.card.id } }"
         class="font-semibold text-ink-heading hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
       >
         {{ title }}
-      </RouterLink>
+      </NuxtLinkLocale>
       · {{ t('radar.target') }}: <span class="tabular-nums">{{ formatMoney(entry.alert.targetPrice) }}</span>
     </p>
     <div class="flex shrink-0 items-center gap-2">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { ArrowRight } from 'lucide-vue-next'
 import HomeSearchBar from '@/components/home/HomeSearchBar.vue'
 import { useI18n } from '@/composables/useI18n'
@@ -26,12 +27,12 @@ const { t } = useI18n()
 
     <HomeSearchBar class="mt-5 max-w-2xl short:mt-3" />
 
-    <RouterLink
+    <NuxtLinkLocale
       :to="{ name: 'market' }"
       class="mt-4 inline-flex items-center gap-1 text-sm font-bold short:mt-2 text-brand underline-offset-4 hover:underline"
     >
       {{ t('home.exploreMarket') }}
       <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
-    </RouterLink>
+    </NuxtLinkLocale>
   </section>
 </template>

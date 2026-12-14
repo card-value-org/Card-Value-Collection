@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { ArrowRight, Check } from 'lucide-vue-next'
 import { useI18n } from '@/composables/useI18n'
@@ -62,12 +63,12 @@ const preview = computed(() => set.value?.cards.slice(0, PREVIEW_SIZE) ?? [])
       </li>
     </ul>
 
-    <RouterLink
+    <NuxtLinkLocale
       :to="{ name: 'checklists', query: { set: set.id } }"
       class="inline-flex w-fit items-center gap-2 rounded-lg border border-brand px-3 py-2 text-sm font-bold text-brand transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       {{ t('cardDetail.viewChecklist') }} ({{ stats.total }})
       <ArrowRight class="h-4 w-4" aria-hidden="true" />
-    </RouterLink>
+    </NuxtLinkLocale>
   </section>
 </template>

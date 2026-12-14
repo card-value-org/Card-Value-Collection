@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { ArrowRight } from 'lucide-vue-next'
 import BasePrice from '@/components/base/BasePrice.vue'
 import FeaturedCardSlab from '@/components/home/FeaturedCardSlab.vue'
@@ -20,7 +21,7 @@ const { t } = useI18n()
       {{ t('home.featured') }}
     </h2>
 
-    <RouterLink
+    <NuxtLinkLocale
       :to="{ name: 'card-detail', params: { id: card.id } }"
       :aria-label="`${t('home.viewCard')}: ${card.name}`"
       class="group mt-5 block w-full max-w-[300px] hover:no-underline short:mt-3 lg:max-w-[min(340px,32dvh)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-showcase-gold"
@@ -46,6 +47,6 @@ const { t } = useI18n()
           <ArrowRight class="h-3 w-3" aria-hidden="true" />
         </span>
       </div>
-    </RouterLink>
+    </NuxtLinkLocale>
   </section>
 </template>

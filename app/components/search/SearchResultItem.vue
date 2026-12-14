@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { ArrowRight } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import { formatGrade } from '@/composables/useFormatters'
@@ -15,7 +16,7 @@ const { formatMoney } = useMoney()
 </script>
 
 <template>
-  <RouterLink
+  <NuxtLinkLocale
     :to="{ name: 'card-detail', params: { id: card.id } }"
     class="flex items-center justify-between gap-4 rounded-lg border border-line bg-canvas px-4 py-3 transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
     @click="emit('select')"
@@ -41,5 +42,5 @@ const { formatMoney } = useMoney()
         <ArrowRight class="h-3 w-3" aria-hidden="true" />
       </span>
     </span>
-  </RouterLink>
+  </NuxtLinkLocale>
 </template>

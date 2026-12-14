@@ -405,3 +405,5 @@ export const ja: Messages = {
     liquidityTitle: '30日の流動性',
   },
 }
+
+export default ja

@@ -8,6 +8,7 @@ Aplicación web para coleccionistas de cartas (guía de precios, seguimiento y v
 - **TypeScript**
 - **Tailwind CSS v3**
 - **Pinia** (`@pinia/nuxt`) para el estado global y rutas por archivo en `app/pages/`
+- **@nuxtjs/i18n**: 6 idiomas con URL propia (español sin prefijo, `/en/...`, `/fr/...`, `/pt/...`, `/ja/...`, `/zh/...`)
 - **Lucide Icons** (`lucide-vue-next`)
 
 ## Requisitos
@@ -64,14 +65,16 @@ app/
 │   └── search/         # Buscador Universal (modal global, Ctrl+K: texto, certificado y foto)
 ├── composables/        # Lógica reactiva reutilizable
 ├── data/               # Datos mock temporales
-├── i18n/               # Diccionarios de traducción (es, en, fr, pt, ja, zh)
+├── i18n/               # Diccionarios de traducción (es, en, fr, pt, ja, zh), cargados por @nuxtjs/i18n
 ├── stores/             # Estado global Pinia (preferencias, filtros de Mercado, sesión, colección, checklists, radar, dashboard y toasts)
 ├── test/               # Setup común de los unit tests (Pinia, localStorage, cookies, polyfills de jsdom y reemplazo de `#app`)
 ├── types/              # Interfaces y tipos TypeScript compartidos
-├── layouts/            # default.vue: shell con nav, Buscador Universal, login y toasts
-├── pages/              # Una ruta por archivo (/, /mercado, /coleccion, /checklists, /radar, /comparar, /cards/[id])
+├── layouts/            # default.vue: shell con nav, Buscador Universal, login, toasts y SEO por idioma (lang, hreflang)
+├── middleware/         # locale-preference.global.ts: lleva / a la portada del idioma elegido
+├── pages/              # Una ruta por archivo (/, /mercado, /coleccion, /checklists, /radar, /comparar, /cards/[id]); en otros idiomas con prefijo (/en/mercado)
 ├── app.vue             # Raíz: NuxtLayout + NuxtPage
 └── router.options.ts   # Scroll al navegar entre páginas
-nuxt.config.ts          # Config de Nuxt (modo SPA, head, módulos Tailwind y Pinia, puerto 5173)
+nuxt.config.ts          # Config de Nuxt (modo SPA, head, módulos Tailwind, Pinia e i18n, puerto 5173)
+.env.example            # Nombres de las variables de entorno (sin valores)
 docs/PROJECT_PLAN.md    # Plan, fases y decisiones del proyecto
 ```

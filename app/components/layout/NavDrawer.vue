@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLink } from '#components'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { X } from 'lucide-vue-next'
@@ -9,10 +10,9 @@ import { navItems } from '@/data/navigation'
 // Menú hamburguesa de tablet (md–lg): panel lateral con todas las secciones, en un <dialog> nativo.
 const route = useRoute()
 const { t } = useI18n()
-const { linkTo, onSectionClick } = useSectionLink()
+const { isActive, linkTo, onSectionClick } = useSectionLink()
 
 const dialog = ref<HTMLDialogElement | null>(null)
-const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 
 function open(): void {
   dialog.value?.showModal()
@@ -53,7 +53,7 @@ defineExpose({ open })
       </div>
       <ul class="flex flex-col gap-1">
         <li v-for="item in navItems" :key="item.id">
-          <RouterLink
+          <NuxtLink
             :to="linkTo(item.to)"
             :aria-current="isActive(item.to) ? 'page' : undefined"
             class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold transition-colors hover:bg-subtle hover:no-underline"
@@ -62,7 +62,7 @@ defineExpose({ open })
           >
             <component :is="item.icon" class="h-4 w-4" aria-hidden="true" />
             {{ t(item.labelKey) }}
-          </RouterLink>
+          </NuxtLink>
         </li>
       </ul>
     </nav>

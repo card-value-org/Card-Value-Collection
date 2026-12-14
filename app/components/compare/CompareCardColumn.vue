@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { X } from 'lucide-vue-next'
 import { formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
@@ -43,9 +44,9 @@ const subtitle = computed(() =>
 
     <div class="flex flex-1 flex-col gap-1 p-2">
       <h3 class="line-clamp-2 min-h-[2rem] text-xs font-semibold leading-4 text-ink-heading" :title="`${title} · ${subtitle}`">
-        <RouterLink :to="{ name: 'card-detail', params: { id: card.id } }" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">
+        <NuxtLinkLocale :to="{ name: 'card-detail', params: { id: card.id } }" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">
           {{ title }}
-        </RouterLink>
+        </NuxtLinkLocale>
       </h3>
       <p class="truncate text-[10px] text-ink-muted md:text-[11px]">{{ subtitle }}</p>
       <p class="text-sm font-bold tabular-nums text-ink-heading md:text-base">{{ formatMoney(card.lastSold) }}</p>

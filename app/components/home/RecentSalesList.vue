@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { ref, useId } from 'vue'
 import { ChevronDown } from 'lucide-vue-next'
 import BasePrice from '@/components/base/BasePrice.vue'
@@ -40,7 +41,7 @@ const expanded = ref(true)
 
     <ul :id="id" class="mt-3 flex-col gap-2 lg:!flex short:mt-2 short:gap-1.5" :class="expanded ? 'flex' : 'hidden'">
       <li v-for="card in cards" :key="card.id">
-        <RouterLink
+        <NuxtLinkLocale
           :to="{ name: 'card-detail', params: { id: card.id } }"
           class="flex items-center gap-3 rounded-xl border border-line bg-canvas px-4 py-2.5 short:py-1.5 transition-colors hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:bg-subtle"
         >
@@ -56,7 +57,7 @@ const expanded = ref(true)
             {{ formatChange(card.monthlyChange, 1) }}
           </span>
           <BasePrice :value="card.lastSold" class="min-w-[5.5rem] shrink-0 justify-end font-bold text-ink-heading" />
-        </RouterLink>
+        </NuxtLinkLocale>
       </li>
     </ul>
   </section>

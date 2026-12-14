@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { Pencil, Trash2 } from 'lucide-vue-next'
 import BaseBadge from '@/components/base/BaseBadge.vue'
@@ -59,13 +60,13 @@ const iconButton =
 
     <div class="flex flex-1 flex-col gap-1 p-2.5">
       <h3 class="line-clamp-2 min-h-[2rem] text-xs leading-4 text-ink-heading" :title="title">
-        <RouterLink
+        <NuxtLinkLocale
           v-if="entry.cardId"
           :to="{ name: 'card-detail', params: { id: entry.cardId } }"
           class="after:absolute after:inset-0 focus-visible:outline-none"
         >
           {{ title }}
-        </RouterLink>
+        </NuxtLinkLocale>
         <template v-else>{{ title }}</template>
       </h3>
       <p class="text-base font-bold tabular-nums text-ink-heading">

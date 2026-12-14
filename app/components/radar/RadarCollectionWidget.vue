@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtLinkLocale } from '#components'
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { ArrowRight } from 'lucide-vue-next'
@@ -31,12 +32,12 @@ const stats = computed(() => [
         <dd class="text-base font-bold tabular-nums" :class="stat.tone">{{ stat.value }}</dd>
       </div>
     </dl>
-    <RouterLink
+    <NuxtLinkLocale
       :to="{ name: 'collection' }"
       class="inline-flex w-fit items-center gap-1 text-xs font-bold text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
     >
       {{ t('radar.viewCollection') }}
       <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
-    </RouterLink>
+    </NuxtLinkLocale>
   </div>
 </template>

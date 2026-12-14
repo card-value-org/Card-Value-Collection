@@ -1,6 +1,32 @@
 import { ref, watch, type Ref } from 'vue'
+import { en } from '@/i18n/en'
+import { es } from '@/i18n/es'
+import { fr } from '@/i18n/fr'
+import { ja } from '@/i18n/ja'
+import { pt } from '@/i18n/pt'
+import { zh } from '@/i18n/zh'
+import type { Locale } from '@/types'
 
 // Reemplazo de `#app` para Vitest (los unit tests corren sin Nuxt): solo lo que usa la app.
+
+const dictionaries: Record<Locale, object> = { es, en, fr, pt, ja, zh }
+
+/** Idioma activo de los tests; en la app lo define la URL. `setup.ts` lo vuelve a 'es' antes de cada test. */
+export const testLocale = ref<Locale>('es')
+
+function lookup(dictionary: object, key: string): string | undefined {
+  const value = key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], dictionary)
+  return typeof value === 'string' ? value : undefined
+}
+
+const i18n = {
+  locale: testLocale,
+  t: (key: string): string => lookup(dictionaries[testLocale.value], key) ?? lookup(es, key) ?? key,
+}
+
+export function useNuxtApp() {
+  return { $i18n: i18n }
+}
 
 function readCookie(name: string): string | null {
   const match = document.cookie.split('; ').find((entry) => entry.startsWith(`${name}=`))
