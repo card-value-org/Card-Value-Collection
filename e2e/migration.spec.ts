@@ -92,7 +92,7 @@ test.describe('6 idiomas', () => {
   for (const { prefix, market } of LOCALES.filter((locale) => locale.market)) {
     test(`${prefix || '/ (es)'}: el Mercado sale traducido desde el servidor y sus links mantienen el idioma`, async ({ request, page }) => {
       const body = await (await request.get(`${prefix}/mercado`, { headers: { Accept: 'text/html' } })).text()
-      expect(body).toContain(market!.replace('&', '&amp;'))
+      expect(body).toContain(market!.replaceAll('&', '&amp;'))
 
       await page.goto(`${prefix}/mercado`)
       const cardLink = page.locator(`a[href^="${prefix}/cards/"]`).first()
