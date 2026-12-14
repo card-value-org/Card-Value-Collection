@@ -55,8 +55,8 @@ const iconButton =
         class="inline-flex shrink-0 items-center gap-2.5 hover:no-underline"
         :aria-label="`KINGS CARDSAPP, ${t('nav.home')}`"
       >
-        <span class="flex h-8 w-10 shrink-0 items-center justify-center rounded-lg bg-logo-tile">
-          <span class="block h-6 w-8"><BrandLogo variant="isotipo" tone="dark" decorative /></span>
+        <span class="flex h-6 w-[30px] shrink-0 items-center justify-center rounded-md bg-logo-tile">
+          <span class="block h-[21px] w-[27px]"><BrandLogo variant="isotipo" tone="dark" decorative /></span>
         </span>
         <span class="whitespace-nowrap text-sm font-bold leading-[18px] text-ink-heading">KINGS CARDSAPP</span>
       </NuxtLinkLocale>
