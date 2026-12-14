@@ -8,7 +8,7 @@ ticketing:
 
 # AGENTS.md
 
-Reglas base para agentes de IA en **Card Value Collection**; aplican siempre, sin que el humano las pida. Detalle ampliado (layout, paleta, CI, orquestación, commits/PR, mantenimiento de docs): [`docs/AGENT_REFERENCE.md`](docs/AGENT_REFERENCE.md) — leerlo solo cuando la tarea lo requiera.
+Reglas base para agentes de IA en **KINGS CARDSAPP** (proyecto `CVC`); aplican siempre, sin que el humano las pida. Detalle ampliado (layout, paleta, CI, orquestación, commits/PR, mantenimiento de docs): [`docs/AGENT_REFERENCE.md`](docs/AGENT_REFERENCE.md) — leerlo solo cuando la tarea lo requiera.
 
 **ASDD es obligatorio, siempre y sin excepción.** Al iniciar cualquier tarea, leer y seguir [`ai-workflow/ASDD.md`](ai-workflow/ASDD.md) (fases, gates humanos, loop de auto-verificación), el formato [`ai-workflow/templates/ticket.fe.md`](ai-workflow/templates/ticket.fe.md) y los overlays `.fe.md` de `ai-workflow/skills/`. ASDD está clonado en `ai-workflow/` (equivale a `asdd/AP.ASDD.AI-Workflow/`). `Start ASDD` / `Iniciar ASDD` → [`ai-workflow/prompts/bootstrap.md`](ai-workflow/prompts/bootstrap.md).
 

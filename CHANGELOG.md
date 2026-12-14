@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-10
+
+### Changed
+- **Docs con el nombre KINGS CARDSAPP** (CVC-78): `AGENTS.md`, el título de `docs/PROJECT_PLAN.md` y un punto nuevo en la plantilla de PR para revisar cómo se escribe la marca. `docs/AGENT_REFERENCE.md` aclara qué nombres externos (Jira, GitHub, Confluence, Figma) siguen con el nombre anterior hasta que se renombren a mano. Las entradas viejas del CHANGELOG no se reescriben.
+
 ## 2026-12-09
 
 ### Added
