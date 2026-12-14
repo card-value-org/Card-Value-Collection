@@ -6,7 +6,7 @@
 - **Logos de KINGS CARDSAPP** (CVC-76): isologo, isotipo, logotipo e imagotipo en SVG optimizado, en versión Light y Dark, en `public/brand/`. `BrandLogo` ahora recibe la `variant` y elige la versión según el tema. Nuevo token `--color-logo-tile`.
 
 ### Changed
-- El encabezado muestra el isotipo en un recuadro oscuro junto al texto KINGS CARDSAPP, y la carta destacada de Inicio usa el isotipo en lugar de la corona (CVC-76).
+- El encabezado muestra el isotipo en un recuadro oscuro junto al texto KINGS CARDSAPP, la carta destacada de Inicio usa el isotipo en lugar de la corona y el login muestra el isologo en lugar de la corona y el nombre (CVC-76).
 
 ## 2026-12-10
 

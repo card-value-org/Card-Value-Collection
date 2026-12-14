@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { Lock, Mail, X } from 'lucide-vue-next'
 import BaseButton from '@/components/base/BaseButton.vue'
-import BaseCrownIcon from '@/components/base/BaseCrownIcon.vue'
+import BrandLogo from '@/components/base/BrandLogo.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useAuthStore } from '@/stores/useAuthStore'
 import { useToastStore } from '@/stores/useToastStore'
@@ -102,8 +102,7 @@ const socialClass =
       </button>
 
       <header class="flex flex-col items-center gap-2 text-center">
-        <span class="h-10 w-10 text-brand-crimson dark:text-gold"><BaseCrownIcon /></span>
-        <p class="font-display text-2xl font-bold text-ink-heading">KINGS CARDSAPP</p>
+        <span class="block h-[120px] w-[225px]"><BrandLogo variant="isologo" /></span>
         <h2 class="text-sm text-ink-muted">
           {{ isPrompt ? t('auth.promptTitle') : isSignup ? t('auth.signupTitle') : t('auth.loginTitle') }}
         </h2>
