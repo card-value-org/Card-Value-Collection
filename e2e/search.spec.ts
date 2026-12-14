@@ -1,5 +1,5 @@
 // Buscador Universal: abrir desde el Inicio, buscar por jugador e ir al detalle.
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('buscar un jugador abre el detalle de la carta', async ({ page }) => {
   await page.goto('/')

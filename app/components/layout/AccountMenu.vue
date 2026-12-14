@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { LogIn, LogOut } from 'lucide-vue-next'
 import { useI18n } from '@/composables/useI18n'
@@ -9,7 +9,12 @@ import { useToastStore } from '@/stores/useToastStore'
 // Invitado: botón "Ingresar" (Figma) que abre el modal; en móvil queda solo el ícono.
 // Con sesión: avatar con iniciales y menú con nombre, email y "Cerrar sesión".
 const auth = useAuthStore()
-const { user } = storeToRefs(auth)
+const { user: storedUser } = storeToRefs(auth)
+// La sesión vive en localStorage y el servidor no la conoce: hasta montar se muestra "Ingresar" en los dos lados
+// para que el HTML del servidor y el del navegador coincidan (hidratación); después aparece el avatar.
+const mounted = ref(false)
+onMounted(() => (mounted.value = true))
+const user = computed(() => (mounted.value ? storedUser.value : null))
 const toast = useToastStore()
 const { t } = useI18n()
 

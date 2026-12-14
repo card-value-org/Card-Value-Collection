@@ -66,7 +66,7 @@ Construir la aplicación web de referencia para coleccionistas de cartas de **F�
   - Merge y CI: solo **Squash and merge** con borrado automático de ramas; GitHub Actions valida `typecheck`, `build`, título del PR y nombre de rama.
 - **Diseño y Runtime:**
   - **Figma Free** integrado mediante el plugin oficial de Figma.
-  - **Node.js `22.22.2`** fijado en `.nvmrc` y `package.json`.
+  - **Node.js `22.22.3`** fijado en `.nvmrc` y `package.json` (sube de `22.22.2` en `CVC-72` porque lo piden `@nuxtjs/sitemap` y `@nuxtjs/robots`).
 - **Metodología (ASDD):**
   - Repositorio `https://github.com/FacudeLafuente/ai-workflow.git` clonado en la carpeta local `ai-workflow/` (excluida del git del proyecto en `.gitignore`). Tanto Facundo como Franco mantienen la misma estructura local.
 
@@ -127,6 +127,7 @@ Construir la aplicación web de referencia para coleccionistas de cartas de **F�
 - **2026-12-09:** Estado compatible con SSR (`CVC-70`): las preferencias (tema, idioma, moneda y layouts) pasan a cookies para que servidor y navegador pinten lo mismo. Los datos simulados del usuario siguen en localStorage, se leen solo en el navegador y se marcan con `skipHydrate`. Queda para `CVC-72` el menú de cuenta solo en cliente: con sesión guardada hoy difiere entre servidor y navegador.
 - **2026-12-09:** URLs por idioma con `@nuxtjs/i18n` (`CVC-71`): español sin prefijo y `/en`, `/fr`, `/pt`, `/ja`, `/zh` para el resto. **No se detecta el idioma del navegador**: se entra en español salvo que el usuario haya elegido otro idioma, que se recuerda en la cookie `cvc-locale`. Las páginas publican `hreflang` con la URL de `NUXT_PUBLIC_I18N_BASE_URL`, que hay que definir en el despliegue.
 - **2026-12-09:** Nombre nuevo en la app (`CVC-75`): KINGS CARDSAPP reemplaza a Card Value en el encabezado, el login, el buscador, el título del sitio y el paquete. Como el nombre es más largo, en móvil el texto del encabezado va un poco más chico para no cortar el botón de ingresar; queda para revisar contra el Figma móvil (`node-id=83-2`) en el PR. Los docs y herramientas se renombran en `CVC-78`. En el mismo ticket, a pedido de Franco, se arreglan los botones de ícono aplastados en móvil: las clases `max-md:`/`max-lg:` no se generaban desde `CVC-42`; queda prohibido usarlas.
+- **2026-12-09:** SSR por ruta y SEO base (`CVC-72`): las páginas públicas (`/`, `/mercado`, `/checklists`, `/cards/...`) llegan renderizadas desde el servidor y las privadas (`/coleccion`, `/radar`, `/comparar`) siguen en modo SPA con `noindex`. Cada página tiene título, descripción y Open Graph por idioma; hay `/sitemap.xml` con los 6 idiomas, `robots.txt`, página 404 traducida y JSON-LD `WebSite`. Node sube a `22.22.3` (lo piden los módulos de sitemap y robots). El set y el filtro de Checklists pasan a cookies (cada navegador vuelve una vez al set por defecto). En producción hay que definir `NUXT_SITE_URL` y `NUXT_PUBLIC_I18N_BASE_URL`.
 
 ---
 

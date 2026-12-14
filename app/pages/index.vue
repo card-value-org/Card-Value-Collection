@@ -2,11 +2,18 @@
 import FeaturedCardShowcase from '@/components/home/FeaturedCardShowcase.vue'
 import HomeHero from '@/components/home/HomeHero.vue'
 import RecentSalesList from '@/components/home/RecentSalesList.vue'
+import { useI18n } from '@/composables/useI18n'
+import { usePageSeo } from '@/composables/usePageSeo'
+import { useWebsiteJsonLd } from '@/composables/useWebsiteJsonLd'
 import { cards } from '@/data/cards'
 import { featuredCardId, recentSaleCardIds } from '@/data/home'
 import type { TradingCard } from '@/types'
 
 definePageMeta({ name: 'home' })
+
+const { t } = useI18n()
+usePageSeo({ description: () => t('seo.homeDescription') })
+useWebsiteJsonLd(() => t('seo.homeDescription'))
 
 function findCard(id: string): TradingCard {
   const card = cards.find((item) => item.id === id)

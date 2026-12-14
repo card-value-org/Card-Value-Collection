@@ -1,5 +1,5 @@
 // Marca (CVC-75): KINGS CARDSAPP en la pestaña, el encabezado y el login; sin rastros del nombre anterior.
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('la pestaña y el encabezado muestran KINGS CARDSAPP', async ({ page }) => {
   await page.goto('/')

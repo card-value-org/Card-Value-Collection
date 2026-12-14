@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { setResponseStatus, useRequestEvent } from '#app'
 import { NuxtLinkLocale } from '#components'
 import { computed, ref, watch } from 'vue'
 import { ArrowLeft, Plus, Radar } from 'lucide-vue-next'
@@ -12,9 +13,10 @@ import CardRecentSales from '@/components/cards/CardRecentSales.vue'
 import PriceHistoryChart from '@/components/cards/PriceHistoryChart.vue'
 import CollectionItemModal from '@/components/collection/CollectionItemModal.vue'
 import RadarAlertForm from '@/components/radar/RadarAlertForm.vue'
-import { formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
+import { cardTitle, formatChange, formatGrade, formatPopulation } from '@/composables/useFormatters'
 import { useI18n } from '@/composables/useI18n'
 import { useMoney } from '@/composables/useMoney'
+import { usePageSeo } from '@/composables/usePageSeo'
 import { cards } from '@/data/cards'
 import { useAuthStore } from '@/stores/useAuthStore'
 import type { CarouselPanel } from '@/types'
@@ -26,6 +28,15 @@ const { t } = useI18n()
 const { formatMoney } = useMoney()
 
 const card = computed(() => cards.find((item) => item.id === props.id))
+
+usePageSeo({
+  title: () => (card.value ? `${cardTitle(card.value)} · ${card.value.set} · ${formatGrade(card.value.grade)}` : t('nav.cardDetail')),
+  description: () => (card.value ? `${cardTitle(card.value)} (${card.value.set}). ${t('seo.cardDescription')}` : t('seo.cardDescription')),
+  noindex: !card.value,
+})
+// Carta inexistente: se sigue mostrando el aviso de siempre, pero el servidor responde 404 para los buscadores.
+const requestEvent = useRequestEvent()
+if (requestEvent && !card.value) setResponseStatus(requestEvent, 404)
 
 const kpis = computed(() => {
   if (!card.value) return []

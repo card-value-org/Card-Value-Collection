@@ -1,5 +1,5 @@
 // Mercado → Detalle: cambiar disposición, entrar a una carta y usar el zoom.
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('el mercado alterna Tabla y Galería', async ({ page }) => {
   await page.goto('/mercado')

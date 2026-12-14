@@ -11,6 +11,7 @@ import RadarCollectionWidget from '@/components/radar/RadarCollectionWidget.vue'
 import RadarWatchlistWidget from '@/components/radar/RadarWatchlistWidget.vue'
 import { useNow } from '@/composables/useCountdown'
 import { useI18n } from '@/composables/useI18n'
+import { usePageSeo } from '@/composables/usePageSeo'
 import { cards } from '@/data/cards'
 import { activeAuctions } from '@/data/radar'
 import { useAuthStore } from '@/stores/useAuthStore'
@@ -21,6 +22,7 @@ import type { DashboardWidget } from '@/types'
 definePageMeta({ name: 'radar', titleKey: 'nav.radar' })
 
 const { t } = useI18n()
+usePageSeo({ title: () => t('nav.radar'), description: () => t('seo.privateDescription'), noindex: true })
 const radar = useRadarStore()
 const { entries } = storeToRefs(radar)
 const dashboard = useDashboardStore()

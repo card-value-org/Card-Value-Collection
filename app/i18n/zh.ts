@@ -10,6 +10,20 @@ export const zh: Messages = {
     compare: '对比',
     cardDetail: '卡片详情',
   },
+  seo: {
+    homeDescription: '足球卡价格指南：真实成交价、按评级的数量统计以及你的收藏价值。',
+    marketDescription: '足球卡价格指数，包含真实成交、月度变化和按评级的数量统计。',
+    checklistsDescription: '官方足球系列清单：标记你拥有的卡，查看还缺多少张。',
+    cardDescription: '这张卡的最新价格、真实成交记录和按评级的数量统计。',
+    privateDescription: '你在 Kings CardsApp 的私人空间。',
+  },
+  errors: {
+    notFoundTitle: '页面未找到',
+    notFoundText: '你要找的页面不存在或已更改地址。',
+    genericTitle: '出现问题',
+    genericText: '无法加载此页面，请稍后再试。',
+    backHome: '返回首页',
+  },
   actions: {
     login: '登录',
     goPro: '升级 Pro',
