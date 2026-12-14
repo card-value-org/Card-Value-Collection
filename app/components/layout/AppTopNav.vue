@@ -52,10 +52,10 @@ const iconButton =
       </button>
       <BrandLogo />
 
-      <div class="ml-auto flex items-center gap-2">
+      <div class="ml-auto flex items-center gap-1.5 md:gap-2">
         <button
           type="button"
-          class="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface text-xs font-semibold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand max-md:w-9 max-md:justify-center md:px-3.5"
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface text-xs font-semibold text-ink-heading transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:w-auto md:justify-start md:px-3.5"
           :aria-label="t('actions.searchPhoto')"
           aria-haspopup="dialog"
           @click="search.open()"

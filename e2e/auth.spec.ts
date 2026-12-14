@@ -14,7 +14,7 @@ test('el email inválido muestra error y uno válido inicia sesión', async ({ p
   await dialog.getByRole('button', { name: 'Ingresar', exact: true }).last().click()
   await expect(dialog.getByText('Ingresá un email válido.')).toBeVisible()
 
-  await dialog.getByLabel('Email').fill('demo@cardvalue.test')
+  await dialog.getByLabel('Email').fill('demo@kingscardsapp.test')
   await dialog.getByRole('button', { name: 'Ingresar', exact: true }).last().click()
   await expect(dialog).toBeHidden()
   await expect(page.getByRole('button', { name: /^Mi cuenta:/ })).toBeVisible()
@@ -26,7 +26,7 @@ test('crear cuenta y cerrar sesión vuelve a modo Invitado', async ({ page }) =>
   const dialog = authDialog(page)
   await dialog.getByRole('tab', { name: 'Crear cuenta' }).click()
   await dialog.getByLabel('Nombre').fill('Franco')
-  await dialog.getByLabel('Email').fill('franco@cardvalue.test')
+  await dialog.getByLabel('Email').fill('franco@kingscardsapp.test')
   await dialog.getByLabel('Contraseña').fill('12345678')
   await dialog.getByRole('button', { name: 'Crear cuenta' }).last().click()
   await expect(dialog).toBeHidden()

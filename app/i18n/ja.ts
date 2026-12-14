@@ -48,7 +48,7 @@ export const ja: Messages = {
     live: 'ライブ',
   },
   search: {
-    title: 'ユニバーサル検索 · Card Value',
+    title: 'ユニバーサル検索 · KINGS CARDSAPP',
     modes: '検索の種類',
     photo: '写真・画像をアップロード',
     text: 'テキスト・名前',

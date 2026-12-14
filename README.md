@@ -1,4 +1,4 @@
-# Card Value Collection
+# KINGS CARDSAPP
 
 Aplicación web para coleccionistas de cartas (guía de precios, seguimiento y valor de colección). Actualmente se encuentra en etapa **frontend-only** con datos mock en memoria.
 

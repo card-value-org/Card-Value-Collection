@@ -48,7 +48,7 @@ export const zh: Messages = {
     live: '实时',
   },
   search: {
-    title: '通用搜索 · Card Value',
+    title: '通用搜索 · KINGS CARDSAPP',
     modes: '搜索类型',
     photo: '上传照片 / 图片',
     text: '文字 / 名称',

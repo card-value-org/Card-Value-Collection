@@ -89,7 +89,7 @@ Para optimizar tiempos, consumo de tokens y consistencia entre sesiones (indepen
   - **Tema e idioma en `<html>`:** `useHead({ htmlAttrs })` en `app/layouts/default.vue`. En el navegador además se aplica la clase `dark` al instante, porque `useHead` actualiza después del primer dibujo y en modo SPA se vería un destello claro.
   - **APIs del navegador** (`matchMedia`, hora actual para cuentas regresivas): se leen en `onMounted`. Los listeners de `document` dentro de handlers u `onMounted` ya son seguros.
   - **Pendiente para `CVC-72`:** con sesión guardada, el menú de cuenta difiere entre servidor (Invitado) y navegador (usuario) y Vue avisa "hydration mismatch". Se resuelve con rutas privadas en `ssr: false` y el menú de cuenta solo en cliente.
-- **Responsive mobile-first:** base móvil y escalar con `md:` / `lg:`.
+- **Responsive mobile-first:** base móvil y escalar con `md:` / `lg:`. **No usar variantes `max-*`** (`max-md:`, `max-lg:`): como `tailwind.config.js` define las pantallas `short` y `tiny` con `raw`, Tailwind no las genera y no avisa. Escribir la clase de móvil sin prefijo y deshacerla con `md:`/`lg:` (ej. `w-9 md:w-auto`) (`CVC-75`).
 - **Accesibilidad básica:** `alt` descriptivo en imágenes, `aria-label` en controles sin texto visible y etiquetas semánticas (`main`, `section`, `article`, `nav`).
 - **Modularización:** componentes pequeños y de una sola responsabilidad; antes de crear uno nuevo, verificar si `app/components/base/` ya lo resuelve.
 - **Comentarios mínimos:** regla #6 de [`ai-workflow/AGENTS.md`](../ai-workflow/AGENTS.md) (evitar comentarios obvios; solo contexto no deducible o cabecera de hasta 3 líneas en archivos nuevos).

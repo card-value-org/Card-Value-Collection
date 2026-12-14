@@ -46,7 +46,7 @@ function search() {
 
     <button
       type="button"
-      class="inline-flex shrink-0 items-center gap-1.5 rounded-full text-xs font-bold text-brand-crimson-text transition-colors hover:bg-brand-crimson-soft max-lg:h-10 max-lg:w-10 max-lg:justify-center lg:bg-brand-crimson-soft lg:px-3.5 lg:py-2"
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-full text-xs font-bold text-brand-crimson-text transition-colors hover:bg-brand-crimson-soft h-10 w-10 justify-center lg:h-auto lg:w-auto lg:justify-start lg:bg-brand-crimson-soft lg:px-3.5 lg:py-2"
       :aria-label="t('home.uploadPhoto')"
       @click="searchStore.open('', 'photo')"
     >
@@ -55,7 +55,7 @@ function search() {
     </button>
     <button
       type="submit"
-      class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand text-sm font-bold text-canvas transition-colors hover:bg-brand/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand max-lg:w-10 lg:px-5"
+      class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand text-sm font-bold text-canvas transition-colors hover:bg-brand/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand w-10 lg:w-auto lg:px-5"
       :aria-label="t('actions.search')"
     >
       <span class="hidden lg:inline">{{ t('actions.search') }}</span>

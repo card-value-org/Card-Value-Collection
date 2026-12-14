@@ -47,7 +47,7 @@ export const es = {
     live: 'en vivo',
   },
   search: {
-    title: 'Buscador universal · Card Value',
+    title: 'Buscador universal · KINGS CARDSAPP',
     modes: 'Tipo de búsqueda',
     photo: 'Subir foto / imagen',
     text: 'Texto / nombre',

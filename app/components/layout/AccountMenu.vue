@@ -59,7 +59,7 @@ function signOut(): void {
   <button
     v-if="!user"
     type="button"
-    class="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-brand px-3.5 text-xs font-bold text-brand transition-colors hover:bg-brand hover:text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand max-md:w-9 max-md:px-0"
+    class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-brand text-xs font-bold text-brand transition-colors hover:bg-brand hover:text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:w-auto md:px-3.5"
     aria-haspopup="dialog"
     :aria-label="t('auth.login')"
     @click="auth.openModal()"
