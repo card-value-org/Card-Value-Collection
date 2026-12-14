@@ -106,6 +106,7 @@ export type BadgeTone = 'neutral' | 'psa' | 'bgs' | 'positive' | 'plain'
 export type ButtonVariant = 'primary' | 'crimson' | 'outline' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 export type PriceSize = 'md' | 'lg'
+export type BrandLogoVariant = 'isologo' | 'isotipo' | 'logotipo' | 'imagotipo'
 
 export type Locale = 'es' | 'en' | 'fr' | 'pt' | 'ja' | 'zh'
 

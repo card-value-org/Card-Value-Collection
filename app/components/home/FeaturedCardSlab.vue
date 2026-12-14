@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import BaseCrownIcon from '@/components/base/BaseCrownIcon.vue'
+import BrandLogo from '@/components/base/BrandLogo.vue'
 import { formatGrade } from '@/composables/useFormatters'
 import { categories } from '@/data/categories'
 import type { TradingCard } from '@/types'
@@ -34,7 +34,7 @@ const competitionLabel = computed(
       />
 
       <div class="relative flex items-start justify-between gap-2">
-        <span class="h-5 w-5 text-showcase-gold"><BaseCrownIcon /></span>
+        <span class="block h-4 w-5"><BrandLogo variant="isotipo" tone="dark" decorative /></span>
         <span class="text-[10px] font-semibold uppercase tracking-wider text-showcase-gold">
           {{ card.variant }}<template v-if="card.number"> · #{{ card.number }}</template>
         </span>

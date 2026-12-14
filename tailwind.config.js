@@ -44,6 +44,7 @@ export default {
         },
         overlay: token('overlay'),
         gold: token('gold'),
+        'logo-tile': token('logo-tile'),
         ribbon: {
           mid: token('ribbon-mid'),
         },

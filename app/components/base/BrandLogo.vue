@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { NuxtLinkLocale } from '#components'
-import BaseCrownIcon from '@/components/base/BaseCrownIcon.vue'
-import { useI18n } from '@/composables/useI18n'
+import { computed } from 'vue'
+import type { BrandLogoVariant } from '@/types'
 
-const { t } = useI18n()
+// tone 'auto': versión Light o Dark según el tema. 'dark': siempre la versión para fondo oscuro (recuadros, carta destacada).
+const props = withDefaults(
+  defineProps<{ variant: BrandLogoVariant; tone?: 'auto' | 'dark'; decorative?: boolean }>(),
+  { tone: 'auto', decorative: false },
+)
+
+const alt = computed(() => (props.decorative ? '' : 'KINGS CARDSAPP'))
+const darkSrc = computed(() => `/brand/${props.variant}-dark.svg`)
+const lightSrc = computed(() => `/brand/${props.variant}-light.svg`)
 </script>
 
 <template>
-  <NuxtLinkLocale
-    to="/"
-    class="inline-flex shrink-0 items-center gap-2.5 text-brand hover:no-underline"
-    :aria-label="`KINGS CARDSAPP, ${t('nav.home')}`"
-  >
-    <span class="block h-6 w-7 shrink-0">
-      <BaseCrownIcon />
-    </span>
-    <span class="whitespace-nowrap text-xs font-bold uppercase tracking-[0.12em] sm:text-sm sm:tracking-[0.2em] text-ink-heading">
-      KINGS CARDSAPP
-    </span>
-  </NuxtLinkLocale>
+  <img v-if="tone === 'dark'" :src="darkSrc" :alt="alt" class="block h-full w-full object-contain" />
+  <span v-else class="block h-full w-full">
+    <img :src="lightSrc" :alt="alt" class="block h-full w-full object-contain dark:hidden" />
+    <img :src="darkSrc" :alt="alt" class="hidden h-full w-full object-contain dark:block" />
+  </span>
 </template>
