@@ -26,6 +26,12 @@ describe('usePageSeo', () => {
     expect(read('title')).toBe('Market · KINGS CARDSAPP')
   })
 
+  it('agrega la imagen para compartir con la URL completa', () => {
+    usePageSeo({ description: 'Guía de precios' })
+    expect(read('ogImage')).toBe('https://kings.test/og-image.jpg')
+    expect(read('twitterImage')).toBe('https://kings.test/og-image.jpg')
+  })
+
   it('las privadas piden noindex', () => {
     usePageSeo({ title: 'Mi colección', description: 'Privado', noindex: true })
     expect(read('robots')).toBe('noindex, nofollow')

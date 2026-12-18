@@ -60,6 +60,10 @@ export function useCookie<T extends string | null>(name: string, options: { defa
 
 export function useHead(): void {}
 
+export function useRuntimeConfig() {
+  return { public: { i18n: { baseUrl: 'https://kings.test' } } }
+}
+
 /** Último objeto pasado a useSeoMeta, para revisar título, descripción y robots en los tests. */
 export const testSeoMeta: { last: Record<string, unknown> | null } = { last: null }
 

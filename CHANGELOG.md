@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18
+
+### Added
+- **Favicon, íconos e imagen para compartir de KINGS CARDSAPP** (CVC-77): favicon con el isotipo sobre recuadro oscuro (SVG y PNG de 32 y 64), `apple-touch-icon` (180), íconos PWA de 192 y 512, versión maskable de 512 y `site.webmanifest` para instalar la app. Los links compartidos muestran `/og-image.jpg` (1200×630) en Open Graph y Twitter, con URL completa.
+
 ## 2026-12-10
 
 ### Changed
