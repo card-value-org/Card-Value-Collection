@@ -1,7 +1,8 @@
-import { useSeoMeta } from '#app'
+import { useRuntimeConfig, useSeoMeta } from '#app'
 import { toValue, type MaybeRefOrGetter } from 'vue'
 
 export const BRAND_NAME = 'KINGS CARDSAPP'
+const SHARE_IMAGE = '/og-image.jpg'
 
 interface PageSeoOptions {
   /** Título propio de la página; sin título queda solo la marca (Inicio). */
@@ -19,6 +20,8 @@ export function usePageSeo({ title, description, noindex = false }: PageSeoOptio
     return page ? `${page} · ${BRAND_NAME}` : BRAND_NAME
   }
   const text = (): string => toValue(description)
+  // WhatsApp y las redes piden la URL completa de la imagen, no una ruta relativa.
+  const shareImage = new URL(SHARE_IMAGE, useRuntimeConfig().public.i18n.baseUrl).href
 
   useSeoMeta({
     title: fullTitle,
@@ -29,7 +32,14 @@ export function usePageSeo({ title, description, noindex = false }: PageSeoOptio
     twitterDescription: text,
     ogType: 'website',
     ogSiteName: BRAND_NAME,
+    ogImage: shareImage,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: BRAND_NAME,
     twitterCard: 'summary_large_image',
+    twitterImage: shareImage,
+    twitterImageAlt: BRAND_NAME,
     ...(noindex ? { robots: 'noindex, nofollow' } : {}),
   })
 }

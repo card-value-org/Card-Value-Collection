@@ -8,6 +8,44 @@ test('la pestaña y el encabezado muestran KINGS CARDSAPP', async ({ page }) => 
   await expect(page.locator('body')).not.toContainText(/card\s?value/i)
 })
 
+test.describe('favicon, manifest e imagen para compartir (CVC-77)', () => {
+  test.beforeEach(({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'Pedidos HTTP: alcanza con un proyecto.')
+  })
+
+  test('los íconos del <head> y del manifest existen y son imágenes', async ({ page, request }) => {
+    await page.goto('/')
+    const icons = await page
+      .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+    expect(icons).toEqual(['/favicon-32.png', '/favicon-64.png', '/favicon.svg', '/apple-touch-icon.png'])
+
+    const manifestUrl = await page.locator('link[rel="manifest"]').getAttribute('href')
+    const response = await request.get(manifestUrl!)
+    expect(response.status()).toBe(200)
+    const manifest = await response.json()
+    expect(manifest.name).toBe('KINGS CARDSAPP')
+    expect(manifest.icons.some((icon: { purpose?: string }) => icon.purpose === 'maskable')).toBe(true)
+
+    for (const url of [...icons, ...manifest.icons.map((icon: { src: string }) => icon.src)]) {
+      const icon = await request.get(url)
+      expect(icon.status(), url).toBe(200)
+      expect(icon.headers()['content-type'], url).toMatch(/^image\//)
+    }
+  })
+
+  test('las páginas públicas traen la imagen para compartir con URL completa', async ({ request }) => {
+    for (const path of ['/', '/en/mercado']) {
+      const body = await (await request.get(path, { headers: { Accept: 'text/html' } })).text()
+      expect(body, path).toMatch(/property="og:image" content="https?:\/\/[^"]+\/og-image\.jpg"/)
+      expect(body, path).toMatch(/name="twitter:image" content="https?:\/\/[^"]+\/og-image\.jpg"/)
+    }
+    const image = await request.get('/og-image.jpg')
+    expect(image.status()).toBe(200)
+    expect(image.headers()['content-type']).toBe('image/jpeg')
+  })
+})
+
 test('ninguna página pública muestra el nombre anterior', async ({ page }) => {
   for (const path of ['/mercado', '/checklists', '/en/mercado']) {
     await page.goto(path)

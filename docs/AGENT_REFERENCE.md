@@ -16,6 +16,7 @@ Detalle que **no** se carga en cada turno. `AGENTS.md` tiene las reglas cortas y
 - **`app/types/index.ts`:** interfaces y tipos TypeScript compartidos.
 - **`app/composables/`:** lógica reactiva reutilizable (`use*.ts`).
 - **`public/cards/`:** imágenes estáticas de cartas, referenciadas desde raíz como `/cards/<archivo>.png`.
+- **Íconos de la marca (`CVC-77`):** `public/favicon.svg` (más `favicon-32.png` y `favicon-64.png`), `apple-touch-icon.png`, `icons/` (PWA) y `site.webmanifest` se enlazan en `nuxt.config.ts`; `og-image.jpg` la agrega `usePageSeo` usando `NUXT_PUBLIC_I18N_BASE_URL` como dominio (sin esa variable, en producción apuntaría a `localhost`).
 - **Páginas y rutas (Nuxt):** cada archivo de `app/pages/` es una ruta (`index.vue` → `/`, `mercado.vue`, `coleccion.vue`, `checklists.vue`, `radar.vue`, `comparar.vue`, `cards/[id].vue`). Cada página declara en `definePageMeta` su `name` (`home`, `market`, `card-detail`, etc.) y su `titleKey`; los links internos usan `NuxtLinkLocale` para conservar el idioma. `app/router.options.ts` define el scroll al navegar y `app/middleware/` la portada del idioma elegido.
 - **`app/utils/`:** funciones sin estado que también usa `nuxt.config.ts` (ej. `routeRules.ts`, rutas privadas por idioma); no importan nada de la app.
 - **Shell y stores:** `app/app.vue` monta `<NuxtLayout><NuxtPage /></NuxtLayout>`; `app/layouts/default.vue` es el shell (nav, Buscador Universal, login y toasts) y `app/stores/` el estado global Pinia (`@pinia/nuxt`).
